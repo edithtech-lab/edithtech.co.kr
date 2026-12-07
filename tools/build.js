@@ -7,7 +7,7 @@ const PROJECTS = require('../data/projects.js');
 const SITE = {
   brandKo: '이디스하우스',        // 가칭 — 확정 시 여기만 교체
   brandEn: 'EDITH HOUSE',
-  domain: 'https://www.edithtech.co.kr',
+  domain: 'https://edithtech.co.kr', // GitHub Pages가 apex로 서빙 — canonical도 apex로 통일
   email: 'edithtech@edithtech.co.kr',
   corp: '주식회사 이디스테크',
   bizNo: '889-88-03316',
@@ -163,7 +163,7 @@ function buildWork(p, i) {
     title: `${p.name} — ${SITE.brandKo} Works`,
     desc: p.tagline,
     url: `${SITE.domain}/work/${p.slug}/`,
-    ogImage: `/assets/work/${p.slug}/poster.webp`,
+    ogImage: `/assets/work/${p.slug}/poster.jpg`,
   })}
 ${sidebar('works')}
 <main class="main">
@@ -280,8 +280,41 @@ ${sidebar('contact')}
   fs.writeFileSync(path.join(ROOT, 'contact.html'), html);
 }
 
+// ---------- sitemap / 404 ----------
+function buildSitemap() {
+  const urls = ['/', '/about.html', '/contact.html', ...PROJECTS.map((p) => `/work/${p.slug}/`)];
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>${SITE.domain}${u}</loc></url>`).join('\n')}
+</urlset>
+`;
+  fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), xml);
+}
+
+function build404() {
+  const html = `${head({
+    title: `페이지를 찾을 수 없습니다 — ${SITE.brandKo}`,
+    desc: SITE.description,
+    url: SITE.domain + '/404.html',
+  })}
+${sidebar('')}
+<main class="main">
+  <div class="prose">
+    <h1>페이지를 찾을 수 없습니다.</h1>
+    <p class="lead">주소가 바뀌었거나 삭제된 페이지입니다. 작업 목록에서 다시 찾아보세요.</p>
+    <a class="live-cta" href="/">Works로 돌아가기</a>
+  </div>
+</main>
+</body>
+</html>
+`;
+  fs.writeFileSync(path.join(ROOT, '404.html'), html);
+}
+
 buildIndex();
 PROJECTS.forEach(buildWork);
 buildAbout();
 buildContact();
-console.log(`빌드 완료: index + about + contact + work ${PROJECTS.length}건`);
+buildSitemap();
+build404();
+console.log(`빌드 완료: index + about + contact + sitemap + 404 + work ${PROJECTS.length}건`);

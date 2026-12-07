@@ -1,3 +1,4 @@
 User-agent: *
 Disallow:
+Sitemap: https://edithtech.co.kr/sitemap.xml
 Sitemap: https://edithtech.co.kr/paath-daily/sitemap.xml
