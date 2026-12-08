@@ -53,23 +53,51 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
 <body>`;
 }
 
+// 올온웹식 상단 네비 (함수명은 호환을 위해 유지)
 function sidebar(active) {
-  const cls = (k) => (k === active ? ' class="active"' : '');
+  const cls = (k) => (k === active ? ' class="on"' : '');
   return `
-<aside class="sidebar">
-  <a href="/" class="wordmark">${SITE.brandKo}<span class="reg">®</span><span class="wordmark-sub">${SITE.brandEn}</span></a>
-  <p class="side-intro"><b>제조업을 직접 운영하는 제작팀.</b><br>가공 주문을 받는 이디스CNC, 소재를 파는 이디스플라스틱을 운영하며, 견적 문의가 들어오는 제조업 홈페이지를 만듭니다.</p>
-  <nav class="side-nav">
-    <a href="/"${cls('home')}>제조업 홈페이지</a>
-    <a href="/works.html"${cls('works')}>Works</a>
-    <a href="/about.html"${cls('about')}>About</a>
-    <a href="/contact.html"${cls('contact')}>Contact</a>
-  </nav>
-  <div class="side-foot">
-    <a href="mailto:${SITE.email}">${SITE.email}</a><br>
-    ${SITE.corp}<br>© ${new Date().getFullYear()} ${SITE.brandEn}
+<header class="topbar">
+  <div class="topbar-in">
+    <a href="/" class="wordmark"><span class="wm-box">${SITE.brandKo}</span><span class="wm-sub">제조업 홈페이지 제작</span></a>
+    <nav class="topnav">
+      <a href="/"${cls('home')}>홈</a>
+      <a href="/works.html"${cls('works')}>제작 사례</a>
+      <a href="/about.html"${cls('about')}>소개</a>
+      <a href="/contact.html"${cls('contact')}>문의하기</a>
+    </nav>
+    <a class="top-cta" href="mailto:${SITE.email}?subject=${encodeURIComponent('[제조업 홈페이지] 견적 상담')}">견적 상담</a>
   </div>
-</aside>`;
+</header>`;
+}
+
+// 공통 다크 푸터
+function foot() {
+  return `
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <div class="wm-box light">${SITE.brandKo}</div>
+      <p>제조기업 홈페이지 전문.<br>제조업을 직접 운영하는 팀이 만듭니다.</p>
+    </div>
+    <div class="foot-col">
+      <div class="foot-t">메뉴</div>
+      <a href="/">홈</a>
+      <a href="/works.html">제작 사례</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의하기</a>
+    </div>
+    <div class="foot-col">
+      <div class="foot-t">상담</div>
+      <a href="mailto:${SITE.email}">${SITE.email}</a>
+      <span>평일 09:00 – 18:00</span>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <span>상호 ${SITE.corp} · 사업자등록번호 ${SITE.bizNo} · 주소 ${SITE.address}</span>
+    <span>© ${new Date().getFullYear()} ${SITE.brandEn}. All rights reserved.</span>
+  </div>
+</footer>`;
 }
 
 // ---------- works (쇼룸 그리드) ----------
@@ -122,6 +150,7 @@ ${sidebar('works')}
 ${cards}
   </div>
 </main>
+${foot()}
 <script>
 (function(){
   var chips=document.querySelectorAll('.chip'),cards=document.querySelectorAll('.card'),count=document.getElementById('count');
@@ -156,7 +185,12 @@ function buildHome() {
     { slug: 'edithplasticcom', name: '이디스플라스틱', tag: '산업용 소재 · 국/영문', desc: '판매와 제조 협력(대성베크라이트) 구조를 첫 화면에서 구분해 보여주는 소재 사이트.', live: 'https://edith-plastic.com' },
     { slug: 'dude', name: '두드브루어리', tag: '식품 제조 · 양조', desc: '농업회사법인 양조장의 제품·스토어 허브. 제조 브랜드의 얼굴을 만듭니다.', live: 'https://dudebrewery.co.kr' },
   ];
-  const collage = ['edithplastic', 'brandchecker', 'dude', 'edithplasticcom', 'godnyotti', 'sonsujor'];
+  const collage1 = ['edithplastic', 'demohanbit', 'dude'];
+  const collage2 = ['edithplasticcom', 'demopurelab'];
+  const demoCards = [
+    { slug: 'demohanbit', name: '한빛정밀', tag: '금속 정밀가공 · CNC', desc: '사양표·설비·실적·도면 견적 폼까지 — 가공업 표준 구성 시안.', live: '/showroom/hanbit/' },
+    { slug: 'demopurelab', name: '퓨어랩', tag: '화장품 OEM · ODM', desc: '제형 카탈로그·CGMP 인증·샘플 의뢰 — OEM 제조사 구성 시안.', live: '/showroom/purelab/' },
+  ];
   const pricing = SITE.pricing;
 
   const html = `${head({
@@ -195,10 +229,10 @@ ${sidebar('home')}
       </div>
       <div class="hero-collage" aria-hidden="true">
         <div class="col">
-          ${collage.slice(0, 3).map((s) => `<img src="/assets/work/${s}/poster.webp" alt="" loading="eager">`).join('\n          ')}
+          ${collage1.map((s) => `<img src="/assets/work/${s}/poster.webp" alt="" loading="eager">`).join('\n          ')}
         </div>
         <div class="col col-off">
-          ${collage.slice(3).map((s) => `<img src="/assets/work/${s}/poster.webp" alt="" loading="eager">`).join('\n          ')}
+          ${collage2.map((s) => `<img src="/assets/work/${s}/poster.webp" alt="" loading="eager">`).join('\n          ')}
         </div>
       </div>
     </section>
@@ -289,33 +323,71 @@ ${sidebar('home')}
           <div class="card-links"><a href="${c.live}" target="_blank" rel="noopener">사이트 방문 ↗</a> · <a href="/work/${c.slug}/">케이스 스터디</a></div>
         </div>`).join('\n')}
       </div>
+      <div class="demo-row">
+        <p class="demo-lead">업종별 구성은 시안으로 먼저 보여드립니다 — 직접 눌러보세요.</p>
+        <div class="grid land-grid demo-grid">
+          ${demoCards.map((c) => `
+          <div class="card">
+            <a class="media" href="${c.live}" target="_blank" rel="noopener">
+              <span class="demo-badge">업종 시안</span>
+              <img src="/assets/work/${c.slug}/poster.webp" alt="${c.name} 시안" loading="lazy">
+              <video muted loop playsinline preload="none" data-src="/assets/work/${c.slug}/scroll.mp4"></video>
+            </a>
+            <div class="info"><span class="name">${c.name}</span><span class="meta">${c.tag}</span></div>
+            <div class="tag">${c.desc}</div>
+            <div class="card-links"><a href="${c.live}" target="_blank" rel="noopener">시안 열어보기 ↗</a></div>
+          </div>`).join('\n')}
+        </div>
+      </div>
       <p class="land-more">이 밖에 SaaS·웹 서비스 ${PROJECTS.length - 3}건을 직접 만들어 운영합니다 — <a href="/works.html">전체 사례 보기 →</a></p>
     </section>
 
     <section class="land-sec">
-      <h2 class="land-h"><span>04</span>상품 구성</h2>
-      <div class="pkg">
-        <div class="pkg-col pkg-main">
-          <div class="pkg-t">표준 패키지${pricing ? ` · ${pricing.basic}` : ''}</div>
+      <h2 class="land-h"><span>04</span>어디까지 필요한지에 따라, 세 가지로 나눴습니다</h2>
+      <div class="pkg3">
+        <div class="p-card">
+          <div class="p-for">국내 거래처를 상대하는 제조기업</div>
+          <div class="p-name">회사소개형</div>
+          ${pricing ? `<div class="p-price">${pricing.basic}</div>` : '<div class="p-price">상담 후 견적</div>'}
           <ul>
             <li>홈 · 제품(사양표) · 설비·인증 · 납품사례 · 회사소개</li>
-            <li>도면 첨부 견적 폼 — 담당자 메일·문자 알림</li>
+            <li>도면 첨부 견적 폼 — 메일·문자 알림</li>
             <li>카탈로그·회사소개서 다운로드</li>
-            <li>원고 인터뷰·작성 (자료가 없어도 진행)</li>
-            <li>반응형 모바일 · 네이버/구글 검색 등록</li>
           </ul>
         </div>
-        <div class="pkg-col">
-          <div class="pkg-t">옵션</div>
+        <div class="p-card p-hot">
+          <div class="p-for">해외 바이어를 상대하는 제조기업</div>
+          <div class="p-name">다국어형</div>
+          ${pricing ? `<div class="p-price">${pricing.multilang}</div>` : '<div class="p-price">상담 후 견적</div>'}
           <ul>
-            <li>영문(다국어) 페이지 — 바이어 용어로 작성${pricing ? ` · ${pricing.multilang}` : ''}</li>
-            <li>거래처·일반 판매 쇼핑몰${pricing ? ` · ${pricing.commerce}` : ''}</li>
-            <li>AI 기능 — 견적 계산기 · 상담 챗봇 등</li>
-            <li>제품 촬영 연계 · 기존 사진 보정</li>
+            <li>회사소개형 구성 전체 포함</li>
+            <li>영문 등 언어 2개 기준 — 바이어 용어로 작성</li>
+            <li>언어별 견적 요청 폼</li>
+          </ul>
+        </div>
+        <div class="p-card">
+          <div class="p-for">제품을 직접 판매하는 제조기업</div>
+          <div class="p-name">제조 유통형</div>
+          ${pricing ? `<div class="p-price">${pricing.commerce}</div>` : '<div class="p-price">상담 후 견적</div>'}
+          <ul>
+            <li>회사소개형 구성 전체 포함</li>
+            <li>거래처 전용·일반 판매 쇼핑몰 (회원·결제·배송)</li>
+            <li>상세페이지 템플릿</li>
           </ul>
         </div>
       </div>
-      <p class="pkg-note">자체 코드로 만들어 <b>빌더 월 이용료가 없고</b>, 소스와 소유권을 100% 인계합니다. ${pricing ? '표시 금액은 VAT 별도입니다.' : '구성과 분량을 보고 견적을 드립니다 — 하루 안에 회신합니다.'}</p>
+      <div class="incl">
+        <div class="incl-t">어떤 유형이든 기본 포함</div>
+        <ul>
+          <li>소스·소유권 100% 인계</li>
+          <li>원고 인터뷰·작성 (자료가 없어도 진행)</li>
+          <li>반응형 모바일</li>
+          <li>네이버·구글 검색 등록</li>
+          <li>관리 화면 교육 — 제품·실적 직접 등록</li>
+          <li>저희 코드 오류는 기간 없이 무상 수리</li>
+        </ul>
+      </div>
+      <p class="pkg-note">자체 코드로 만들어 <b>빌더 월 이용료가 없습니다.</b> ${pricing ? '표시 금액은 VAT 별도입니다.' : '구성과 분량을 보고 견적을 드립니다 — 하루 안에 회신합니다.'} AI 기능(견적 계산기·상담 챗봇), 제품 촬영 연계는 옵션으로 더할 수 있습니다.</p>
     </section>
 
     <section class="land-sec">
@@ -346,6 +418,7 @@ ${sidebar('home')}
 
   </div>
 </main>
+${foot()}
 <script>
 (function(){
   var cards=document.querySelectorAll('.land-grid .card');
@@ -427,6 +500,7 @@ ${p.features && p.features.length ? `    <section class="work-section">
     </nav>
   </article>
 </main>
+${foot()}
 </body>
 </html>
 `;
@@ -468,6 +542,7 @@ ${sidebar('about')}
     <p>${SITE.corp} · ${SITE.address}</p>
   </div>
 </main>
+${foot()}
 </body>
 </html>
 `;
@@ -494,6 +569,7 @@ ${sidebar('contact')}
     </div>
   </div>
 </main>
+${foot()}
 </body>
 </html>
 `;
@@ -525,6 +601,7 @@ ${sidebar('')}
     <a class="live-cta" href="/">Works로 돌아가기</a>
   </div>
 </main>
+${foot()}
 </body>
 </html>
 `;
