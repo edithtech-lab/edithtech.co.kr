@@ -185,11 +185,13 @@ function buildHome() {
     { slug: 'edithplasticcom', name: '이디스플라스틱', tag: '산업용 소재 · 국/영문', desc: '판매와 제조 협력(대성베크라이트) 구조를 첫 화면에서 구분해 보여주는 소재 사이트.', live: 'https://edith-plastic.com' },
     { slug: 'dude', name: '두드브루어리', tag: '식품 제조 · 양조', desc: '농업회사법인 양조장의 제품·스토어 허브. 제조 브랜드의 얼굴을 만듭니다.', live: 'https://dudebrewery.co.kr' },
   ];
-  const collage1 = ['edithplastic', 'demohanbit', 'dude'];
-  const collage2 = ['edithplasticcom', 'demopurelab'];
+  const collage1 = ['edithplastic', 'demohanbit', 'demosujinglass'];
+  const collage2 = ['edithplasticcom', 'demohansung', 'demopurelab'];
   const demoCards = [
-    { slug: 'demohanbit', name: '한빛정밀', tag: '금속 정밀가공 · CNC', desc: '사양표·설비·실적·도면 견적 폼까지 — 가공업 표준 구성 시안.', live: '/showroom/hanbit/' },
-    { slug: 'demopurelab', name: '퓨어랩', tag: '화장품 OEM · ODM', desc: '제형 카탈로그·CGMP 인증·샘플 의뢰 — OEM 제조사 구성 시안.', live: '/showroom/purelab/' },
+    { slug: 'demohanbit', name: '한빛정밀', tag: '금속 정밀가공 · CNC', desc: '공차·소재 사양표, 설비 목록, 도면 첨부 견적 폼.', live: '/showroom/hanbit/' },
+    { slug: 'demosujinglass', name: '서진유리', tag: '복층유리 · 시스템창호', desc: 'KS 인증, 제품 치수표, 실측 치수 당일 견적 폼.', live: '/showroom/sujinglass/' },
+    { slug: 'demohansung', name: '한성공조', tag: '공조기 · 냉각탑 제조', desc: 'CMH·RT 제작 범위, 시운전 성적, 사양 검토 요청.', live: '/showroom/hansung/' },
+    { slug: 'demopurelab', name: '퓨어랩', tag: '화장품 OEM · ODM', desc: '제형 카탈로그, CGMP 인증, 샘플 의뢰 폼.', live: '/showroom/purelab/' },
   ];
   const pricing = SITE.pricing;
 
@@ -215,7 +217,7 @@ ${sidebar('home')}
     <section class="hero hero-split">
       <div class="hero-copy">
         <p class="eyebrow">제조업 홈페이지 제작 · ${SITE.brandEn}</p>
-        <h1>견적 문의가<br>들어오는<br>제조업 홈페이지</h1>
+        <h1>도면이 도착하는<br>제조업 홈페이지</h1>
         <p class="hero-lead">우리도 매일 도면을 받습니다. 가공 주문을 받는 <a href="https://www.edithcnc.com" target="_blank" rel="noopener">이디스CNC</a>, 소재를 파는 <a href="https://edith-plastic.com" target="_blank" rel="noopener">이디스플라스틱</a>을 직접 만들어 운영하는 팀이, 구매담당자가 무엇을 보고 견적을 넣는지 아는 홈페이지를 만듭니다.</p>
         <div class="hero-cta">
           <a class="live-cta" href="mailto:${SITE.email}?subject=${encodeURIComponent('[제조업 홈페이지] 견적 상담')}">견적 상담하기</a>
@@ -272,21 +274,21 @@ ${sidebar('home')}
         <div class="vs-col">
           <div class="vs-t">흔한 제조기업 홈페이지</div>
           <ul>
-            <li>인사말과 연혁이 첫 화면</li>
-            <li>설명 없는 제품 사진</li>
-            <li>PDF 안에만 있는 설비·인증</li>
-            <li>전화로만 받는 견적</li>
-            <li>기계번역 그대로인 영문</li>
+            <li>첫 화면이 대표 인사말과 연혁</li>
+            <li>제품 사진엔 규격도 공차도 없음</li>
+            <li>설비와 인증서는 PDF 다운로드 속에</li>
+            <li>견적 안내는 "전화 주세요" 한 줄</li>
+            <li>영문판은 메뉴만 번역돼 있음</li>
           </ul>
         </div>
         <div class="vs-col is-us">
           <div class="vs-t">${SITE.brandKo}가 만드는 홈페이지</div>
           <ul>
-            <li>품목·사양표가 첫 화면</li>
-            <li>설비·공정·인증을 한 화면에</li>
-            <li>카탈로그·회사소개서 바로 다운로드</li>
-            <li>도면 첨부 견적 폼 + 메일·문자 알림</li>
-            <li>바이어가 읽는 영문 페이지</li>
+            <li>첫 화면에서 품목과 사양표 확인</li>
+            <li>제품마다 재질·규격·공차 표</li>
+            <li>설비 목록과 인증서를 화면에서 바로</li>
+            <li>도면을 올리면 견적 요청이 메일로</li>
+            <li>바이어 문의 폼까지 영문으로</li>
           </ul>
         </div>
       </div>
