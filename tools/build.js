@@ -156,6 +156,7 @@ function buildHome() {
     { slug: 'edithplasticcom', name: '이디스플라스틱', tag: '산업용 소재 · 국/영문', desc: '판매와 제조 협력(대성베크라이트) 구조를 첫 화면에서 구분해 보여주는 소재 사이트.', live: 'https://edith-plastic.com' },
     { slug: 'dude', name: '두드브루어리', tag: '식품 제조 · 양조', desc: '농업회사법인 양조장의 제품·스토어 허브. 제조 브랜드의 얼굴을 만듭니다.', live: 'https://dudebrewery.co.kr' },
   ];
+  const collage = ['edithplastic', 'brandchecker', 'dude', 'edithplasticcom', 'godnyotti', 'sonsujor'];
   const pricing = SITE.pricing;
 
   const html = `${head({
@@ -174,22 +175,48 @@ function buildHome() {
     },
   })}
 ${sidebar('home')}
-<main class="main">
+<main class="main landing-main">
   <div class="landing">
 
-    <section class="hero">
-      <p class="eyebrow">제조업 홈페이지 제작 · ${SITE.brandEn}</p>
-      <h1>견적 문의가 들어오는<br>제조업 홈페이지</h1>
-      <p class="hero-lead">우리도 매일 도면을 받습니다. 가공 주문을 받는 <a href="https://www.edithcnc.com" target="_blank" rel="noopener">이디스CNC</a>, 산업용 소재를 파는 <a href="https://edith-plastic.com" target="_blank" rel="noopener">이디스플라스틱</a> — 두 제조 사이트를 직접 만들어 운영하는 팀이, 구매담당자가 무엇을 보고 견적을 넣는지 아는 홈페이지를 만듭니다.</p>
-      <div class="hero-cta">
-        <a class="live-cta" href="mailto:${SITE.email}?subject=${encodeURIComponent('[제조업 홈페이지] 견적 상담')}">견적 상담하기</a>
-        <a class="ghost-cta" href="/works.html">제작 사례 보기</a>
+    <section class="hero hero-split">
+      <div class="hero-copy">
+        <p class="eyebrow">제조업 홈페이지 제작 · ${SITE.brandEn}</p>
+        <h1>견적 문의가<br>들어오는<br>제조업 홈페이지</h1>
+        <p class="hero-lead">우리도 매일 도면을 받습니다. 가공 주문을 받는 <a href="https://www.edithcnc.com" target="_blank" rel="noopener">이디스CNC</a>, 소재를 파는 <a href="https://edith-plastic.com" target="_blank" rel="noopener">이디스플라스틱</a>을 직접 만들어 운영하는 팀이, 구매담당자가 무엇을 보고 견적을 넣는지 아는 홈페이지를 만듭니다.</p>
+        <div class="hero-cta">
+          <a class="live-cta" href="mailto:${SITE.email}?subject=${encodeURIComponent('[제조업 홈페이지] 견적 상담')}">견적 상담하기</a>
+          <a class="ghost-cta" href="/works.html">제작 사례 보기</a>
+        </div>
+        <ul class="badges">
+          <li><b>제조업 직접 운영</b><span>가공·소재 사이트 영업 중</span></li>
+          <li><b>자체 코드 개발</b><span>빌더 월 이용료 없음</span></li>
+          <li><b>소스 100% 인계</b><span>소유권·관리 화면까지</span></li>
+        </ul>
       </div>
-      <ul class="badges">
-        <li><b>제조업 직접 운영</b><span>가공·소재 사이트를 영업 중</span></li>
-        <li><b>자체 코드 개발</b><span>빌더 월 이용료 없음</span></li>
-        <li><b>소스 100% 인계</b><span>소유권·관리 화면까지</span></li>
-      </ul>
+      <div class="hero-collage" aria-hidden="true">
+        <div class="col">
+          ${collage.slice(0, 3).map((s) => `<img src="/assets/work/${s}/poster.webp" alt="" loading="eager">`).join('\n          ')}
+        </div>
+        <div class="col col-off">
+          ${collage.slice(3).map((s) => `<img src="/assets/work/${s}/poster.webp" alt="" loading="eager">`).join('\n          ')}
+        </div>
+      </div>
+    </section>
+
+    <section class="stat-band bleed">
+      <div class="stat">
+        <b>11곳</b>
+        <span>직접 만들어 운영하는<br>사이트 — 전부 영업 중</span>
+      </div>
+      <div class="stat">
+        <b>2곳</b>
+        <span>그중 우리가 운영하는<br>제조 사이트 (가공·소재)</span>
+      </div>
+      <div class="stat">
+        <b>100%</b>
+        <span>소스·소유권 인계<br>빌더 월 이용료 없음</span>
+      </div>
+      <p class="stat-note">${SITE.brandKo}는 에이전시이기 전에 제조업 당사자입니다. 도면 받는 쪽의 사정을 알고 만듭니다.</p>
     </section>
 
     <section class="land-sec">
@@ -201,12 +228,12 @@ ${sidebar('home')}
         <div class="q"><i>03</i><b>"설비는 갖췄는가"</b><span>장비명·규격·대수 목록</span></div>
         <div class="q"><i>04</i><b>"믿을 만한가"</b><span>인증·특허·시험성적서</span></div>
         <div class="q"><i>05</i><b>"납품해 봤는가"</b><span>실적과 적용 사례</span></div>
-        <div class="q"><i>06</i><b>"견적은 어떻게 넣는가"</b><span>도면 첨부 견적 폼</span></div>
+        <div class="q q-punch"><b>이 대답을<br>홈페이지가 하게 하세요.</b><span>전화와 명함만으로는 다 전할 수 없습니다.</span></div>
       </div>
     </section>
 
-    <section class="land-sec">
-      <h2 class="land-h"><span>02</span>보여주는 홈페이지가 아니라, 견적 받는 홈페이지</h2>
+    <section class="dark-band bleed">
+      <h2 class="land-h light"><span>02</span>보여주는 홈페이지가 아니라, 견적 받는 홈페이지</h2>
       <div class="vs">
         <div class="vs-col">
           <div class="vs-t">흔한 제조기업 홈페이지</div>
@@ -229,16 +256,33 @@ ${sidebar('home')}
           </ul>
         </div>
       </div>
+      <div class="proof">
+        <figure>
+          <div class="browser dark-frame">
+            <div class="browser-bar"><i></i><i></i><i></i><span>edithcnc.com — 견적 문의</span></div>
+            <img src="/assets/work/edithplastic/feat2.webp" alt="이디스CNC 도면 첨부 견적 문의 화면" loading="lazy">
+          </div>
+          <figcaption>실제로 주문을 받는 견적 화면 — 용도·수량·납기·도면을 한 번에 받습니다.</figcaption>
+        </figure>
+        <figure>
+          <div class="browser dark-frame">
+            <div class="browser-bar"><i></i><i></i><i></i><span>edithcnc.com — 소재 상세</span></div>
+            <img src="/assets/work/edithplastic/feat1.webp" alt="소재별 가공 스펙 페이지" loading="lazy">
+          </div>
+          <figcaption>소재별 스펙과 용도를 정리한 상세 — 구매담당자가 찾는 순서대로.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="land-sec">
       <h2 class="land-h"><span>03</span>포트폴리오 이미지가 아니라, 지금 영업 중인 화면으로 확인하세요</h2>
-      <p class="land-sub">아래는 전부 저희가 직접 만들어 지금도 운영하는 제조 사이트입니다. 견적 폼까지 실제로 눌러보세요.</p>
+      <p class="land-sub">아래는 전부 저희가 직접 만들어 지금도 운영하는 제조 사이트입니다. 카드에 마우스를 올리면 실제 화면이 움직입니다.</p>
       <div class="grid land-grid">
         ${mfgCards.map((c) => `
         <div class="card">
           <a class="media" href="${c.live}" target="_blank" rel="noopener">
             <img src="/assets/work/${c.slug}/poster.webp" alt="${c.name}" loading="lazy">
+            <video muted loop playsinline preload="none" data-src="/assets/work/${c.slug}/scroll.mp4"></video>
           </a>
           <div class="info"><span class="name">${c.name}</span><span class="meta">${c.tag}</span></div>
           <div class="tag">${c.desc}</div>
@@ -251,7 +295,7 @@ ${sidebar('home')}
     <section class="land-sec">
       <h2 class="land-h"><span>04</span>상품 구성</h2>
       <div class="pkg">
-        <div class="pkg-col">
+        <div class="pkg-col pkg-main">
           <div class="pkg-t">표준 패키지${pricing ? ` · ${pricing.basic}` : ''}</div>
           <ul>
             <li>홈 · 제품(사양표) · 설비·인증 · 납품사례 · 회사소개</li>
@@ -294,14 +338,28 @@ ${sidebar('home')}
       </div>
     </section>
 
-    <section class="land-cta">
+    <section class="land-cta bleed">
       <h2>어떤 공장의 홈페이지가 필요하세요?</h2>
       <p>품목과 현재 상황을 간단히 적어 보내주시면, 하루 안에 구성안과 함께 회신드립니다.</p>
-      <a class="contact-big" href="mailto:${SITE.email}?subject=${encodeURIComponent('[제조업 홈페이지] 견적 상담')}">${SITE.email}</a>
+      <a class="contact-big light" href="mailto:${SITE.email}?subject=${encodeURIComponent('[제조업 홈페이지] 견적 상담')}">${SITE.email}</a>
     </section>
 
   </div>
 </main>
+<script>
+(function(){
+  var cards=document.querySelectorAll('.land-grid .card');
+  var touch=matchMedia('(hover: none)').matches;
+  function play(card){var v=card.querySelector('video');if(!v)return;if(!v.src)v.src=v.dataset.src;v.play().then(function(){card.querySelector('.media').classList.add('playing')}).catch(function(){})}
+  function stop(card){var v=card.querySelector('video');if(!v||!v.src)return;v.pause();v.currentTime=0;card.querySelector('.media').classList.remove('playing')}
+  if(touch){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?play(e.target):stop(e.target)})},{threshold:.6});
+    cards.forEach(function(c){io.observe(c)});
+  }else{
+    cards.forEach(function(c){c.addEventListener('mouseenter',function(){play(c)});c.addEventListener('mouseleave',function(){stop(c)})});
+  }
+})();
+</script>
 </body>
 </html>
 `;
