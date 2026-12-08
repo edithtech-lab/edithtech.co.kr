@@ -12,8 +12,10 @@ const SITE = {
   corp: '주식회사 이디스테크',
   bizNo: '889-88-03316',
   address: '서울특별시 금천구 두산로 70, A동 13층 1308-3호',
-  intro: '웹사이트를 만들고, 직접 운영해 본 팀이 만듭니다. 브랜드 사이트부터 결제가 붙는 SaaS까지 — 기획, 디자인, 개발, 배포·운영을 한 팀이 끝까지 책임집니다.',
-  description: '이디스하우스는 브랜드 사이트·SaaS·웹 서비스를 기획부터 디자인, 개발, 운영까지 완결하는 웹 에이전시입니다.',
+  intro: '제조업을 직접 운영하는 제작팀입니다. 가공 주문을 받는 이디스CNC, 소재를 파는 이디스플라스틱을 만들어 운영하며, 견적 문의가 들어오는 제조업 홈페이지를 만듭니다.',
+  description: '제조업 홈페이지 제작 — 제조업을 직접 운영하는 팀이 제품 사양표, 설비·인증, 도면 첨부 견적 폼까지 자체 코드로 만듭니다. 빌더 이용료 없음, 소스 100% 인계.',
+  // 가격 공개가 확정되면 여기에 채우면 홈 상품 섹션에 노출됩니다. null이면 "상담 후 견적"으로 표기.
+  pricing: null, // 예: { basic: '000만원~', multilang: '000만원~', commerce: '000만원~' }
 };
 
 const TYPES = [
@@ -56,9 +58,10 @@ function sidebar(active) {
   return `
 <aside class="sidebar">
   <a href="/" class="wordmark">${SITE.brandKo}<span class="reg">®</span><span class="wordmark-sub">${SITE.brandEn}</span></a>
-  <p class="side-intro"><b>만들고, 직접 운영해 본 팀.</b><br>브랜드 사이트부터 결제가 붙는 SaaS까지, 기획·디자인·개발·운영을 한 팀이 완결합니다.</p>
+  <p class="side-intro"><b>제조업을 직접 운영하는 제작팀.</b><br>가공 주문을 받는 이디스CNC, 소재를 파는 이디스플라스틱을 운영하며, 견적 문의가 들어오는 제조업 홈페이지를 만듭니다.</p>
   <nav class="side-nav">
-    <a href="/"${cls('works')}>Works</a>
+    <a href="/"${cls('home')}>제조업 홈페이지</a>
+    <a href="/works.html"${cls('works')}>Works</a>
     <a href="/about.html"${cls('about')}>About</a>
     <a href="/contact.html"${cls('contact')}>Contact</a>
   </nav>
@@ -69,8 +72,8 @@ function sidebar(active) {
 </aside>`;
 }
 
-// ---------- index ----------
-function buildIndex() {
+// ---------- works (쇼룸 그리드) ----------
+function buildWorks() {
   const chips = TYPES.map(
     (t) => `<button class="chip${t.key === 'all' ? ' active' : ''}" data-type="${t.key}">${t.label}</button>`
   ).join('\n    ');
@@ -102,9 +105,9 @@ function buildIndex() {
   };
 
   const html = `${head({
-    title: `${SITE.brandKo} — 웹사이트 제작 에이전시`,
-    desc: SITE.description,
-    url: SITE.domain + '/',
+    title: `Works — ${SITE.brandKo} 제작 사례`,
+    desc: '이디스하우스가 직접 만들어 운영하는 사이트들 — 제조 B2B, SaaS, 웹 서비스 제작 사례.',
+    url: SITE.domain + '/works.html',
     jsonld,
   })}
 ${sidebar('works')}
@@ -143,6 +146,165 @@ ${cards}
 </body>
 </html>
 `;
+  fs.writeFileSync(path.join(ROOT, 'works.html'), html);
+}
+
+// ---------- home (제조사 타깃 영업 랜딩) ----------
+function buildHome() {
+  const mfgCards = [
+    { slug: 'edithplastic', name: '이디스CNC', tag: '플라스틱 가공 B2B', desc: '도면을 받아 그대로 깎는 가공 주문 사이트. 모든 섹션이 견적 문의로 수렴합니다.', live: 'https://www.edithcnc.com' },
+    { slug: 'edithplasticcom', name: '이디스플라스틱', tag: '산업용 소재 · 국/영문', desc: '판매와 제조 협력(대성베크라이트) 구조를 첫 화면에서 구분해 보여주는 소재 사이트.', live: 'https://edith-plastic.com' },
+    { slug: 'dude', name: '두드브루어리', tag: '식품 제조 · 양조', desc: '농업회사법인 양조장의 제품·스토어 허브. 제조 브랜드의 얼굴을 만듭니다.', live: 'https://dudebrewery.co.kr' },
+  ];
+  const pricing = SITE.pricing;
+
+  const html = `${head({
+    title: `제조업 홈페이지 제작 — ${SITE.brandKo}`,
+    desc: SITE.description,
+    url: SITE.domain + '/',
+    jsonld: {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: SITE.corp,
+      alternateName: SITE.brandEn,
+      url: SITE.domain + '/',
+      email: SITE.email,
+      taxID: SITE.bizNo,
+      address: { '@type': 'PostalAddress', streetAddress: '두산로 70, A동 13층 1308-3호', addressLocality: '금천구', addressRegion: '서울특별시', postalCode: '08584', addressCountry: 'KR' },
+    },
+  })}
+${sidebar('home')}
+<main class="main">
+  <div class="landing">
+
+    <section class="hero">
+      <p class="eyebrow">제조업 홈페이지 제작 · ${SITE.brandEn}</p>
+      <h1>견적 문의가 들어오는<br>제조업 홈페이지</h1>
+      <p class="hero-lead">우리도 매일 도면을 받습니다. 가공 주문을 받는 <a href="https://www.edithcnc.com" target="_blank" rel="noopener">이디스CNC</a>, 산업용 소재를 파는 <a href="https://edith-plastic.com" target="_blank" rel="noopener">이디스플라스틱</a> — 두 제조 사이트를 직접 만들어 운영하는 팀이, 구매담당자가 무엇을 보고 견적을 넣는지 아는 홈페이지를 만듭니다.</p>
+      <div class="hero-cta">
+        <a class="live-cta" href="mailto:${SITE.email}?subject=${encodeURIComponent('[제조업 홈페이지] 견적 상담')}">견적 상담하기</a>
+        <a class="ghost-cta" href="/works.html">제작 사례 보기</a>
+      </div>
+      <ul class="badges">
+        <li><b>제조업 직접 운영</b><span>가공·소재 사이트를 영업 중</span></li>
+        <li><b>자체 코드 개발</b><span>빌더 월 이용료 없음</span></li>
+        <li><b>소스 100% 인계</b><span>소유권·관리 화면까지</span></li>
+      </ul>
+    </section>
+
+    <section class="land-sec">
+      <h2 class="land-h"><span>01</span>구매담당자는 전화하기 전에 이것부터 찾습니다</h2>
+      <p class="land-sub">이디스CNC 견적 메일함에 쌓이는 문의들이 알려준 사실입니다. 묻기 전에 확인하고 오는 것들 — 홈페이지에 이게 없으면 비교 후보에 들지 못합니다.</p>
+      <div class="q-grid">
+        <div class="q"><i>01</i><b>"이 품목을 하는 곳인가"</b><span>품목별 제품 소개와 사양표</span></div>
+        <div class="q"><i>02</i><b>"우리 규격이 되는가"</b><span>소재·규격·공차가 적힌 스펙</span></div>
+        <div class="q"><i>03</i><b>"설비는 갖췄는가"</b><span>장비명·규격·대수 목록</span></div>
+        <div class="q"><i>04</i><b>"믿을 만한가"</b><span>인증·특허·시험성적서</span></div>
+        <div class="q"><i>05</i><b>"납품해 봤는가"</b><span>실적과 적용 사례</span></div>
+        <div class="q"><i>06</i><b>"견적은 어떻게 넣는가"</b><span>도면 첨부 견적 폼</span></div>
+      </div>
+    </section>
+
+    <section class="land-sec">
+      <h2 class="land-h"><span>02</span>보여주는 홈페이지가 아니라, 견적 받는 홈페이지</h2>
+      <div class="vs">
+        <div class="vs-col">
+          <div class="vs-t">흔한 제조기업 홈페이지</div>
+          <ul>
+            <li>인사말과 연혁이 첫 화면</li>
+            <li>설명 없는 제품 사진</li>
+            <li>PDF 안에만 있는 설비·인증</li>
+            <li>전화로만 받는 견적</li>
+            <li>기계번역 그대로인 영문</li>
+          </ul>
+        </div>
+        <div class="vs-col is-us">
+          <div class="vs-t">${SITE.brandKo}가 만드는 홈페이지</div>
+          <ul>
+            <li>품목·사양표가 첫 화면</li>
+            <li>설비·공정·인증을 한 화면에</li>
+            <li>카탈로그·회사소개서 바로 다운로드</li>
+            <li>도면 첨부 견적 폼 + 메일·문자 알림</li>
+            <li>바이어가 읽는 영문 페이지</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="land-sec">
+      <h2 class="land-h"><span>03</span>포트폴리오 이미지가 아니라, 지금 영업 중인 화면으로 확인하세요</h2>
+      <p class="land-sub">아래는 전부 저희가 직접 만들어 지금도 운영하는 제조 사이트입니다. 견적 폼까지 실제로 눌러보세요.</p>
+      <div class="grid land-grid">
+        ${mfgCards.map((c) => `
+        <div class="card">
+          <a class="media" href="${c.live}" target="_blank" rel="noopener">
+            <img src="/assets/work/${c.slug}/poster.webp" alt="${c.name}" loading="lazy">
+          </a>
+          <div class="info"><span class="name">${c.name}</span><span class="meta">${c.tag}</span></div>
+          <div class="tag">${c.desc}</div>
+          <div class="card-links"><a href="${c.live}" target="_blank" rel="noopener">사이트 방문 ↗</a> · <a href="/work/${c.slug}/">케이스 스터디</a></div>
+        </div>`).join('\n')}
+      </div>
+      <p class="land-more">이 밖에 SaaS·웹 서비스 ${PROJECTS.length - 3}건을 직접 만들어 운영합니다 — <a href="/works.html">전체 사례 보기 →</a></p>
+    </section>
+
+    <section class="land-sec">
+      <h2 class="land-h"><span>04</span>상품 구성</h2>
+      <div class="pkg">
+        <div class="pkg-col">
+          <div class="pkg-t">표준 패키지${pricing ? ` · ${pricing.basic}` : ''}</div>
+          <ul>
+            <li>홈 · 제품(사양표) · 설비·인증 · 납품사례 · 회사소개</li>
+            <li>도면 첨부 견적 폼 — 담당자 메일·문자 알림</li>
+            <li>카탈로그·회사소개서 다운로드</li>
+            <li>원고 인터뷰·작성 (자료가 없어도 진행)</li>
+            <li>반응형 모바일 · 네이버/구글 검색 등록</li>
+          </ul>
+        </div>
+        <div class="pkg-col">
+          <div class="pkg-t">옵션</div>
+          <ul>
+            <li>영문(다국어) 페이지 — 바이어 용어로 작성${pricing ? ` · ${pricing.multilang}` : ''}</li>
+            <li>거래처·일반 판매 쇼핑몰${pricing ? ` · ${pricing.commerce}` : ''}</li>
+            <li>AI 기능 — 견적 계산기 · 상담 챗봇 등</li>
+            <li>제품 촬영 연계 · 기존 사진 보정</li>
+          </ul>
+        </div>
+      </div>
+      <p class="pkg-note">자체 코드로 만들어 <b>빌더 월 이용료가 없고</b>, 소스와 소유권을 100% 인계합니다. ${pricing ? '표시 금액은 VAT 별도입니다.' : '구성과 분량을 보고 견적을 드립니다 — 하루 안에 회신합니다.'}</p>
+    </section>
+
+    <section class="land-sec">
+      <h2 class="land-h"><span>05</span>진행 순서</h2>
+      <div class="steps">
+        <div class="step"><div><div class="t">인터뷰 · 자료 정리</div><div class="d">제품, 설비, 거래 방식을 확인합니다. 카탈로그가 없어도 인터뷰로 원고를 만듭니다.</div></div></div>
+        <div class="step"><div><div class="t">구조 · 시안</div><div class="d">구매담당자 동선 기준으로 페이지 구조를 설계하고 PC 시안을 먼저 공유합니다.</div></div></div>
+        <div class="step"><div><div class="t">제작 · 연동</div><div class="d">견적 폼, 알림, 다국어 등 필요한 기능을 붙여 실제로 동작하게 만듭니다.</div></div></div>
+        <div class="step"><div><div class="t">검수 · 오픈 · 인계</div><div class="d">문의 흐름을 함께 검수하고, 도메인 연결·검색 등록 후 소유권을 넘깁니다.</div></div></div>
+      </div>
+    </section>
+
+    <section class="land-sec">
+      <h2 class="land-h"><span>06</span>자주 묻는 질문</h2>
+      <div class="faq">
+        <details><summary>사진이나 카탈로그 같은 자료가 없습니다.</summary><p>괜찮습니다. 담당자 인터뷰로 품목·설비·실적을 정리해 원고를 함께 만듭니다. 보유 사진은 보정해서 쓰고, 새 촬영이 필요하면 작가를 연계합니다.</p></details>
+        <details><summary>지금 홈페이지가 이미 있는데요.</summary><p>기존 사이트의 내용과 유입을 살리면서 구조만 견적 중심으로 바꾸는 리뉴얼도 진행합니다. 현재 사이트 주소를 보내주시면 무엇을 바꿔야 할지 먼저 짚어드립니다.</p></details>
+        <details><summary>설비나 거래처를 다 공개하기 어렵습니다.</summary><p>공개 범위는 담당자와 항목별로 정합니다. 수치는 범위로 쓰고, 민감한 거래처는 업종으로만 표기하는 방식도 있습니다.</p></details>
+        <details><summary>완성 후 수정은 어떻게 하나요.</summary><p>제품·실적 등록은 관리 화면에서 직접 할 수 있게 인계하고 사용법을 알려드립니다. 저희 코드의 오류는 기간 없이 무상으로 고칩니다.</p></details>
+      </div>
+    </section>
+
+    <section class="land-cta">
+      <h2>어떤 공장의 홈페이지가 필요하세요?</h2>
+      <p>품목과 현재 상황을 간단히 적어 보내주시면, 하루 안에 구성안과 함께 회신드립니다.</p>
+      <a class="contact-big" href="mailto:${SITE.email}?subject=${encodeURIComponent('[제조업 홈페이지] 견적 상담')}">${SITE.email}</a>
+    </section>
+
+  </div>
+</main>
+</body>
+</html>
+`;
   fs.writeFileSync(path.join(ROOT, 'index.html'), html);
 }
 
@@ -168,7 +330,7 @@ function buildWork(p, i) {
 ${sidebar('works')}
 <main class="main">
   <article class="work">
-    <a class="back" href="/">← Works</a>
+    <a class="back" href="/works.html">← Works</a>
     <div class="work-hero"><img src="/assets/work/${p.slug}/poster.webp" alt="${p.name} 메인 화면"></div>
     <h1 class="work-title">${p.name}</h1>
     <p class="work-tagline">${p.tagline}</p>
@@ -282,7 +444,7 @@ ${sidebar('contact')}
 
 // ---------- sitemap / 404 ----------
 function buildSitemap() {
-  const urls = ['/', '/about.html', '/contact.html', ...PROJECTS.map((p) => `/work/${p.slug}/`)];
+  const urls = ['/', '/works.html', '/about.html', '/contact.html', ...PROJECTS.map((p) => `/work/${p.slug}/`)];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${SITE.domain}${u}</loc></url>`).join('\n')}
@@ -311,10 +473,11 @@ ${sidebar('')}
   fs.writeFileSync(path.join(ROOT, '404.html'), html);
 }
 
-buildIndex();
+buildHome();
+buildWorks();
 PROJECTS.forEach(buildWork);
 buildAbout();
 buildContact();
 buildSitemap();
 build404();
-console.log(`빌드 완료: index + about + contact + sitemap + 404 + work ${PROJECTS.length}건`);
+console.log(`빌드 완료: home + works + about + contact + sitemap + 404 + work ${PROJECTS.length}건`);
