@@ -28,7 +28,7 @@ const typeLabel = (k) => (TYPES.find((t) => t.key === k) || {}).label || k;
 
 const ROOT = path.join(__dirname, '..');
 
-const favicon = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='26' fill='%23fff' text-anchor='middle'%3EEH%3C/text%3E%3C/svg%3E`;
+const favicon = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='8' fill='%232b5be3'/%3E%3Cpath d='M9 9h12v3H12.6v2.4H19v3h-6.4V18H21v3H9z' fill='%23fff'/%3E%3C/svg%3E`;
 
 function head({ title, desc, url, ogImage, jsonld }) {
   return `<!doctype html>
@@ -59,7 +59,10 @@ function sidebar(active) {
   return `
 <header class="topbar">
   <div class="topbar-in">
-    <a href="/" class="wordmark"><span class="wm-box">${SITE.brandKo}</span><span class="wm-sub">제조업 홈페이지 제작</span></a>
+    <a href="/" class="wordmark">
+      <svg class="wm-mark" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#2b5be3"/><path d="M9 9h12v3H12.6v2.4H19v3h-6.4V18H21v3H9z" fill="#fff"/></svg>
+      <span class="wm-txt">EDITH<em>HOUSE</em><small>제조업 홈페이지 제작</small></span>
+    </a>
     <nav class="topnav">
       <a href="/"${cls('home')}>홈</a>
       <a href="/works.html"${cls('works')}>제작 사례</a>
@@ -77,8 +80,8 @@ function foot() {
 <footer class="foot">
   <div class="foot-in">
     <div class="foot-brand">
-      <div class="wm-box light">${SITE.brandKo}</div>
-      <p>제조기업 홈페이지 전문.<br>제조업을 직접 운영하는 팀이 만듭니다.</p>
+      <div class="wm-foot"><svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#2b5be3"/><path d="M9 9h12v3H12.6v2.4H19v3h-6.4V18H21v3H9z" fill="#fff"/></svg><b>EDITH<em>HOUSE</em></b></div>
+      <p>제조기업 홈페이지 전문.<br>제조 B2B를 직접 운영해 본 팀이 만듭니다.</p>
     </div>
     <div class="foot-col">
       <div class="foot-t">메뉴</div>
@@ -313,11 +316,13 @@ ${sidebar('home')}
       <div class="grid land-grid demo-grid">
         ${demoCards.map((c) => `
         <div class="card">
-          <a class="media" href="${c.live}" target="_blank" rel="noopener">
-            <span class="demo-badge">업종 시안</span>
-            <img src="/assets/work/${c.slug}/poster.webp" alt="${c.name} 시안" loading="lazy">
-            <video muted loop playsinline preload="none" data-src="/assets/work/${c.slug}/scroll.mp4"></video>
-          </a>
+          <div class="laptop">
+            <a class="media" href="${c.live}" target="_blank" rel="noopener">
+              <span class="demo-badge">업종 시안</span>
+              <img src="/assets/work/${c.slug}/poster.webp" alt="${c.name} 시안" loading="lazy">
+              <video muted loop playsinline preload="none" data-src="/assets/work/${c.slug}/scroll.mp4"></video>
+            </a>
+          </div>
           <div class="info"><span class="name">${c.name}</span><span class="meta">${c.tag}</span></div>
           <div class="tag">${c.desc}</div>
           <div class="card-links"><a href="${c.live}" target="_blank" rel="noopener">시안 열어보기 ↗</a></div>
