@@ -44,34 +44,9 @@
 <main><div class="wn">
   <div class="prose">
     <h1>프로젝트를 이야기해 주세요.</h1>
-    <p class="lead">어떤 사이트가 필요한지, 지금 어떤 상황인지 적어 보내주시면 영업일 1–2일 안에 회신드립니다.</p>
+    <p class="lead">어떤 사이트가 필요하신지 알려주세요. 접수한 내용은 회신 이메일로 답변드립니다.</p>
 
-    <form class="cform" id="cform">
-      <p class="note">아래 내용은 버튼을 누르면 <b>메일 앱의 새 메일로 옮겨집니다.</b> 서버로 바로 전송되는 폼이 아니므로, 메일을 보내셔야 접수됩니다. 메일 앱이 없다면 edithtech@edithtech.co.kr로 직접 보내주세요.</p>
-      <div class="fr">
-        <div><label for="f-type">프로젝트 유형</label>
-          <select id="f-type"><option>기업·서비스 사이트</option><option>제조업 홈페이지</option><option>브랜드·커머스</option><option>웹서비스·웹앱</option><option>기존 사이트 개선</option><option>아직 모르겠어요</option></select></div>
-        <div><label for="f-brand">회사·브랜드명</label><input id="f-brand" placeholder="예: ○○정밀 / ○○브랜드"></div>
-      </div>
-      <div class="fr">
-        <div><label for="f-mail">회신받을 이메일</label><input id="f-mail" type="email" placeholder="name@company.com"></div>
-        <div><label for="f-when">희망 일정</label><select id="f-when"><option>미정 · 상담</option><option>1개월 내</option><option>1~3개월</option><option>3개월 이후</option></select></div>
-      </div>
-      <div class="fr one">
-        <div><label for="f-desc">어떤 사이트가 필요한가요?</label><textarea id="f-desc" placeholder="무엇을 하는 회사인지, 사이트로 무엇을 하고 싶은지 편하게 적어주세요."></textarea></div>
-      </div>
-      <button type="button" class="toggle" id="advBtn" aria-expanded="false">+ 상세 내용 추가 (기존 사이트 · 기능 · 예산)</button>
-      <div class="adv" id="adv">
-        <div class="fr">
-          <div><label for="f-url">기존 사이트 주소 (있다면)</label><input id="f-url" placeholder="https://"></div>
-          <div><label for="f-budget">예산 범위 (선택)</label><select id="f-budget"><option>미정</option><option>~300만 원</option><option>300~700만 원</option><option>700만 원 이상</option></select></div>
-        </div>
-        <div class="fr one">
-          <div><label for="f-feat">필요한 기능 · 참고 링크</label><textarea id="f-feat" placeholder="예: 견적 폼, 다국어, 쇼핑몰 / 참고하고 싶은 사이트 주소"></textarea></div>
-        </div>
-      </div>
-      <button type="button" class="btn-lime" id="sendBtn">메일로 문의 보내기</button>
-    </form>
+    <p><a class="btn-lime" href="/#contact">온라인 상담 접수</a></p>
 
     <h2>Contact</h2>
     <div class="contact-rows">
@@ -133,21 +108,6 @@
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px -10% 0px'});
     document.querySelectorAll('[data-rv]').forEach(function(el){io.observe(el)});
   }
-})();
-</script>
-<script>
-(function(){
-  var advBtn=document.getElementById('advBtn'),adv=document.getElementById('adv');
-  advBtn.addEventListener('click',function(){var o=adv.classList.toggle('open');advBtn.setAttribute('aria-expanded',o);advBtn.textContent=(o?'− 상세 내용 접기':'+ 상세 내용 추가 (기존 사이트 · 기능 · 예산)');});
-  document.getElementById('sendBtn').addEventListener('click',function(){
-    function v(id){var el=document.getElementById(id);return el?el.value.trim():''}
-    var lines=['프로젝트 유형: '+v('f-type'),'회사·브랜드: '+v('f-brand'),'회신 이메일: '+v('f-mail'),'희망 일정: '+v('f-when'),'','설명:',v('f-desc')];
-    if(v('f-url'))lines.push('','기존 사이트: '+v('f-url'));
-    if(v('f-budget')&&v('f-budget')!=='미정')lines.push('예산 범위: '+v('f-budget'));
-    if(v('f-feat'))lines.push('필요 기능·참고: '+v('f-feat'));
-    var subject='[프로젝트 문의] '+(v('f-brand')||'새 프로젝트');
-    location.href='mailto:edithtech@edithtech.co.kr?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
-  });
 })();
 </script>
 </body>

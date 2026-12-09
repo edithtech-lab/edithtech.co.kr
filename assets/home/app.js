@@ -51,6 +51,7 @@
 
   const form = document.querySelector('#contact-form');
   const status = document.querySelector('#form-status');
+  const selectedAnswers = () => selections().map(input => `${input.closest('fieldset').querySelector('legend').textContent} — ${input.value}`);
   const makeInquiry = () => {
     const data = new FormData(form);
     const lines = [
@@ -60,25 +61,23 @@
       `홈페이지: ${data.get('website').trim() || '없음 / 미입력'}`,
       '', '주력 품목 및 필요한 작업:', data.get('message').trim()
     ];
-    const checked = selections();
-    if (checked.length) {
-      lines.push('', '직접 체크한 홈페이지 항목:');
-      checked.forEach(input => lines.push(`${input.closest('fieldset').querySelector('legend').textContent} — ${input.value}`));
-    }
+    const answers = selectedAnswers();
+    if (answers.length) lines.push('', '직접 체크한 홈페이지 항목:', ...answers);
     return { subject: `[홈페이지 상담] ${data.get('company').trim()}`, body: lines.join('\n') };
   };
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    if (!form.reportValidity()) return;
-    const {subject, body} = makeInquiry();
-    const mailto = `mailto:edithtech@edithtech.co.kr?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    if (mailto.length > 1800) {
-      status.textContent = '내용이 길어 메일 앱에서 일부가 빠질 수 있습니다. ‘내용 복사하기’로 전체 내용을 복사한 뒤 위 이메일 주소로 보내주세요. 아직 발송되지 않았습니다.';
-      document.querySelector('#copy-inquiry').focus();
+  const submitButton = form.querySelector('[type="submit"]');
+  form.addEventListener('submit', event => {
+    if (submitButton.disabled) {
+      event.preventDefault();
       return;
     }
-    status.textContent = '메일 앱에서 내용을 확인한 뒤 직접 발송해 주세요. 앱이 열리지 않으면 ‘내용 복사하기’를 이용해 위 이메일 주소로 보내주세요. 아직 접수 완료 상태가 아닙니다.';
-    window.location.href = mailto;
+    form.elements.diagnosis.value = selectedAnswers().join('\n');
+    submitButton.disabled = true;
+    status.textContent = '상담 내용을 보내고 있습니다.';
+  });
+  window.addEventListener('pageshow', () => {
+    submitButton.disabled = false;
+    status.textContent = '';
   });
   document.querySelector('#copy-inquiry').addEventListener('click', async () => {
     if (!form.reportValidity()) return;
@@ -110,7 +109,13 @@
     }, {threshold:0});
     floatingObserver.observe(document.querySelector('.hero'));
     floatingObserver.observe(document.querySelector('#contact'));
-    const motion = new IntersectionObserver(entries => entries.forEach(entry => entry.target.classList.toggle('in-view', entry.isIntersecting)), {threshold:.05});
+    const motion = new IntersectionObserver(entries => {
+      entries.forEach(({target, isIntersecting}) => {
+        target.classList.toggle('in-view', isIntersecting);
+        if (isIntersecting && target.classList.contains('pricing-group')) motion.unobserve(target);
+      });
+    }, {threshold:.05});
     motion.observe(document.querySelector('.ai-section'));
+    document.querySelectorAll('.pricing-group').forEach(group => motion.observe(group));
   }
 })();
