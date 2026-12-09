@@ -34,6 +34,7 @@ td b{font-weight:700}
 .card{border:1px solid var(--line);border-radius:12px;padding:22px}
 .card b{display:block;font-size:16px;margin-bottom:6px}.card span{font-size:13.5px;color:#666;line-height:1.7}
 .band{background:var(--soft)}
+.qlink{color:var(--orange);font-weight:700;font-size:13px}
 .quote{background:var(--ink);color:#fff}
 .quote form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
 .quote label{font-size:12.5px;color:rgba(255,255,255,.55);display:block;margin-bottom:6px}
@@ -49,7 +50,7 @@ footer{background:#101217;color:rgba(255,255,255,.55);font-size:13px;padding:36p
 <body>
 <header><div class="w nav">
   <div class="logo">단단정밀 <i>DANDAN</i></div>
-  <nav><a href="#work">가공 품목</a><a href="#machine">보유 설비</a><a href="#quality">품질·인증</a><a href="#record">납품 실적</a></nav>
+  <nav><a href="#work">가공 품목</a><a href="#machine">보유 설비</a><a href="#quality">품질·인증</a><a href="#record">납품 실적</a><a href="#reorder">재주문·A/S</a></nav>
   <a class="cta" href="#quote">도면 견적 요청</a>
 </div></header>
 
@@ -71,11 +72,12 @@ footer{background:#101217;color:rgba(255,255,255,.55);font-size:13px;padding:36p
   <h2>가공 품목과 사양</h2>
   <table>
     <tr><th>구분</th><th>소재</th><th>최대 크기</th><th>공차</th><th>비고</th></tr>
-    <tr><td><b>머시닝센터 (3·5축)</b></td><td>AL6061 · SUS304 · 티타늄</td><td>800 × 500 × 450 mm</td><td>±0.005 mm</td><td>시제품 1개~</td></tr>
-    <tr><td><b>CNC 선반</b></td><td>SUS · SCM · 황동</td><td>Ø320 × 650 mm</td><td>±0.008 mm</td><td>복합가공 대응</td></tr>
-    <tr><td><b>와이어 컷</b></td><td>공구강 · 초경</td><td>400 × 300 mm</td><td>±0.003 mm</td><td>열처리 후 가공</td></tr>
+    <tr><td><b>머시닝센터 (3·5축)</b></td><td>AL6061 · SUS304 · 티타늄</td><td>800 × 500 × 450 mm</td><td>±0.005 mm까지</td><td><a class="qlink" href="?cat=milling#quote">이 품목 견적 →</a></td></tr>
+    <tr><td><b>CNC 선반</b></td><td>SUS · SCM · 황동</td><td>Ø320 × 650 mm</td><td>±0.008 mm</td><td><a class="qlink" href="?cat=turning#quote">이 품목 견적 →</a></td></tr>
+    <tr><td><b>와이어 컷</b></td><td>공구강 · 초경</td><td>400 × 300 mm</td><td>±0.003 mm</td><td><a class="qlink" href="?cat=wire#quote">이 품목 견적 →</a></td></tr>
     <tr><td><b>표면처리</b></td><td>아노다이징 · 무전해니켈</td><td>—</td><td>—</td><td>협력사 일괄 진행</td></tr>
   </table>
+  <p style="font-size:13px;color:#8a8f99;margin-top:12px">"이 품목 견적"을 누르면 아래 폼에 가공 분야가 미리 선택됩니다.</p>
 </div></section>
 
 <section id="machine" class="band"><div class="w">
@@ -113,18 +115,40 @@ footer{background:#101217;color:rgba(255,255,255,.55);font-size:13px;padding:36p
   </table>
 </div></section>
 
+<section id="reorder" class="band"><div class="w">
+  <div class="sec-t">REORDER · A/S</div>
+  <h2>재주문과 수리는 더 간단합니다</h2>
+  <div class="g3">
+    <div class="card"><b>기존 품번 재주문</b><span>가공 이력을 보관합니다. 품번과 수량만 적어 주시면 도면 없이 재주문됩니다.</span></div>
+    <div class="card"><b>타사 생산품 이관</b><span>기존 거래처의 도면·샘플 그대로 받아 시사출 없이 이어서 생산합니다.</span></div>
+    <div class="card"><b>수리 · 재가공</b><span>마모·파손 부품은 실물을 보내주시면 역설계 후 재제작합니다.</span></div>
+  </div>
+</div></section>
+
 <section id="quote" class="quote"><div class="w">
   <div class="sec-t">QUOTE</div>
   <h2 style="color:#fff">도면을 보내 주세요.<br>영업일 1일 안에 견적을 드립니다.</h2>
   <form onsubmit="return false">
     <div><label>회사명</label><input placeholder="(주)○○테크"></div>
     <div><label>담당자 연락처</label><input placeholder="010-0000-0000"></div>
-    <div><label>소재</label><select><option>AL6061</option><option>SUS304</option><option>티타늄</option><option>기타 · 상담</option></select></div>
-    <div><label>수량</label><select><option>시제품 1~10개</option><option>소량 10~100개</option><option>양산 월 100개~</option></select></div>
+    <div><label>문의 유형</label><select id="f-type"><option>신규 제작</option><option>시제품만</option><option>타사 생산품 이관</option><option>기존 품번 재주문</option><option>수리 · 재가공</option></select></div>
+    <div><label>가공 분야</label><select id="f-cat"><option value="">상담 후 결정</option><option value="milling">머시닝센터 (3·5축)</option><option value="turning">CNC 선반</option><option value="wire">와이어 컷</option></select></div>
+    <div><label>소재</label><select id="f-mat"><option value="">미정 · 상담</option><option value="al">AL6061</option><option value="sus">SUS304</option><option value="ti">티타늄</option></select></div>
+    <div><label>수량</label><select id="f-qty"><option value="proto">시제품 1~10개</option><option value="small">소량 10~100개</option><option value="mass">양산 월 100개~</option></select></div>
     <div class="full"><label>도면 파일</label><div class="file">PDF · DWG · STEP · X_T 파일을 끌어다 놓으세요 (최대 5개)</div></div>
     <button class="send">견적 요청 보내기</button>
   </form>
 </div></section>
+<script>
+// URL 파라미터로 견적 폼 프리필 (?cat=milling&mat=al&qty=proto)
+(function(){
+  var p=new URLSearchParams(location.search);
+  [['cat','f-cat'],['mat','f-mat'],['qty','f-qty']].forEach(function(m){
+    var v=p.get(m[0]),el=document.getElementById(m[1]);
+    if(v&&el&&[...el.options].some(function(o){return o.value===v})) el.value=v;
+  });
+})();
+</script>
 
 <footer><div class="w">
   단단정밀 · 경기도 시흥시 공단1대로 000 · T. 031-000-0000 · dandan@example.com
