@@ -28,7 +28,7 @@ const typeLabel = (k) => (TYPES.find((t) => t.key === k) || {}).label || k;
 
 const ROOT = path.join(__dirname, '..');
 
-const favicon = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='8' fill='%232b5be3'/%3E%3Cpath d='M9 9h12v3H12.6v2.4H19v3h-6.4V18H21v3H9z' fill='%23fff'/%3E%3C/svg%3E`;
+const favicon = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Ctext x='8' y='23' font-family='Helvetica,Arial' font-weight='800' font-size='19' fill='%23fff'%3EE%3C/text%3E%3Ccircle cx='24' cy='21' r='3' fill='%232b5be3'/%3E%3C/svg%3E`;
 
 function head({ title, desc, url, ogImage, jsonld }) {
   return `<!doctype html>
@@ -59,10 +59,7 @@ function sidebar(active) {
   return `
 <header class="topbar">
   <div class="topbar-in">
-    <a href="/" class="wordmark">
-      <svg class="wm-mark" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#2b5be3"/><path d="M9 9h12v3H12.6v2.4H19v3h-6.4V18H21v3H9z" fill="#fff"/></svg>
-      <span class="wm-txt">EDITH<em>HOUSE</em><small>제조업 홈페이지 제작</small></span>
-    </a>
+    <a href="/" class="wordmark">EDITH&thinsp;HOUSE<i>.</i></a>
     <nav class="topnav">
       <a href="/"${cls('home')}>홈</a>
       <a href="/works.html"${cls('works')}>제작 사례</a>
@@ -80,7 +77,7 @@ function foot() {
 <footer class="foot">
   <div class="foot-in">
     <div class="foot-brand">
-      <div class="wm-foot"><svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#2b5be3"/><path d="M9 9h12v3H12.6v2.4H19v3h-6.4V18H21v3H9z" fill="#fff"/></svg><b>EDITH<em>HOUSE</em></b></div>
+      <div class="wm-foot">EDITH&thinsp;HOUSE<i>.</i></div>
       <p>제조기업 홈페이지 전문.<br>제조 B2B를 직접 운영해 본 팀이 만듭니다.</p>
     </div>
     <div class="foot-col">
@@ -258,7 +255,7 @@ ${sidebar('home')}
     </section>
 
     <section class="land-sec">
-      <h2 class="land-h"><span>01</span>구매담당자는 전화하기 전에 이것부터 찾습니다</h2>
+      <h2 class="land-h"><span>01</span>발주처는 전화를 걸기 전에, 먼저 확인합니다</h2>
       <p class="land-sub">우리가 운영하는 제조 B2B의 견적 메일함이 알려준 사실입니다. 묻기 전에 확인하고 오는 것들 — 홈페이지에 이게 없으면 비교 후보에 들지 못합니다.</p>
       <div class="q-grid">
         <div class="q"><i>01</i><b>"이 품목을 하는 곳인가"</b><span>품목별 제품 소개와 사양표</span></div>
@@ -314,7 +311,7 @@ ${sidebar('home')}
 
     <section class="land-sec">
       <h2 class="land-h"><span>03</span>업종별 시안을 열어보고 결정하세요</h2>
-      <p class="land-sub">아래 6종은 전부 실제로 열리는 페이지입니다. 이미지가 아니라 완성 화면으로 — 사양표와 견적 폼 구조까지 직접 눌러보세요. 카드에 마우스를 올리면 화면이 움직입니다.</p>
+      <p class="land-sub">여덟 시안 전부 실제로 열리는 페이지입니다. 이미지가 아니라 완성 화면으로 — 사양표와 견적 폼 구조까지 직접 눌러보세요. 카드에 마우스를 올리면 화면이 움직입니다.</p>
       <div class="grid land-grid demo-grid">
         ${demoCards.map((c) => `
         <div class="card">
@@ -330,15 +327,15 @@ ${sidebar('home')}
           <div class="card-links"><a href="${c.live}" target="_blank" rel="noopener">시안 열어보기 ↗</a></div>
         </div>`).join('\n')}
       </div>
-      <p class="land-more">원하는 업종이 없나요? 상담 때 말씀주시면 비슷한 업종 구성안을 먼저 그려드립니다. · <a href="/works.html">직접 운영 중인 사이트 전체 보기 →</a></p>
+      <p class="land-more">원하는 업종이 없나요? 상담 때 말씀해 주시면 그 업종의 구성안을 먼저 그려드립니다. · <a href="/works.html">직접 운영 중인 사이트 전체 보기 →</a></p>
     </section>
 
     <section class="land-sec">
-      <h2 class="land-h"><span>04</span>어디까지 필요한지에 따라, 세 가지로 나눴습니다</h2>
+      <h2 class="land-h"><span>04</span>구성은 세 가지 — 필요한 만큼만 고르세요</h2>
       <div class="pkg3">
         <div class="p-card">
-          <div class="p-for">국내 거래처를 상대하는 제조기업</div>
-          <div class="p-name">회사소개형</div>
+          <div class="p-for">국내 영업이 중심인 공장에</div>
+          <div class="p-name">소개·견적형</div>
           ${pricing ? `<div class="p-price">${pricing.basic}</div>` : '<div class="p-price">상담 후 견적</div>'}
           <ul>
             <li>홈 · 제품(사양표) · 설비·인증 · 납품사례 · 회사소개</li>
@@ -347,21 +344,21 @@ ${sidebar('home')}
           </ul>
         </div>
         <div class="p-card p-hot">
-          <div class="p-for">해외 바이어를 상대하는 제조기업</div>
-          <div class="p-name">다국어형</div>
+          <div class="p-for">해외 바이어를 만나야 하는 공장에</div>
+          <div class="p-name">수출형</div>
           ${pricing ? `<div class="p-price">${pricing.multilang}</div>` : '<div class="p-price">상담 후 견적</div>'}
           <ul>
-            <li>회사소개형 구성 전체 포함</li>
+            <li>소개·견적형 구성 전체 포함</li>
             <li>영문 등 언어 2개 기준 — 바이어 용어로 작성</li>
             <li>언어별 견적 요청 폼</li>
           </ul>
         </div>
         <div class="p-card">
-          <div class="p-for">제품을 직접 판매하는 제조기업</div>
-          <div class="p-name">제조 유통형</div>
+          <div class="p-for">제품을 직접 팔고 싶은 공장에</div>
+          <div class="p-name">판매형</div>
           ${pricing ? `<div class="p-price">${pricing.commerce}</div>` : '<div class="p-price">상담 후 견적</div>'}
           <ul>
-            <li>회사소개형 구성 전체 포함</li>
+            <li>소개·견적형 구성 전체 포함</li>
             <li>거래처 전용·일반 판매 쇼핑몰 (회원·결제·배송)</li>
             <li>상세페이지 템플릿</li>
           </ul>
@@ -375,7 +372,7 @@ ${sidebar('home')}
           <li>반응형 모바일</li>
           <li>네이버·구글 검색 등록</li>
           <li>관리 화면 교육 — 제품·실적 직접 등록</li>
-          <li>저희 코드 오류는 기간 없이 무상 수리</li>
+          <li>우리가 짠 코드의 오류는 언제까지나 무상으로 고칩니다</li>
         </ul>
       </div>
       <p class="pkg-note">자체 코드로 만들어 <b>빌더 월 이용료가 없습니다.</b> ${pricing ? '표시 금액은 VAT 별도입니다.' : '구성과 분량을 보고 견적을 드립니다 — 하루 안에 회신합니다.'} AI 기능(견적 계산기·상담 챗봇), 제품 촬영 연계는 옵션으로 더할 수 있습니다.</p>
@@ -396,7 +393,7 @@ ${sidebar('home')}
       <div class="faq">
         <details><summary>사진이나 카탈로그 같은 자료가 없습니다.</summary><p>괜찮습니다. 담당자 인터뷰로 품목·설비·실적을 정리해 원고를 함께 만듭니다. 보유 사진은 보정해서 쓰고, 새 촬영이 필요하면 작가를 연계합니다.</p></details>
         <details><summary>지금 홈페이지가 이미 있는데요.</summary><p>기존 사이트의 내용과 유입을 살리면서 구조만 견적 중심으로 바꾸는 리뉴얼도 진행합니다. 현재 사이트 주소를 보내주시면 무엇을 바꿔야 할지 먼저 짚어드립니다.</p></details>
-        <details><summary>설비나 거래처를 다 공개하기 어렵습니다.</summary><p>공개 범위는 담당자와 항목별로 정합니다. 수치는 범위로 쓰고, 민감한 거래처는 업종으로만 표기하는 방식도 있습니다.</p></details>
+        <details><summary>설비나 거래처는 일부만 공개하고 싶습니다.</summary><p>공개 범위는 항목별로 함께 정합니다. 수치는 범위로 쓰고, 민감한 거래처는 업종으로만 적는 방법도 있습니다.</p></details>
         <details><summary>완성 후 수정은 어떻게 하나요.</summary><p>제품·실적 등록은 관리 화면에서 직접 할 수 있게 인계하고 사용법을 알려드립니다. 저희 코드의 오류는 기간 없이 무상으로 고칩니다.</p></details>
       </div>
     </section>

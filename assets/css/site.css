@@ -20,14 +20,9 @@ img,video{max-width:100%;display:block}
 /* ===== 레이아웃: 상단 네비 + 센터 컨테이너 (올온웹식) ===== */
 .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .topbar-in{max-width:1160px;margin:0 auto;height:66px;padding:0 24px;display:flex;align-items:center;gap:28px}
-.wordmark{display:flex;align-items:center;gap:10px}
-.wm-mark{flex-shrink:0;display:block}
-.wm-txt{display:flex;flex-direction:column;line-height:1.15}
-.wm-txt,.wm-foot b{font-size:17px;font-weight:800;letter-spacing:.01em}
-.wm-txt em,.wm-foot em{font-style:normal;font-weight:400;color:#6b7280}
-.wm-txt small{font-size:10.5px;font-weight:600;color:var(--dim);letter-spacing:.06em;margin-top:2px}
-.wm-foot{display:flex;align-items:center;gap:9px;color:#fff}
-.wm-foot em{color:rgba(255,255,255,.55)}
+.wordmark,.wm-foot{font-size:19px;font-weight:800;letter-spacing:-.035em;line-height:1;white-space:nowrap}
+.wordmark i,.wm-foot i{font-style:normal;color:var(--accent)}
+.wm-foot{color:#fff}
 .topnav{display:flex;gap:4px;margin-left:auto}
 .topnav a{font-size:14.5px;font-weight:600;color:#444;padding:8px 13px;border-radius:8px;transition:all .15s}
 .topnav a:hover{background:var(--soft)}
