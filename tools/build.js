@@ -180,19 +180,16 @@ ${foot()}
 
 // ---------- home (제조사 타깃 영업 랜딩) ----------
 function buildHome() {
-  const mfgCards = [
-    { slug: 'edithplastic', name: '이디스CNC', tag: '플라스틱 가공 B2B', desc: '도면을 받아 그대로 깎는 가공 주문 사이트. 모든 섹션이 견적 문의로 수렴합니다.', live: 'https://www.edithcnc.com' },
-    { slug: 'edithplasticcom', name: '이디스플라스틱', tag: '산업용 소재 · 국/영문', desc: '판매와 제조 협력(대성베크라이트) 구조를 첫 화면에서 구분해 보여주는 소재 사이트.', live: 'https://edith-plastic.com' },
-    { slug: 'dude', name: '두드브루어리', tag: '식품 제조 · 양조', desc: '농업회사법인 양조장의 제품·스토어 허브. 제조 브랜드의 얼굴을 만듭니다.', live: 'https://dudebrewery.co.kr' },
-  ];
-  const collage1 = ['edithplastic', 'demohanbit', 'demosujinglass'];
-  const collage2 = ['edithplasticcom', 'demohansung', 'demopurelab'];
   const demoCards = [
-    { slug: 'demohanbit', name: '한빛정밀', tag: '금속 정밀가공 · CNC', desc: '공차·소재 사양표, 설비 목록, 도면 첨부 견적 폼.', live: '/showroom/hanbit/' },
-    { slug: 'demosujinglass', name: '서진유리', tag: '복층유리 · 시스템창호', desc: 'KS 인증, 제품 치수표, 실측 치수 당일 견적 폼.', live: '/showroom/sujinglass/' },
-    { slug: 'demohansung', name: '한성공조', tag: '공조기 · 냉각탑 제조', desc: 'CMH·RT 제작 범위, 시운전 성적, 사양 검토 요청.', live: '/showroom/hansung/' },
-    { slug: 'demopurelab', name: '퓨어랩', tag: '화장품 OEM · ODM', desc: '제형 카탈로그, CGMP 인증, 샘플 의뢰 폼.', live: '/showroom/purelab/' },
+    { slug: 'demodandan', name: '단단정밀', tag: '금속 정밀가공 · CNC', desc: '공차·소재 사양표, 설비 목록, 도면 첨부 견적 폼.', live: '/showroom/dandan/' },
+    { slug: 'demopolyum', name: '폴리움', tag: '플라스틱 사출 · 금형', desc: '수지·톤수 범위, 금형 관리, DFM 견적 폼.', live: '/showroom/polyum/' },
+    { slug: 'demouridam', name: '유리담', tag: '복층유리 · 시스템창호', desc: 'KS 인증, 제품 치수표, 실측 치수 당일 견적 폼.', live: '/showroom/uridam/' },
+    { slug: 'demoonbaram', name: '온바람공조', tag: '공조기 · 냉각탑 제조', desc: 'CMH·RT 제작 범위, 시운전 성적, 사양 검토 요청.', live: '/showroom/onbaram/' },
+    { slug: 'demogowoon', name: '고운랩', tag: '화장품 OEM · ODM', desc: '제형 카탈로그, CGMP 인증, 샘플 의뢰 폼.', live: '/showroom/gowoon/' },
+    { slug: 'demodamun', name: '담은식품', tag: '소스 · 간편식 OEM', desc: 'HACCP, MOQ·납기 조건표, 레시피 상담 폼.', live: '/showroom/damun/' },
   ];
+  const collage1 = demoCards.slice(0, 3).map((c) => c.slug);
+  const collage2 = demoCards.slice(3).map((c) => c.slug);
   const pricing = SITE.pricing;
 
   const html = `${head({
@@ -218,13 +215,13 @@ ${sidebar('home')}
       <div class="hero-copy">
         <p class="eyebrow">제조업 홈페이지 제작 · ${SITE.brandEn}</p>
         <h1>도면이 도착하는<br>제조업 홈페이지</h1>
-        <p class="hero-lead">우리도 매일 도면을 받습니다. 가공 주문을 받는 <a href="https://www.edithcnc.com" target="_blank" rel="noopener">이디스CNC</a>, 소재를 파는 <a href="https://edith-plastic.com" target="_blank" rel="noopener">이디스플라스틱</a>을 직접 만들어 운영하는 팀이, 구매담당자가 무엇을 보고 견적을 넣는지 아는 홈페이지를 만듭니다.</p>
+        <p class="hero-lead">우리도 매일 도면을 받습니다. 제조 B2B 사이트를 직접 만들어 운영해 온 팀이, 구매담당자가 무엇을 보고 견적을 넣는지 아는 홈페이지를 만듭니다. 업종별 시안을 열어 견적 폼까지 직접 눌러보세요.</p>
         <div class="hero-cta">
           <a class="live-cta" href="mailto:${SITE.email}?subject=${encodeURIComponent('[제조업 홈페이지] 견적 상담')}">견적 상담하기</a>
           <a class="ghost-cta" href="/works.html">제작 사례 보기</a>
         </div>
         <ul class="badges">
-          <li><b>제조업 직접 운영</b><span>가공·소재 사이트 영업 중</span></li>
+          <li><b>제조 B2B 당사자</b><span>도면 받는 쪽에서 일해 본 팀</span></li>
           <li><b>자체 코드 개발</b><span>빌더 월 이용료 없음</span></li>
           <li><b>소스 100% 인계</b><span>소유권·관리 화면까지</span></li>
         </ul>
@@ -245,19 +242,19 @@ ${sidebar('home')}
         <span>직접 만들어 운영하는<br>사이트 — 전부 영업 중</span>
       </div>
       <div class="stat">
-        <b>2곳</b>
-        <span>그중 우리가 운영하는<br>제조 사이트 (가공·소재)</span>
+        <b>6업종</b>
+        <span>시안을 전부 공개 —<br>열어보고 결정하세요</span>
       </div>
       <div class="stat">
         <b>100%</b>
         <span>소스·소유권 인계<br>빌더 월 이용료 없음</span>
       </div>
-      <p class="stat-note">${SITE.brandKo}는 에이전시이기 전에 제조업 당사자입니다. 도면 받는 쪽의 사정을 알고 만듭니다.</p>
+      <p class="stat-note">${SITE.brandKo}는 에이전시이기 전에 제조 B2B 당사자입니다. 도면 받는 쪽의 사정을 알고 만듭니다.</p>
     </section>
 
     <section class="land-sec">
       <h2 class="land-h"><span>01</span>구매담당자는 전화하기 전에 이것부터 찾습니다</h2>
-      <p class="land-sub">이디스CNC 견적 메일함에 쌓이는 문의들이 알려준 사실입니다. 묻기 전에 확인하고 오는 것들 — 홈페이지에 이게 없으면 비교 후보에 들지 못합니다.</p>
+      <p class="land-sub">우리가 운영하는 제조 B2B의 견적 메일함이 알려준 사실입니다. 묻기 전에 확인하고 오는 것들 — 홈페이지에 이게 없으면 비교 후보에 들지 못합니다.</p>
       <div class="q-grid">
         <div class="q"><i>01</i><b>"이 품목을 하는 곳인가"</b><span>품목별 제품 소개와 사양표</span></div>
         <div class="q"><i>02</i><b>"우리 규격이 되는가"</b><span>소재·규격·공차가 적힌 스펙</span></div>
@@ -295,53 +292,38 @@ ${sidebar('home')}
       <div class="proof">
         <figure>
           <div class="browser dark-frame">
-            <div class="browser-bar"><i></i><i></i><i></i><span>edithcnc.com — 견적 문의</span></div>
-            <img src="/assets/work/edithplastic/feat2.webp" alt="이디스CNC 도면 첨부 견적 문의 화면" loading="lazy">
+            <div class="browser-bar"><i></i><i></i><i></i><span>시안 — 도면 첨부 견적 폼</span></div>
+            <img src="/assets/work/demodandan/feat1.webp" alt="도면 첨부 견적 폼 시안" loading="lazy">
           </div>
-          <figcaption>실제로 주문을 받는 견적 화면 — 용도·수량·납기·도면을 한 번에 받습니다.</figcaption>
+          <figcaption>문의 유형·소재·수량에 도면 첨부까지 — 견적에 필요한 것을 한 번에 받는 폼.</figcaption>
         </figure>
         <figure>
           <div class="browser dark-frame">
-            <div class="browser-bar"><i></i><i></i><i></i><span>edithcnc.com — 소재 상세</span></div>
-            <img src="/assets/work/edithplastic/feat1.webp" alt="소재별 가공 스펙 페이지" loading="lazy">
+            <div class="browser-bar"><i></i><i></i><i></i><span>시안 — 제품 사양표</span></div>
+            <img src="/assets/work/demouridam/feat1.webp" alt="제품 사양표 시안" loading="lazy">
           </div>
-          <figcaption>소재별 스펙과 용도를 정리한 상세 — 구매담당자가 찾는 순서대로.</figcaption>
+          <figcaption>구성·최대 치수·용도를 표로 — 구매담당자가 찾는 순서대로 배치합니다.</figcaption>
         </figure>
       </div>
     </section>
 
     <section class="land-sec">
-      <h2 class="land-h"><span>03</span>포트폴리오 이미지가 아니라, 지금 영업 중인 화면으로 확인하세요</h2>
-      <p class="land-sub">아래는 전부 저희가 직접 만들어 지금도 운영하는 제조 사이트입니다. 카드에 마우스를 올리면 실제 화면이 움직입니다.</p>
-      <div class="grid land-grid">
-        ${mfgCards.map((c) => `
+      <h2 class="land-h"><span>03</span>업종별 시안을 열어보고 결정하세요</h2>
+      <p class="land-sub">아래 6종은 전부 실제로 열리는 페이지입니다. 이미지가 아니라 완성 화면으로 — 사양표와 견적 폼 구조까지 직접 눌러보세요. 카드에 마우스를 올리면 화면이 움직입니다.</p>
+      <div class="grid land-grid demo-grid">
+        ${demoCards.map((c) => `
         <div class="card">
           <a class="media" href="${c.live}" target="_blank" rel="noopener">
-            <img src="/assets/work/${c.slug}/poster.webp" alt="${c.name}" loading="lazy">
+            <span class="demo-badge">업종 시안</span>
+            <img src="/assets/work/${c.slug}/poster.webp" alt="${c.name} 시안" loading="lazy">
             <video muted loop playsinline preload="none" data-src="/assets/work/${c.slug}/scroll.mp4"></video>
           </a>
           <div class="info"><span class="name">${c.name}</span><span class="meta">${c.tag}</span></div>
           <div class="tag">${c.desc}</div>
-          <div class="card-links"><a href="${c.live}" target="_blank" rel="noopener">사이트 방문 ↗</a> · <a href="/work/${c.slug}/">케이스 스터디</a></div>
+          <div class="card-links"><a href="${c.live}" target="_blank" rel="noopener">시안 열어보기 ↗</a></div>
         </div>`).join('\n')}
       </div>
-      <div class="demo-row">
-        <p class="demo-lead">업종별 구성은 시안으로 먼저 보여드립니다 — 직접 눌러보세요.</p>
-        <div class="grid land-grid demo-grid">
-          ${demoCards.map((c) => `
-          <div class="card">
-            <a class="media" href="${c.live}" target="_blank" rel="noopener">
-              <span class="demo-badge">업종 시안</span>
-              <img src="/assets/work/${c.slug}/poster.webp" alt="${c.name} 시안" loading="lazy">
-              <video muted loop playsinline preload="none" data-src="/assets/work/${c.slug}/scroll.mp4"></video>
-            </a>
-            <div class="info"><span class="name">${c.name}</span><span class="meta">${c.tag}</span></div>
-            <div class="tag">${c.desc}</div>
-            <div class="card-links"><a href="${c.live}" target="_blank" rel="noopener">시안 열어보기 ↗</a></div>
-          </div>`).join('\n')}
-        </div>
-      </div>
-      <p class="land-more">이 밖에 SaaS·웹 서비스 ${PROJECTS.length - 3}건을 직접 만들어 운영합니다 — <a href="/works.html">전체 사례 보기 →</a></p>
+      <p class="land-more">원하는 업종이 없나요? 상담 때 말씀주시면 비슷한 업종 구성안을 먼저 그려드립니다. · <a href="/works.html">직접 운영 중인 사이트 전체 보기 →</a></p>
     </section>
 
     <section class="land-sec">

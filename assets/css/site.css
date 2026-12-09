@@ -177,7 +177,7 @@ img,video{max-width:100%;display:block}
 /* 업종 시안 카드 */
 .demo-row{margin-top:40px;padding-top:34px;border-top:1px dashed var(--line)}
 .demo-lead{font-size:14.5px;font-weight:600;color:#444;margin:0 0 20px}
-.demo-grid{grid-template-columns:repeat(4,1fr);gap:20px}
+.demo-grid{grid-template-columns:repeat(3,1fr);gap:28px 24px}
 .demo-badge{position:absolute;top:10px;left:10px;z-index:2;background:var(--accent);color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em;padding:4px 9px;border-radius:999px}
 
 /* 상품 3종 (올온웹식) */
