@@ -213,28 +213,28 @@ ${sidebar('home')}
 <main class="main landing-main">
   <div class="landing">
 
-    <section class="hero hero-split">
-      <div class="hero-copy">
+    <section class="cine bleed">
+      <div class="cine-bg" aria-hidden="true">
+        ${[collage1, collage2, [...collage1].reverse()].map((col, i) => `<div class="cine-col c${i + 1}">
+          ${[...col, ...col, ...col].map((s) => `<img src="/assets/work/${s}/poster.webp" alt="" loading="eager">`).join('')}
+        </div>`).join('\n        ')}
+      </div>
+      <div class="cine-in">
         <p class="eyebrow">제조업 홈페이지 제작 · ${SITE.brandEn}</p>
         <h1>도면이 도착하는<br>제조업 홈페이지</h1>
-        <p class="hero-lead">우리도 매일 도면을 받습니다. 제조 B2B 사이트를 직접 만들어 운영해 온 팀이, 구매담당자가 무엇을 보고 견적을 넣는지 아는 홈페이지를 만듭니다. 업종별 시안을 열어 견적 폼까지 직접 눌러보세요.</p>
+        <p class="cine-lead">제조 B2B를 직접 만들어 운영해 온 팀이, 발주처가 무엇을 보고 견적을 넣는지 아는 홈페이지를 만듭니다.</p>
         <div class="hero-cta">
           <a class="live-cta" href="mailto:${SITE.email}?subject=${encodeURIComponent('[제조업 홈페이지] 견적 상담')}">견적 상담하기</a>
-          <a class="ghost-cta" href="/works.html">제작 사례 보기</a>
+          <a class="ghost-cta light" href="#demos">업종별 시안 8종 보기</a>
         </div>
+      </div>
+      <div class="cine-foot">
         <ul class="badges">
           <li><b>제조 B2B 당사자</b><span>도면 받는 쪽에서 일해 본 팀</span></li>
           <li><b>자체 코드 개발</b><span>빌더 월 이용료 없음</span></li>
           <li><b>소스 100% 인계</b><span>소유권·관리 화면까지</span></li>
         </ul>
-      </div>
-      <div class="hero-collage" aria-hidden="true">
-        <div class="col">
-          ${collage1.map((s) => `<img src="/assets/work/${s}/poster.webp" alt="" loading="eager">`).join('\n          ')}
-        </div>
-        <div class="col col-off">
-          ${collage2.map((s) => `<img src="/assets/work/${s}/poster.webp" alt="" loading="eager">`).join('\n          ')}
-        </div>
+        <span class="cine-cue">SCROLL</span>
       </div>
     </section>
 
@@ -310,7 +310,7 @@ ${sidebar('home')}
     </section>
 
     <section class="land-sec">
-      <h2 class="land-h"><span>03</span>업종이 다르면 화면도, 기능도 달라야 합니다</h2>
+      <h2 class="land-h" id="demos"><span>03</span>업종이 다르면 화면도, 기능도 달라야 합니다</h2>
       <p class="land-sub">같은 틀에 색만 바꾸지 않습니다. 가공업은 도면을 받아야 하고, 설비업은 용량을 계산해 줘야 하고, 창호업은 시공 사진을 쌓아야 합니다. 아래 여덟 시안은 구성도 기능도 전부 다르게 만들었고, 지금 바로 열어서 눌러볼 수 있습니다.</p>
       <div class="grid land-grid demo-grid">
         ${demoCards.map((c) => `
