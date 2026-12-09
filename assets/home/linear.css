@@ -228,3 +228,53 @@
   .pricing-operation { display: block; }
   .pricing-operation > a { display: inline-block; margin-top: 9px; }
 }
+
+.photo-spread {display:grid;grid-template-columns:minmax(220px,.7fr) minmax(0,1.45fr);align-items:center;gap:clamp(30px,7vw,100px)}
+.photo-intro h2 {font-size:clamp(32px,3.6vw,54px);letter-spacing:-.045em;line-height:1.16}
+.photo-intro p {margin:20px 0 26px;color:var(--muted);max-width:32ch;line-height:1.75}
+.photo-spread figure {margin:0;min-width:0}
+.photo-spread figcaption {font-size:13px;color:var(--muted);margin-top:12px;line-height:1.6}
+.report blockquote {margin:18px 0 22px;font-size:clamp(18px,1.75vw,25px);line-height:1.45;letter-spacing:-.03em;color:#f4f5ef}
+.local-catalog {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0;margin-top:20px;border-block:1px solid var(--line);font-size:15px}
+.pricing-panel {--pricing-line:#d3d8cd;--pricing-highlight:#eef3e7;color:var(--ink);background:var(--light);border-radius:8px}
+.pricing-feature-heading,.pricing-panel .plan-status {color:#586353}
+.pricing-panel .plan-status.included {color:#344832}
+.pricing-panel .plan-status.included>span {background:#dbedbd;border-color:#9db883;color:#304329}
+.pricing-table thead th:last-child .plan-name {color:#344a26}
+.pricing-table .pricing-group-heading th {background:#e6e9e2;color:#474e42}
+.plan-description {display:block;margin-top:8px;font-weight:450;font-size:14px;color:#56614e}
+.pricing-table .plan-outline:hover {background:#e6e9e2}
+.hero.hero-e {padding:0}
+@media(max-width:700px){.photo-spread{grid-template-columns:1fr}.local-catalog{display:grid}.plan-description{font-size:12px}.report dl>div{gap:10px}.report dd{text-align:end}}
+@media(prefers-reduced-motion:no-preference){
+  .buyer-questions.in-view .buyer-icon,.ai-steps.in-view .orbit-icon {animation:icon-arrive .7s cubic-bezier(.2,.8,.25,1) both}
+  .in-view article:nth-child(2) .orbit-icon {animation-delay:.09s}
+  .in-view article:nth-child(3) .orbit-icon {animation-delay:.18s}
+  .in-view article:nth-child(4) .orbit-icon {animation-delay:.27s}
+  .in-view .orbit-icon::after {animation:ring-focus 1s ease-out both}
+}
+@keyframes icon-arrive {from{opacity:.25;transform:translateY(8px) scale(.88)}to{opacity:1;transform:none}}
+@keyframes ring-focus {from{transform:scale(.62);opacity:.3}to{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.orbit-icon,.orbit-icon::after,.orbit-icon i,.line-icon{animation:none!important;transition:none!important}}
+/* ===== Hero E — 풀블리드 실사형. 사진은 테마와 무관하게 다크 고정 ===== */
+.hero-e{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero-e-bg{position:absolute;inset:0}
+.hero-e-bg img{width:100%;height:100%;object-fit:cover}
+.hero-e-bg::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(7,8,8,.86) 0%,rgba(7,8,8,.55) 45%,rgba(7,8,8,.18) 75%),
+             linear-gradient(0deg,rgba(7,8,8,.88) 0%,transparent 40%)}
+.hero-e-inner{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;padding:120px 32px 0}
+.hero-e .hero-category{color:#C9CDD2}
+.hero-e h1{font-size:clamp(40px,4.6vw,64px);letter-spacing:-.03em;font-weight:640;line-height:1.14;margin:0;color:#F4F5F6}
+.hero-e-sub{font-size:17px;line-height:1.75;margin:20px 0 30px;color:#C9CDD2}
+.hero-e .hero-price-link{color:#C9CDD2!important}
+.hero-e .hero-price-link:hover{color:#F4F5F6!important}
+.hero-e-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;border-top:1px solid rgba(255,255,255,.22);margin-top:48px;padding:22px 0 34px}
+.hero-e-strip b{display:block;color:#F4F5F6;font-size:14.5px;margin-bottom:4px}
+.hero-e-strip span{font-size:13px;color:#AEB3B9}
+@media(max-width:800px){
+  .hero-e{min-height:86vh}
+  .hero-e-inner{padding-top:90px}
+  .hero-e-strip{grid-template-columns:1fr;gap:14px}
+  .hero-e-bg img{object-position:72% center}
+}

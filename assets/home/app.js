@@ -112,10 +112,10 @@
     const motion = new IntersectionObserver(entries => {
       entries.forEach(({target, isIntersecting}) => {
         target.classList.toggle('in-view', isIntersecting);
-        if (isIntersecting && target.classList.contains('pricing-group')) motion.unobserve(target);
+        if (isIntersecting && !target.classList.contains('ai-section')) motion.unobserve(target);
       });
     }, {threshold:.05});
     motion.observe(document.querySelector('.ai-section'));
-    document.querySelectorAll('.pricing-group').forEach(group => motion.observe(group));
+    document.querySelectorAll('.pricing-group, .buyer-questions, .ai-steps').forEach(group => motion.observe(group));
   }
 })();

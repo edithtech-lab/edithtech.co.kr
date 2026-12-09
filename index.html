@@ -31,61 +31,23 @@
   <nav id="mobile-menu" class="mobile-menu" aria-label="모바일 메뉴" hidden><a href="#services">제작 범위</a><a href="#photo-edit">사진 · 자료</a><a href="#ai-search">AI 검색 대응</a><a href="#concepts">업종별 시안</a><a href="#pricing">상품 비교</a><a href="#process">진행 방법</a><a href="#contact">제작 상담</a></nav>
 </header>
 <main id="main">
-  <section class="hero manufacturing-hero section-dark" aria-labelledby="hero-title">
-    <div class="wrap manufacturing-grid">
-      <div class="manufacturing-copy">
-        <p class="hero-category">제조업 홈페이지 제작</p>
-        <h1 id="hero-title">제품과 기술이<br>보이는 홈페이지<span>.</span></h1>
-        <p class="manufacturing-description">거래처가 필요한 제품과 가공 조건을 확인하고<br class="desktop-br"> 견적을 문의할 수 있게 만듭니다.</p>
-        <div class="actions">
-          <a class="button primary" href="#contact" data-interest="신규 홈페이지 제작">홈페이지 제작 상담 <span aria-hidden="true">↗</span></a>
-          <a class="hero-price-link" href="#pricing">제작 상품 비교 <span aria-hidden="true">↓</span></a>
-        </div>
-      </div>
-
-      <div class="manufacturing-demo" aria-label="제조업 홈페이지 구성 체험">
-        <div class="demo-header">
-          <span class="demo-indicator" aria-hidden="true"></span>
-          <strong>이디스정밀</strong>
-          <span>가상 브랜드 · 화면 체험</span>
-        </div>
-        <div class="demo-steps" role="group" aria-label="견적 문의 흐름">
-          <button type="button" class="demo-step" aria-pressed="true" aria-controls="demo-products">제품 확인</button>
-          <button type="button" class="demo-step" aria-pressed="false" aria-controls="demo-conditions">가공 조건</button>
-          <button type="button" class="demo-step" aria-pressed="false" aria-controls="demo-inquiry">문의 준비</button>
-        </div>
-        <div class="demo-stage">
-          <div class="demo-panel demo-products" id="demo-products">
-            <div class="demo-product-image">
-              <img src="/assets/img/cnc.webp" alt="CNC 가공 설비를 보여주는 제조업 사이트 예시" fetchpriority="high">
-            </div>
-            <div class="demo-product-info">
-              <div><span>가공 분야</span><h2>정밀 부품 CNC 가공</h2></div>
-              <button type="button" data-show-panel="demo-conditions">가공 조건 보기 <span aria-hidden="true">→</span></button>
-            </div>
-          </div>
-          <div class="demo-panel demo-details" id="demo-conditions" hidden>
-            <h2 tabindex="-1">가공 조건 확인</h2>
-            <dl>
-              <div><dt>소재</dt><dd>알루미늄 · 엔지니어링 플라스틱</dd></div>
-              <div><dt>형상</dt><dd>원형 · 곡선 · 홀 가공</dd></div>
-              <div><dt>검토 자료</dt><dd>도면 · 수량 · 희망 일정</dd></div>
-            </dl>
-            <button type="button" data-show-panel="demo-inquiry">문의 준비하기 <span aria-hidden="true">→</span></button>
-          </div>
-          <div class="demo-panel demo-details" id="demo-inquiry" hidden>
-            <h2 tabindex="-1">견적 문의에 필요한 정보</h2>
-            <dl>
-              <div><dt>작업 내용</dt><dd>필요한 부품과 소재</dd></div>
-              <div><dt>수량 · 일정</dt><dd>예상 발주량과 희망 납기</dd></div>
-              <div><dt>참고 자료</dt><dd>규격을 확인할 수 있는 도면이나 사진</dd></div>
-            </dl>
-            <button type="button" data-open-demo="precision">전체 시안 보기 <span aria-hidden="true">↗</span></button>
-          </div>
-        </div>
-      </div>
+  <section class="hero hero-e section-dark" aria-labelledby="hero-title">
+  <div class="hero-e-bg" aria-hidden="true"><img src="/assets/img/cnc.webp" alt="" fetchpriority="high"></div>
+  <div class="hero-e-inner">
+    <p class="hero-category">제조업 홈페이지 제작</p>
+    <h1 id="hero-title">거래처는 공장 대신<br>홈페이지를 봅니다.</h1>
+    <p class="hero-e-sub">현장에 와본 적 없는 발주 담당자에게,<br class="desktop-br"> 제품·설비·가공이 그대로 보이게 만듭니다.</p>
+    <div class="actions">
+      <a class="button primary" href="#contact" data-interest="신규 홈페이지 제작">홈페이지 제작 상담 <span aria-hidden="true">↗</span></a>
+      <a class="hero-price-link" href="#pricing">제작 가격 보기 <span aria-hidden="true">↓</span></a>
     </div>
-  </section>
+    <div class="hero-e-strip">
+      <div><b>제품 · 설비 · 가공</b><span>발주처가 찾는 순서로 정리</span></div>
+      <div><b>견적 문의 동선</b><span>조건을 담아 바로 문의로</span></div>
+      <div><b>검색 · AI 대응</b><span>발견되는 것부터 설계</span></div>
+    </div>
+  </div>
+</section>
 
   <section class="intro section-light" id="why">
     <div class="wrap"><div class="section-top"><span class="eyebrow">거래처의 시선으로</span><span class="side-note">예쁜 첫인상에서, 충분한 설명으로.</span></div>
@@ -122,20 +84,36 @@
     </div>
   </div></section>
 
-  <section class="photo-service section-light" id="photo-edit"><div class="wrap"><div class="section-top"><span class="eyebrow">사진 · 원고까지 함께</span><span class="side-note">자료를 새로 준비해야 한다는 부담을 덜도록.</span></div><div class="section-title-row"><h2>현장 사진도,<br>홈페이지에 어울리게.</h2><p>가지고 계신 사진을 먼저 살펴봅니다.<br>시선을 분산시키는 배경을 정리하고,<br>제품과 설비가 더 잘 보이도록 다듬습니다.</p></div><div class="photo-editorial"><figure><div class="photo-compare" style="--split:50%"><img class="comparison-after" src="/assets/home/photo-after.webp" alt="CNC 작업장 사진의 기존 생성형 편집본" loading="lazy" width="1448" height="1086"><img class="comparison-before" src="/assets/home/photo-before.webp" alt="CNC 작업장 원본 사진" loading="lazy" width="1600" height="1200"><div class="compare-line" aria-hidden="true"><span>↔</span></div><span class="compare-label before-label">편집 전 · 색감 연출</span><span class="compare-label after-label">편집 후</span><label class="sr-only" for="photo-split">사진 편집 전후 비교 위치</label><input id="photo-split" type="range" min="0" max="100" value="50" aria-valuetext="편집 전 50%, 편집 후 50%"></div><figcaption><b>기존 CNC 작업장 사진 편집 예시</b><span>막대를 움직이거나 방향키로 전후를 비교해 보세요.</span></figcaption><p class="photo-proof-note">편집 전 사진은 현장의 조명 색감을 강조한 연출이며, 편집 후는 생성형 편집 예시입니다. 설비의 형태·표기·치수 등 실제 정보는 원본 대조 후 검수해야 합니다.</p></figure><div class="photo-benefits"><article><span>PHOTO</span><h3>있는 사진부터 활용합니다.</h3><p>현장 사진과 제품 사진을 검토하고, 밝기·색감·배경 등 필요한 편집 범위를 정합니다.</p></article><article><span>CONTENT</span><h3>설명도 함께 정리합니다.</h3><p>사진만으로 알기 어려운 소재·용도·공정은 담당자 확인을 거쳐 짧고 명확한 문장으로 담습니다.</p></article><article><span>DELIVERY</span><h3>쓸 수 있는 자료로 남깁니다.</h3><p>편집 범위와 전달 파일을 미리 정합니다. 추가 촬영이나 회사소개서 제작이 필요하면 별도 범위로 안내합니다.</p></article><a href="#contact" class="text-link" data-interest="사진·자료 정리">보유 사진으로 상담하기</a></div></div><div class="photo-scope"><b>사진 편집 범위는 자료 확인 후 안내합니다.</b><p>편집 장수·난이도·추가 촬영 여부를 먼저 확인합니다. 실제 설비나 제품의 사양을 부풀리는 연출은 하지 않습니다.</p></div></div></section>
+  <section class="photo-service section-light" id="photo-edit" aria-labelledby="photo-heading">
+  <div class="wrap photo-spread">
+    <div class="photo-intro"><h2 id="photo-heading">현장 사진도,<br>홈페이지에 어울리게.</h2>
+      <p>갖고 계신 사진에서 배경을 정리하고, 설비와 가공 부위가 잘 보이도록 색감을 다듬습니다.</p>
+      <a href="#contact" class="text-link" data-interest="사진·자료 정리">내 사진으로 상담하기 ↗</a>
+    </div>
+    <figure><div class="photo-compare" style="--split:50%"><img class="comparison-after" src="/assets/home/photo-after.webp" alt="CNC 작업장 사진의 기존 생성형 편집본" loading="lazy" width="1448" height="1086"><img class="comparison-before" src="/assets/home/photo-before.webp" alt="CNC 작업장 원본 사진" loading="lazy" width="1600" height="1200"><div class="compare-line" aria-hidden="true"><span>↔</span></div><span class="compare-label before-label">편집 전 · 색감 연출</span><span class="compare-label after-label">편집 후</span><label class="sr-only" for="photo-split">사진 편집 전후 비교 위치</label><input id="photo-split" type="range" min="0" max="100" value="50" aria-valuetext="편집 전 50%, 편집 후 50%"></div><figcaption>손잡이를 움직여 보세요. 왼쪽은 색감을 강조한 사진, 오른쪽은 생성형 편집 예시입니다.</figcaption></figure>
+  </div></section>
 
   <section class="ai-section section-dark" id="ai-search"><div class="wrap">
     <div class="section-top"><span class="eyebrow lime">검색과 AI 답변에 대비</span><span class="side-note">발견되는 것부터 생각합니다.</span></div>
     <div class="ai-heading"><h2>AI에 업체를 물었을 때,<br>귀사는 어떤 답으로<br><span class="lime">소개될까요?</span></h2><div class="question-board"><span class="micro">구매 담당자 질문 예시</span><div class="query"><span aria-hidden="true">⌕</span><p>알루미늄 브래킷을 소량으로<br>가공해 주는 곳 있어?</p></div><div class="query secondary"><span aria-hidden="true">⌕</span><p>손그림만 보내도 아크릴 받침대를<br>만들 수 있는 업체는?</p></div><p class="query-caption">이 질문에 답할 정보가, 귀사 홈페이지에 있나요?</p></div></div>
     <div class="ai-steps"><article><span class="orbit-icon orbit-content" aria-hidden="true"><i></i></span><h3>답할 내용을 정리하고</h3><p>소재·규격·최소 수량과 실제 사례를<br>공개 페이지에 담습니다.</p></article><article><span class="orbit-icon orbit-search" aria-hidden="true"><i></i></span><h3>찾을 수 있는지 점검하고</h3><p>사이트맵·색인 상태와<br>검색 로봇 접근을 확인합니다.</p></article><article><span class="orbit-icon orbit-check" aria-hidden="true"><i></i></span><h3>실제 질문으로 확인합니다</h3><p>회사명 언급과 출처 연결,<br>설명의 정확성을 기록합니다.</p></article></div>
-    <div class="ai-deliverable"><div><h3>어떤 질문에 어떤 답이<br>나왔는지 기록합니다.</h3><p>검색설계 범위에 맞춰 실제 구매 질문을 ChatGPT·Gemini·Claude의 검색 기능으로 확인합니다. 질문별 답변과 인용 출처를 정리해 전달합니다.</p><p class="fine">답변은 서비스·질문·시점에 따라 달라질 수 있습니다. 특정 노출이나 순위를 보장하지 않습니다.</p></div><div class="report"><div class="report-title"><strong>AI 검색 점검표</strong><span>리포트 기록 항목</span></div><dl><div><dt>공개 페이지 접근</dt><dd>검색 로봇 접근 결과</dd></div><div><dt>답변의 회사명 언급</dt><dd>질문별 언급 여부</dd></div><div><dt>자사 페이지 출처 연결</dt><dd>인용된 페이지 URL</dd></div><div><dt>가공 조건의 정확성</dt><dd>공개 사양과 대조한 결과</dd></div></dl><p>질문 · 검색 서비스 · 점검 날짜 · 출처 URL을 기록합니다.</p></div></div>
+    <div class="ai-deliverable">
+      <div><h3>구매자가 AI에 물으면,<br>우리 회사도 나올까요?</h3>
+        <p>오픈 때와 60일 후에 같은 질문을 합니다. 두 답변을 나란히 보여드리고, 회사가 빠졌거나 잘못 소개된 부분을 짚어드립니다.</p>
+        <p class="fine">검색설계 상품에 포함됩니다. AI의 답변은 점검 시점마다 달라지며 노출이나 순위는 보장하지 않습니다.</p></div>
+      <div class="report"><div class="report-title"><strong>구매 질문 예시</strong><span>60일 후속 점검</span></div>
+        <blockquote>“손그림만 보내도 아크릴 받침대를 만들어 줄 업체가 있나요?”</blockquote>
+        <dl><div><dt>어느 업체를 소개했나요?</dt><dd>회사명 언급 여부</dd></div>
+        <div><dt>우리 홈페이지로 연결되나요?</dt><dd>답변에 붙은 출처 링크</dd></div>
+        <div><dt>실제로 가능한 작업인가요?</dt><dd>홈페이지의 가공 조건과 대조</dd></div></dl>
+        <p>점검한 서비스와 날짜, 실제 답변을 함께 전달합니다.</p></div></div>
   </div></section>
 
   <section id="pricing" class="pricing section-light" aria-labelledby="pricing-title">
     <div class="wrap">
       <div class="section-title-row pricing-heading">
         <h2 id="pricing-title">제작 상품 비교</h2>
-        <p>두 상품의 제공 범위를 비교하세요.<br class="desktop-br"> 견적은 필요한 페이지와 기능을 확인한 뒤 안내합니다.</p>
+        <p>기본 제작부터 오픈 후 검색 점검까지.<br class="desktop-br"> 필요한 범위를 선택하면 견적을 안내해 드립니다.</p>
       </div>
       <div class="pricing-panel">
         <table class="pricing-table">
@@ -144,8 +122,8 @@
           <thead>
             <tr>
               <th scope="col" class="pricing-feature-heading">제공 항목</th>
-              <th scope="col"><span class="plan-name">홈페이지 제작</span></th>
-              <th scope="col"><span class="plan-name">홈페이지 + 검색설계</span></th>
+              <th scope="col"><span class="plan-name">홈페이지 제작</span><small class="plan-description">회사 소개와 견적 문의</small></th>
+              <th scope="col"><span class="plan-name">홈페이지 + 검색설계</span><small class="plan-description">제작과 60일 후속 점검</small></th>
             </tr>
           </thead>
           <tbody class="pricing-group">
@@ -183,6 +161,11 @@
               <td><span class="plan-status"><span aria-hidden="true">×</span>미포함</span></td>
               <td><span class="plan-status included"><span aria-hidden="true">✓</span>포함</span></td>
             </tr>
+            <tr>
+              <th scope="row">오픈 60일 후 재점검 · 비교 리포트</th>
+              <td><span class="plan-status"><span aria-hidden="true">×</span>미포함</span></td>
+              <td><span class="plan-status included"><span aria-hidden="true">✓</span>포함</span></td>
+            </tr>
           </tbody>
           <tfoot>
             <tr>
@@ -204,7 +187,7 @@
     <button class="concept-card new-concept" data-open-demo="precision"><div class="concept-scene scene-precision"><img src="/assets/img/cnc.webp" alt="이디스정밀 시안 이미지" loading="lazy"><div class="scene-nav"><b>이디스정밀</b><span>EDITH PRECISION</span></div><strong>도면의 의도를,<br>완성된 부품으로.</strong><span class="scene-badge">가상 브랜드 · 인터랙티브 시안</span></div><div class="concept-meta"><h3>이디스정밀</h3><span>정밀 가공 · 부품</span></div><p>사진 전환 · 조건 선택 · 제품 설명 · 문의 체험</p><span class="concept-link">전체 홈페이지 체험</span></button>
     <button class="concept-card new-concept" data-open-demo="materials"><div class="concept-scene scene-materials"><img src="/assets/img/glass.webp" alt="이디스머티리얼 시안 이미지" loading="lazy"><div class="scene-nav"><b>이디스머티리얼</b><span>EDITH MATERIALS</span></div><strong>필요한 소재를,<br>분명한 기준으로.</strong><span class="scene-badge">가상 브랜드 · 인터랙티브 시안</span></div><div class="concept-meta"><h3>이디스머티리얼</h3><span>산업 소재 · 판재</span></div><p>소재와 규격 중심으로 정리한 구성 예시</p><span class="concept-link">전체 홈페이지 체험</span></button>
     <button class="concept-card new-concept" data-open-demo="flow"><div class="concept-scene scene-flow"><img src="/assets/img/pump.webp" alt="이디스플로우 시안 이미지" loading="lazy"><div class="scene-nav"><b>이디스플로우</b><span>EDITH FLOW</span></div><strong>보이지 않는 흐름을,<br>설계하는 기술.</strong><span class="scene-badge">가상 브랜드 · 인터랙티브 시안</span></div><div class="concept-meta"><h3>이디스플로우</h3><span>산업 설비 · 부품</span></div><p>제품의 사양과 적용 분야를 함께 보여주는 구성</p><span class="concept-link">전체 홈페이지 체험</span></button>
-    </div><p class="concept-disclosure">세 시안은 공통 제조업 레이아웃의 업종별 변형입니다. 실제 고객사·납품 실적·제품 판매 사이트가 아닙니다.</p></div></section>
+    </div><p class="concept-disclosure">세 시안은 공통 제조업 레이아웃의 업종별 변형입니다. 실제 고객사·납품 실적·제품 판매 사이트가 아닙니다.</p><a class="local-catalog" href="/anyang/">안양공구단지에서 공구를 유통하시나요? <strong>공구상 시안 보기 ↗</strong></a></div></section>
 
   <section class="diagnosis section-light" id="diagnosis"><div class="wrap diagnosis-grid"><div><span class="eyebrow">우리 홈페이지 돌아보기</span><h2>거래처의 질문에,<br>답하고 있나요?</h2><p>아직 모르겠는 항목이 있어도 괜찮습니다.<br>선택한 내용을 바탕으로 상담을 시작할 수 있습니다.</p><p class="fine">직접 체크하는 항목입니다.<br>사이트 자동 검사나 AI 검색 결과가 아닙니다.</p></div><div class="diagnosis-form"><fieldset><legend>어떤 제품과 가공을 하는지 바로 알 수 있나요?</legend><div class="choices"><label><input type="radio" name="check1" value="확인됨"><span>확인됨</span></label><label><input type="radio" name="check1" value="보완 필요"><span>보완 필요</span></label><label><input type="radio" name="check1" value="모르겠음"><span>모르겠음</span></label><label><input type="radio" name="check1" value="해당 없음"><span>해당 없음</span></label></div></fieldset><fieldset><legend>소재·규격·수량 등 주문 조건이 나와 있나요?</legend><div class="choices"><label><input type="radio" name="check2" value="확인됨"><span>확인됨</span></label><label><input type="radio" name="check2" value="보완 필요"><span>보완 필요</span></label><label><input type="radio" name="check2" value="모르겠음"><span>모르겠음</span></label><label><input type="radio" name="check2" value="해당 없음"><span>해당 없음</span></label></div></fieldset><fieldset><legend>사례·설비·인증 등 판단할 근거가 있나요?</legend><div class="choices"><label><input type="radio" name="check3" value="확인됨"><span>확인됨</span></label><label><input type="radio" name="check3" value="보완 필요"><span>보완 필요</span></label><label><input type="radio" name="check3" value="모르겠음"><span>모르겠음</span></label><label><input type="radio" name="check3" value="해당 없음"><span>해당 없음</span></label></div></fieldset><fieldset><legend>휴대폰에서 문의 방법을 쉽게 찾을 수 있나요?</legend><div class="choices"><label><input type="radio" name="check4" value="확인됨"><span>확인됨</span></label><label><input type="radio" name="check4" value="보완 필요"><span>보완 필요</span></label><label><input type="radio" name="check4" value="모르겠음"><span>모르겠음</span></label><label><input type="radio" name="check4" value="해당 없음"><span>해당 없음</span></label></div></fieldset><fieldset><legend>검색과 AI에서 어떻게 소개되는지 확인해 봤나요?</legend><div class="choices"><label><input type="radio" name="check5" value="확인됨"><span>확인됨</span></label><label><input type="radio" name="check5" value="보완 필요"><span>보완 필요</span></label><label><input type="radio" name="check5" value="모르겠음"><span>모르겠음</span></label><label><input type="radio" name="check5" value="해당 없음"><span>해당 없음</span></label></div></fieldset><p id="diagnosis-result" role="status">답하기 어려운 항목부터 함께 살펴보겠습니다.</p><div class="actions"><a href="#contact" class="button dark" id="diagnosis-cta" data-interest="기존 홈페이지 개선">선택한 내용으로 상담하기</a><a href="#contact" class="text-link" data-interest="신규 홈페이지 제작">홈페이지가 아직 없어요</a></div></div></div></section>
 
