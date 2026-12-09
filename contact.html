@@ -4,58 +4,98 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact — 이디스하우스</title>
-<meta name="description" content="프로젝트 문의 — 제조업 홈페이지 제작 — 제조업을 직접 운영하는 팀이 제품 사양표, 설비·인증, 도면 첨부 견적 폼까지 자체 코드로 만듭니다. 빌더 이용료 없음, 소스 100% 인계.">
+<meta name="description" content="프로젝트 문의 — 사업을 이해하고 웹사이트로 완성합니다. 기업 홈페이지부터 브랜드 사이트와 웹서비스까지 — 기획·디자인·개발·운영을 하나의 흐름으로 연결하는 웹 에이전시.">
 <link rel="canonical" href="https://edithtech.co.kr/contact.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Contact — 이디스하우스">
-<meta property="og:description" content="프로젝트 문의 — 제조업 홈페이지 제작 — 제조업을 직접 운영하는 팀이 제품 사양표, 설비·인증, 도면 첨부 견적 폼까지 자체 코드로 만듭니다. 빌더 이용료 없음, 소스 100% 인계.">
+<meta property="og:description" content="프로젝트 문의 — 사업을 이해하고 웹사이트로 완성합니다. 기업 홈페이지부터 브랜드 사이트와 웹서비스까지 — 기획·디자인·개발·운영을 하나의 흐름으로 연결하는 웹 에이전시.">
 <meta property="og:url" content="https://edithtech.co.kr/contact.html">
 <meta property="og:image" content="https://edithtech.co.kr/assets/og.jpg">
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Ctext x='8' y='23' font-family='Helvetica,Arial' font-weight='800' font-size='19' fill='%23fff'%3EE%3C/text%3E%3Ccircle cx='24' cy='21' r='3' fill='%232b5be3'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0B0812">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B0812'/%3E%3Ctext x='8' y='23' font-family='Helvetica,Arial' font-weight='800' font-size='19' fill='%23F6F2FF'%3EE%3C/text%3E%3Ccircle cx='24' cy='21' r='3' fill='%23C7FF4D'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/css/site.css">
 
 </head>
 <body>
 
-<header class="topbar">
+<header class="topbar" id="topbar">
   <div class="topbar-in">
-    <a href="/" class="wordmark">EDITH&thinsp;HOUSE<i>.</i></a>
-    <nav class="topnav">
-      <a href="/">홈</a>
-      <a href="/works.html">제작 사례</a>
-      <a href="/about.html">소개</a>
-      <a href="/contact.html" class="on">문의하기</a>
+    <a href="/" class="wordmark" aria-label="EDITH HOUSE 홈">EDITH&thinsp;HOUSE<i>.</i></a>
+    <nav class="capsule" aria-label="주 메뉴">
+      <a href="/works.html">Works</a>
+      <a href="/concepts/">Concept</a>
+      <a href="/#services">Services</a>
+      <a href="/about.html">About</a>
     </nav>
-    <a class="top-cta" href="mailto:edithtech@edithtech.co.kr?subject=%5B%EC%A0%9C%EC%A1%B0%EC%97%85%20%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%5D%20%EA%B2%AC%EC%A0%81%20%EC%83%81%EB%8B%B4">견적 상담</a>
+    <a class="top-cta" href="/contact.html">프로젝트 문의</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mNav">메뉴</button>
   </div>
 </header>
-<main class="main">
+<div class="m-nav" id="mNav" role="dialog" aria-modal="true" aria-label="메뉴">
+  <button class="m-close" id="menuClose">닫기 ✕</button>
+  <a href="/">홈</a>
+  <a href="/works.html">Works</a>
+  <a href="/concepts/">Concept Lab</a>
+  <a href="/#services">Services</a>
+  <a href="/about.html">About</a>
+  <a href="/contact.html">프로젝트 문의</a>
+</div>
+<main><div class="wn">
   <div class="prose">
     <h1>프로젝트를 이야기해 주세요.</h1>
-    <p class="lead">어떤 사이트가 필요한지, 지금 어떤 상황인지 간단히 적어 보내주시면 하루 안에 답장드립니다.</p>
-    <a class="contact-big" href="mailto:edithtech@edithtech.co.kr">edithtech@edithtech.co.kr</a>
+    <p class="lead">어떤 사이트가 필요한지, 지금 어떤 상황인지 적어 보내주시면 영업일 1–2일 안에 회신드립니다.</p>
+
+    <form class="cform" id="cform">
+      <p class="note">아래 내용은 버튼을 누르면 <b>메일 앱의 새 메일로 옮겨집니다.</b> 서버로 바로 전송되는 폼이 아니므로, 메일을 보내셔야 접수됩니다. 메일 앱이 없다면 edithtech@edithtech.co.kr로 직접 보내주세요.</p>
+      <div class="fr">
+        <div><label for="f-type">프로젝트 유형</label>
+          <select id="f-type"><option>기업·서비스 사이트</option><option>제조업 홈페이지</option><option>브랜드·커머스</option><option>웹서비스·웹앱</option><option>기존 사이트 개선</option><option>아직 모르겠어요</option></select></div>
+        <div><label for="f-brand">회사·브랜드명</label><input id="f-brand" placeholder="예: ○○정밀 / ○○브랜드"></div>
+      </div>
+      <div class="fr">
+        <div><label for="f-mail">회신받을 이메일</label><input id="f-mail" type="email" placeholder="name@company.com"></div>
+        <div><label for="f-when">희망 일정</label><select id="f-when"><option>미정 · 상담</option><option>1개월 내</option><option>1~3개월</option><option>3개월 이후</option></select></div>
+      </div>
+      <div class="fr one">
+        <div><label for="f-desc">어떤 사이트가 필요한가요?</label><textarea id="f-desc" placeholder="무엇을 하는 회사인지, 사이트로 무엇을 하고 싶은지 편하게 적어주세요."></textarea></div>
+      </div>
+      <button type="button" class="toggle" id="advBtn" aria-expanded="false">+ 상세 내용 추가 (기존 사이트 · 기능 · 예산)</button>
+      <div class="adv" id="adv">
+        <div class="fr">
+          <div><label for="f-url">기존 사이트 주소 (있다면)</label><input id="f-url" placeholder="https://"></div>
+          <div><label for="f-budget">예산 범위 (선택)</label><select id="f-budget"><option>미정</option><option>~300만 원</option><option>300~700만 원</option><option>700만 원 이상</option></select></div>
+        </div>
+        <div class="fr one">
+          <div><label for="f-feat">필요한 기능 · 참고 링크</label><textarea id="f-feat" placeholder="예: 견적 폼, 다국어, 쇼핑몰 / 참고하고 싶은 사이트 주소"></textarea></div>
+        </div>
+      </div>
+      <button type="button" class="btn-lime" id="sendBtn">메일로 문의 보내기</button>
+    </form>
+
+    <h2>Contact</h2>
     <div class="contact-rows">
+      <div class="contact-row"><div class="k">Email</div><div><a href="mailto:edithtech@edithtech.co.kr">edithtech@edithtech.co.kr</a></div></div>
       <div class="contact-row"><div class="k">Company</div><div>주식회사 이디스테크</div></div>
       <div class="contact-row"><div class="k">Address</div><div>서울특별시 금천구 두산로 70, A동 13층 1308-3호</div></div>
       <div class="contact-row"><div class="k">Biz No.</div><div>889-88-03316</div></div>
     </div>
   </div>
-</main>
+</div></main>
 
 <footer class="foot">
   <div class="foot-in">
     <div class="foot-brand">
       <div class="wm-foot">EDITH&thinsp;HOUSE<i>.</i></div>
-      <p>제조기업 홈페이지 전문.<br>제조 B2B를 직접 운영해 본 팀이 만듭니다.</p>
+      <p>사업을 이해하고, 웹사이트로 완성합니다.<br>기업 홈페이지 · 브랜드 사이트 · 웹서비스.</p>
     </div>
     <div class="foot-col">
       <div class="foot-t">메뉴</div>
-      <a href="/">홈</a>
-      <a href="/works.html">제작 사례</a>
-      <a href="/about.html">소개</a>
-      <a href="/contact.html">문의하기</a>
+      <a href="/works.html">Works</a>
+      <a href="/concepts/">Concept Lab</a>
+      <a href="/industries/manufacturing/">제조업 홈페이지</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">문의</a>
     </div>
     <div class="foot-col">
       <div class="foot-t">상담</div>
@@ -68,5 +108,48 @@
     <span>© 2026 EDITH HOUSE. All rights reserved.</span>
   </div>
 </footer>
+<script>
+(function(){
+  var tb=document.getElementById('topbar');
+  function onScroll(){ tb.classList.toggle('solid', scrollY>24); }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  var btn=document.getElementById('menuBtn'), nav=document.getElementById('mNav'), close=document.getElementById('menuClose');
+  if(btn&&nav){
+    function open(){ nav.classList.add('open'); btn.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; close.focus(); }
+    function shut(){ nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); document.body.style.overflow=''; btn.focus(); }
+    btn.addEventListener('click', open);
+    close.addEventListener('click', shut);
+    nav.addEventListener('click', function(e){ if(e.target.tagName==='A') shut(); });
+    addEventListener('keydown', function(e){ if(e.key==='Escape'&&nav.classList.contains('open')) shut(); });
+  }
+  // 섹션 등장 — 역할별 reveal (reduced-motion이면 아예 적용하지 않음)
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
+    var soft=document.querySelectorAll('.lbl,.sec-sub,.proc-note,.land-sub');
+    var hard=document.querySelectorAll('.sec-h,.story-big,.cap,.scene,.wk,.con,.pstep,.faq,.finale h2,.finale p,.finale .btn-lime,.land-h');
+    soft.forEach(function(el){el.setAttribute('data-rv','soft')});
+    hard.forEach(function(el){el.setAttribute('data-rv','')});
+    ['.caps','.scenes','.works-g','.con-g','.proc'].forEach(function(s){
+      document.querySelectorAll(s).forEach(function(g){[].slice.call(g.children).forEach(function(c,i){c.style.transitionDelay=Math.min(i*80,320)+'ms'})});
+    });
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px -10% 0px'});
+    document.querySelectorAll('[data-rv]').forEach(function(el){io.observe(el)});
+  }
+})();
+</script>
+<script>
+(function(){
+  var advBtn=document.getElementById('advBtn'),adv=document.getElementById('adv');
+  advBtn.addEventListener('click',function(){var o=adv.classList.toggle('open');advBtn.setAttribute('aria-expanded',o);advBtn.textContent=(o?'− 상세 내용 접기':'+ 상세 내용 추가 (기존 사이트 · 기능 · 예산)');});
+  document.getElementById('sendBtn').addEventListener('click',function(){
+    function v(id){var el=document.getElementById(id);return el?el.value.trim():''}
+    var lines=['프로젝트 유형: '+v('f-type'),'회사·브랜드: '+v('f-brand'),'회신 이메일: '+v('f-mail'),'희망 일정: '+v('f-when'),'','설명:',v('f-desc')];
+    if(v('f-url'))lines.push('','기존 사이트: '+v('f-url'));
+    if(v('f-budget')&&v('f-budget')!=='미정')lines.push('예산 범위: '+v('f-budget'));
+    if(v('f-feat'))lines.push('필요 기능·참고: '+v('f-feat'));
+    var subject='[프로젝트 문의] '+(v('f-brand')||'새 프로젝트');
+    location.href='mailto:edithtech@edithtech.co.kr?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
+  });
+})();
+</script>
 </body>
 </html>

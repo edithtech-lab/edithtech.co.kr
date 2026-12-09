@@ -1,0 +1,10 @@
+Generated with built-in imagegen.
+
+Use case: stylized-concept
+Asset type: original premium digital design studio website hero artwork, landscape 16:9.
+Primary request: Three thin architectural panels fold into an open window-like spatial frame, an original sculptural object suggesting web interfaces without showing UI text.
+Scene/backdrop: Deep violet-black background #0B0812, with a broad subtle violet ambient glow.
+Materials/textures: Smoked violet glass and matte dark metal. Precise geometry, believable material thickness, subdued reflections.
+Lighting/mood: Restrained acid-green #C7FF4D rim light on one edge only. Calm, premium editorial composition.
+Composition/framing: The entire object is centered horizontally in the lower half. Keep generous dark negative space across the upper half for separate HTML typography. Landscape 16:9 image.
+Constraints: Original sculptural artwork. No text, no watermark, no existing brand logo, no sphere, no audio waveform, no rainbow chrome, no cyberpunk city, no particle explosion.
