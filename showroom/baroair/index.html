@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바로에어 — 산업용 집진기 제조 · IoT 모니터링 | 업종 시안</title>
+<meta name="description" content="이디스하우스 제조업 홈페이지 시안 — 산업용 집진기 제조 가상 기업 바로에어">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--ink:#10181d;--panel:#16222a;--teal:#19b8a6;--paper:#f2f6f5;--line:#dde7e4;--sans:"Pretendard Variable",Pretendard,system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;font-family:var(--sans);color:#1b2a32;line-height:1.6;background:#fff}
+a{color:inherit;text-decoration:none}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;align-items:center;height:62px;gap:24px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px}
+.nav nav{margin-left:auto;display:flex;gap:20px;font-size:14px;font-weight:600;color:#50646e}
+.nav nav a{position:relative}
+.nav nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:2px;background:var(--teal);transition:right .2s}
+.nav nav a:hover::after{right:0}
+.cta{background:var(--ink);color:#fff;font-weight:700;font-size:14px;padding:10px 18px;border-radius:8px;transition:transform .12s,box-shadow .2s}
+.cta:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(16,24,29,.25)}
+.cta:active{transform:translateY(0)}
+.hero{background:var(--ink);color:#fff;padding:84px 0 64px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero .in>*{animation:rise .6s ease both}
+.hero .in>*:nth-child(2){animation-delay:.08s}.hero .in>*:nth-child(3){animation-delay:.16s}.hero .in>*:nth-child(4){animation-delay:.24s}.hero .in>*:nth-child(5){animation-delay:.32s}
+.hero .tag{color:var(--teal);font-weight:700;font-size:13px;letter-spacing:.16em;margin-bottom:16px}
+.hero h1{font-size:clamp(32px,4.8vw,54px);font-weight:800;letter-spacing:-.03em;line-height:1.2;margin:0 0 18px}
+.hero p{color:rgba(255,255,255,.62);font-size:16.5px;max-width:580px;margin:0 0 30px}
+.hero .cta{background:var(--teal);color:#06201c}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:44px;padding-top:28px;border-top:1px solid rgba(255,255,255,.14)}
+.stats b{display:block;font-size:26px;font-weight:800;color:var(--teal)}.stats span{font-size:12.5px;color:rgba(255,255,255,.5)}
+section{padding:72px 0}
+.sec-t{font-size:13px;font-weight:700;color:#0d8d80;letter-spacing:.14em;margin-bottom:8px}
+h2{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.02em;margin:0 0 10px}
+.sub{color:#50646e;font-size:15px;max-width:640px;margin:0 0 30px}
+.series{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.s-card{border:1px solid var(--line);border-radius:12px;padding:22px 20px;background:#fff;transition:transform .15s,box-shadow .2s}
+.s-card:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(16,24,29,.08)}
+.s-card .code{font-size:12px;font-weight:800;color:#0d8d80;letter-spacing:.08em}
+.s-card b{display:block;font-size:16.5px;margin:4px 0 8px}
+.s-card .rng{font-size:13.5px;font-weight:700}
+.s-card span{display:block;font-size:12.5px;color:#64777f;line-height:1.65;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:12px 13px;border-bottom:1px solid var(--line);text-align:left}
+th{background:var(--paper);font-weight:700;font-size:12.5px}
+td b{font-weight:700}
+.band{background:var(--paper)}
+/* IoT 모니터링 패널 */
+.mon{background:var(--panel);border-radius:16px;padding:26px;color:#dfe9e7;box-shadow:0 18px 40px rgba(16,24,29,.3)}
+.mon-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font-size:13px;color:#8aa0a0}
+.mon-top b{color:#fff;font-size:14.5px}
+.live{color:var(--teal);font-weight:700}
+.live i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-right:5px;animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.gauges{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:18px}
+.g .k{font-size:12px;color:#8aa0a0;margin-bottom:8px}
+.g .v{font-size:25px;font-weight:800;color:#fff}
+.g .v small{font-size:13px;font-weight:600;color:#8aa0a0}
+.bar{height:6px;background:rgba(255,255,255,.1);border-radius:3px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;background:var(--teal)}
+.g .st{font-size:11.5px;margin-top:8px;color:var(--teal);font-weight:700}
+.g.warn .st{color:#e8a13a}.g.warn .bar i{background:#e8a13a}
+.logrow{display:flex;gap:14px;font-size:12.5px;color:#8aa0a0;padding:9px 2px;border-top:1px solid rgba(255,255,255,.07)}
+.logrow b{color:#c9d7d5;font-weight:600}
+.logs{margin-top:18px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{border:1px solid var(--line);border-radius:12px;padding:22px;background:#fff;transition:transform .15s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(16,24,29,.08)}
+.card b{display:block;font-size:15.5px;margin-bottom:6px}.card span{font-size:13.5px;color:#64777f;line-height:1.7}
+.quote{background:var(--ink);color:#fff}
+.quote h2{color:#fff}
+.quote form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.quote label{font-size:12.5px;color:rgba(255,255,255,.55);display:block;margin-bottom:6px}
+.quote input,.quote select{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:12px;color:#fff;font:inherit;font-size:14px}
+.send{grid-column:1/-1;background:var(--teal);color:#06201c;border:0;font:inherit;font-weight:800;font-size:15px;padding:15px;border-radius:9px;cursor:pointer;transition:transform .12s}
+.send:hover{transform:translateY(-1px)}.send:active{transform:translateY(1px)}
+footer{background:#0b1216;color:rgba(255,255,255,.55);font-size:13px;padding:36px 0}
+.demo-mark{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:rgba(255,255,255,.4)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:900px){.series,.g3,.gauges{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.quote form{grid-template-columns:1fr}.nav nav{display:none}}
+</style>
+</head>
+<body>
+<header><div class="w nav">
+  <a class="logo" href="#"><svg width="26" height="26" viewBox="0 0 26 26"><rect x="1" y="1" width="24" height="24" rx="7" fill="#10181d"/><path d="M7 17c3-1 3-7 6-8s3 5 6 4" fill="none" stroke="#19b8a6" stroke-width="2.4" stroke-linecap="round"/></svg>바로에어</a>
+  <nav><a href="#line">제품 라인</a><a href="#mon">원격 모니터링</a><a href="#apply">적용 현장</a><a href="#svc">설치·필터</a></nav>
+  <a class="cta" href="#quote">사양 검토 요청</a>
+</div></header>
+
+<div class="hero"><div class="w in">
+  <div class="tag">INDUSTRIAL DUST COLLECTOR · IoT</div>
+  <h1>분진은 잡고,<br>상태는 폰으로 봅니다</h1>
+  <p>카트리지·백필터·미스트 집진기를 현장 풍량에 맞춰 제작합니다. 모든 기기에 차압·필터 수명 센서가 붙어, 교체 시점을 담당자 폰으로 알립니다.</p>
+  <a class="cta" href="#quote">현장 조건 보내고 사양 검토 받기</a>
+  <div class="stats">
+    <div><b>30~1,200</b><span>CMM 처리 풍량 범위</span></div>
+    <div><b>3시리즈</b><span>같은 기준의 사양표</span></div>
+    <div><b>IoT 표준</b><span>전 모델 차압·수명 센서</span></div>
+    <div><b>48시간</b><span>필터 출고 (전국)</span></div>
+  </div>
+</div></div>
+
+<section id="line"><div class="w">
+  <div class="sec-t">PRODUCT LINE</div>
+  <h2>세 시리즈, 같은 기준으로 표기합니다</h2>
+  <p class="sub">처리 풍량(CMM), 여과 면적, 설계 차압을 모든 모델이 같은 자리에 적습니다. 사양표만 놓고 비교하세요.</p>
+  <div class="series">
+    <div class="s-card"><div class="code">BA-C</div><b>카트리지 집진기</b><div class="rng">30 ~ 400 CMM</div><span>용접 흄, 레이저 컷 분진, 분체 이송. 펄스제트 탈진, 지붕형·실내형.</span></div>
+    <div class="s-card"><div class="code">BA-B</div><b>백필터 집진기</b><div class="rng">200 ~ 1,200 CMM</div><span>목분, 곡물, 주물사 등 대풍량 고농도. 옥외 설치 표준.</span></div>
+    <div class="s-card"><div class="code">BA-M</div><b>미스트 컬렉터</b><div class="rng">15 ~ 120 CMM</div><span>CNC 절삭유 미스트. 기계 직결형, 드레인 회수.</span></div>
+  </div>
+</div></section>
+
+<section id="mon" class="band"><div class="w">
+  <div class="sec-t">REMOTE MONITORING</div>
+  <h2>설치한 다음 날부터, 이 화면으로 관리합니다</h2>
+  <p class="sub">차압이 설계치를 넘으면 담당자와 저희 서비스팀에 동시에 알림이 갑니다. 필터는 감으로가 아니라 수치로 교체합니다.</p>
+  <div class="mon">
+    <div class="mon-top"><div><b>2공장 용접동 · BA-C240</b> — 시흥 공장</div><div class="live"><i></i>실시간 · 4초 전</div></div>
+    <div class="gauges">
+      <div class="g"><div class="k">차압 ΔP</div><div class="v">142 <small>mmAq</small></div><div class="bar"><i style="width:47%"></i></div><div class="st">● 정상 · 설계 300</div></div>
+      <div class="g warn"><div class="k">필터 잔여 수명</div><div class="v">23 <small>%</small></div><div class="bar"><i style="width:23%"></i></div><div class="st">▲ 교체 예약 권장 · 약 5주</div></div>
+      <div class="g"><div class="k">처리 풍량</div><div class="v">238 <small>CMM</small></div><div class="bar"><i style="width:84%"></i></div><div class="st">● 정상 · 정격 240</div></div>
+    </div>
+    <div class="logs">
+      <div class="logrow"><b>오늘 06:12</b>자동 탈진 완료 · ΔP 184→142 mmAq</div>
+      <div class="logrow"><b>12/06</b>필터 수명 25% 도달 — 교체 견적 자동 발송</div>
+      <div class="logrow"><b>12/02</b>정기 점검 · 밸브 8/8 정상</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="apply"><div class="w">
+  <div class="sec-t">FIELD</div>
+  <h2>적용 현장</h2>
+  <table>
+    <tr><th>업종</th><th>분진</th><th>납품 구성</th></tr>
+    <tr><td>자동차 부품 용접</td><td>용접 흄</td><td>BA-C240 × 2기 · 암후드 12지점</td></tr>
+    <tr><td>레이저 가공</td><td>금속 분진</td><td>BA-C120 · 테이블 직결 덕트</td></tr>
+    <tr><td>사료 공장</td><td>곡물 분진</td><td>BA-B800 · 방폭 패널 사양</td></tr>
+    <tr><td>CNC 가공 라인</td><td>절삭유 미스트</td><td>BA-M30 × 14대 · 기계 직결</td></tr>
+  </table>
+</div></section>
+
+<section id="svc" class="band"><div class="w">
+  <div class="sec-t">INSTALL · FILTER</div>
+  <h2>설치부터 필터 재구매까지</h2>
+  <div class="g3">
+    <div class="card"><b>현장 실측 설계</b><span>발생원·덕트 경로를 실측하고 풍량 계산서와 함께 배치도를 드립니다.</span></div>
+    <div class="card"><b>시운전 성적서</b><span>설치 후 풍량·차압을 측정해 성적서로 인계합니다.</span></div>
+    <div class="card"><b>필터 48시간 출고</b><span>전 모델 필터를 상비 재고로 — 홈페이지에서 모델명으로 바로 주문합니다.</span></div>
+  </div>
+</div></section>
+
+<section id="quote" class="quote"><div class="w">
+  <div class="sec-t" style="color:#5fd6c8">REQUEST</div>
+  <h2>현장 조건을 보내주세요.<br>풍량 계산과 사양을 함께 드립니다.</h2>
+  <form onsubmit="return false">
+    <div><label>회사·공장명</label><input placeholder="(주)○○정공 2공장"></div>
+    <div><label>담당자 연락처</label><input placeholder="010-0000-0000"></div>
+    <div><label>분진 종류</label><select><option>용접 흄</option><option>금속·레이저 분진</option><option>목분·곡물</option><option>절삭유 미스트</option><option>기타 · 상담</option></select></div>
+    <div><label>발생원 수 / 예상 풍량</label><input placeholder="예: 용접 부스 8개 / 약 200 CMM"></div>
+    <button class="send">사양 검토 요청 보내기</button>
+  </form>
+</div></section>
+
+<footer><div class="w">
+  바로에어 · 경기도 시흥시 정왕동 공단 · baroair@example.com
+  <div class="demo-mark">이 사이트는 이디스하우스(EDITH HOUSE)가 제작한 제조업 홈페이지 업종 시안입니다. 바로에어는 가상의 기업이며, 화면의 수치와 폼은 실제로 전송·연동되지 않습니다.</div>
+</div></footer>
+</body>
+</html>

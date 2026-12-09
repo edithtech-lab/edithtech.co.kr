@@ -190,9 +190,11 @@ function buildHome() {
     { slug: 'demoonbaram', name: '온바람공조', tag: '공조기 · 냉각탑 제조', desc: 'CMH·RT 제작 범위, 시운전 성적, 사양 검토 요청.', live: '/showroom/onbaram/' },
     { slug: 'demogowoon', name: '고운랩', tag: '화장품 OEM · ODM', desc: '제형 카탈로그, CGMP 인증, 샘플 의뢰 폼.', live: '/showroom/gowoon/' },
     { slug: 'demodamun', name: '담은식품', tag: '소스 · 간편식 OEM', desc: 'HACCP, MOQ·납기 조건표, 레시피 상담 폼.', live: '/showroom/damun/' },
+    { slug: 'demomaruflow', name: 'MARU FLOW', tag: '펌프 제조 · 영문 수출형', desc: '영문 랜딩, duty point 선정표, Incoterms·수출 서류.', live: '/showroom/maruflow/' },
+    { slug: 'demobaroair', name: '바로에어', tag: '집진기 · IoT 모니터링', desc: '모델 체계 사양표, 차압·필터 수명 원격 대시보드.', live: '/showroom/baroair/' },
   ];
-  const collage1 = demoCards.slice(0, 3).map((c) => c.slug);
-  const collage2 = demoCards.slice(3).map((c) => c.slug);
+  const collage1 = ['demodandan', 'demouridam', 'demobaroair'];
+  const collage2 = ['demomaruflow', 'demoonbaram', 'demogowoon'];
   const pricing = SITE.pricing;
 
   const html = `${head({
@@ -245,7 +247,7 @@ ${sidebar('home')}
         <span>직접 만들어 운영하는<br>사이트 — 전부 영업 중</span>
       </div>
       <div class="stat">
-        <b>6업종</b>
+        <b>8업종</b>
         <span>시안을 전부 공개 —<br>열어보고 결정하세요</span>
       </div>
       <div class="stat">
