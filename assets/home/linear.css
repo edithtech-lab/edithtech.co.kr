@@ -256,6 +256,8 @@
 @keyframes icon-arrive {from{opacity:.25;transform:translateY(8px) scale(.88)}to{opacity:1;transform:none}}
 @keyframes ring-focus {from{transform:scale(.62);opacity:.3}to{transform:scale(1);opacity:1}}
 @media(prefers-reduced-motion:reduce){.orbit-icon,.orbit-icon::after,.orbit-icon i,.line-icon{animation:none!important;transition:none!important}}
+/* Mobile crop of the temporary CNC photo needs lower exposure under the approved copy. */
+@media(max-width:800px){.hero-e-bg:has(img[src$="/cnc.webp"]){background:#070808}.hero-e-bg img[src$="/cnc.webp"]{opacity:.45}}
 /* ===== Hero E — 풀블리드 실사형. 사진은 테마와 무관하게 다크 고정 ===== */
 .hero-e{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
 .hero-e-bg{position:absolute;inset:0}
