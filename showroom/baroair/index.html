@@ -9,17 +9,17 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{--ink:#10181d;--panel:#16222a;--teal:#19b8a6;--paper:#f2f6f5;--line:#dde7e4;--sans:"Pretendard Variable",Pretendard,system-ui,sans-serif}
-*{box-sizing:border-box}body{margin:0;font-family:var(--sans);color:#1b2a32;line-height:1.6;background:#fff}
+*{box-sizing:border-box}body{margin:0 0 0 224px;font-family:var(--sans);color:#1b2a32;line-height:1.6;background:#fff}
 a{color:inherit;text-decoration:none}
-.w{max-width:1120px;margin:0 auto;padding:0 24px}
-header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
-.nav{display:flex;align-items:center;height:62px;gap:24px}
-.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px}
-.nav nav{margin-left:auto;display:flex;gap:20px;font-size:14px;font-weight:600;color:#50646e}
-.nav nav a{position:relative}
-.nav nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:2px;background:var(--teal);transition:right .2s}
-.nav nav a:hover::after{right:0}
-.cta{background:var(--ink);color:#fff;font-weight:700;font-size:14px;padding:10px 18px;border-radius:8px;transition:transform .12s,box-shadow .2s}
+.w{max-width:1020px;margin:0 auto;padding:0 36px}
+header{position:fixed;left:0;top:0;bottom:0;width:224px;background:var(--ink);color:#dfe9e7;z-index:10;display:flex;flex-direction:column;padding:26px 22px;border-right:1px solid rgba(255,255,255,.07)}
+.nav{display:flex;flex-direction:column;height:100%;gap:0}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;color:#fff;margin-bottom:34px}
+.nav nav{display:flex;flex-direction:column;gap:4px;font-size:13.5px;font-weight:600;color:#93a7a4}
+.nav nav a{position:relative;padding:9px 11px;border-radius:8px;border-left:2px solid transparent;transition:background .15s,color .15s}
+
+.nav nav a:hover{background:rgba(255,255,255,.06);color:#fff;border-left-color:var(--teal)}
+.cta{margin-top:auto;text-align:center;background:var(--teal);color:#06201c;font-weight:700;font-size:14px;padding:10px 18px;border-radius:8px;transition:transform .12s,box-shadow .2s}
 .cta:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(16,24,29,.25)}
 .cta:active{transform:translateY(0)}
 .hero{background:var(--ink);color:#fff;padding:84px 0 64px}
@@ -78,16 +78,17 @@ td b{font-weight:700}
 .quote input,.quote select{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:12px;color:#fff;font:inherit;font-size:14px}
 .send{grid-column:1/-1;background:var(--teal);color:#06201c;border:0;font:inherit;font-weight:800;font-size:15px;padding:15px;border-radius:9px;cursor:pointer;transition:transform .12s}
 .send:hover{transform:translateY(-1px)}.send:active{transform:translateY(1px)}
-footer{background:#0b1216;color:rgba(255,255,255,.55);font-size:13px;padding:36px 0}
+.rail-stat{margin-top:26px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:13px 14px;font-size:11.5px;color:#8aa0a0}.rail-stat b{display:block;color:var(--teal);font-size:13px;margin-bottom:2px}footer{background:#0b1216;color:rgba(255,255,255,.55);font-size:13px;padding:36px 0}
 .demo-mark{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:rgba(255,255,255,.4)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(max-width:900px){.series,.g3,.gauges{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.quote form{grid-template-columns:1fr}.nav nav{display:none}}
+@media(max-width:900px){body{margin:0}header{position:sticky;width:auto;bottom:auto;flex-direction:row;padding:12px 16px;border-right:0;border-bottom:1px solid rgba(255,255,255,.1)}.nav{flex-direction:row;align-items:center;gap:12px}.logo{margin-bottom:0}.cta{margin-top:0;margin-left:auto}.rail-stat{display:none}.series,.g3,.gauges{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.quote form{grid-template-columns:1fr}.nav nav{display:none}}
 </style>
 </head>
 <body>
-<header><div class="w nav">
-  <a class="logo" href="#"><svg width="26" height="26" viewBox="0 0 26 26"><rect x="1" y="1" width="24" height="24" rx="7" fill="#10181d"/><path d="M7 17c3-1 3-7 6-8s3 5 6 4" fill="none" stroke="#19b8a6" stroke-width="2.4" stroke-linecap="round"/></svg>바로에어</a>
+<header><div class="nav">
+  <a class="logo" href="#"><svg width="26" height="26" viewBox="0 0 26 26"><rect x="1" y="1" width="24" height="24" rx="7" fill="#0c1216"/><path d="M7 17c3-1 3-7 6-8s3 5 6 4" fill="none" stroke="#19b8a6" stroke-width="2.4" stroke-linecap="round"/></svg>바로에어</a>
   <nav><a href="#line">제품 라인</a><a href="#mon">원격 모니터링</a><a href="#apply">적용 현장</a><a href="#svc">설치·필터</a></nav>
+  <div class="rail-stat"><b>● 모니터링 온라인</b>연결 기기 1,240대 · 경보 0건</div>
   <a class="cta" href="#quote">사양 검토 요청</a>
 </div></header>
 

@@ -5,117 +5,141 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>담은식품 — 소스 · 간편식 OEM 제조 | 업종 시안</title>
 <meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{--ink:#241a12;--brick:#c4472b;--cream:#faf3ec;--line:#ecdfd3;--sans:"Pretendard Variable",Pretendard,sans-serif}
-*{box-sizing:border-box}body{margin:0;font-family:var(--sans);color:#33281e;line-height:1.65;background:#fff}
+:root{--ink:#2a2016;--brick:#b4451f;--cream:#faf6ef;--line:#e6dccb;--sans:"Pretendard Variable",Pretendard,sans-serif;--serif:"Noto Serif KR",serif}
+*{box-sizing:border-box}body{margin:0;font-family:var(--sans);color:#3a2f22;line-height:1.75;background:var(--cream)}
 a{color:inherit;text-decoration:none}
-.w{max-width:1120px;margin:0 auto;padding:0 24px}
-header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
-.nav{display:flex;align-items:center;height:62px;gap:26px}
-.logo{font-weight:800;font-size:19px}.logo i{font-style:normal;color:var(--brick);font-weight:600;font-size:11.5px;margin-left:6px;letter-spacing:.12em}
-.nav nav{margin-left:auto;display:flex;gap:22px;font-size:14px;font-weight:600;color:#6b5a49}
-.cta{background:var(--brick);color:#fff;font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px}
-.hero{background:linear-gradient(165deg,var(--cream),#fff 72%);padding:84px 0 62px;border-bottom:1px solid var(--line)}
-.hero .tag{color:var(--brick);font-weight:700;font-size:13px;letter-spacing:.15em;margin-bottom:16px}
-.hero h1{font-size:clamp(32px,4.8vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1.22;margin:0 0 18px}
-.hero p{color:#6b5a49;font-size:16.5px;max-width:580px;margin:0 0 30px}
-.badge-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
-.badge{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;color:#54432f}
-section{padding:66px 0}
-.sec-t{font-size:13px;font-weight:700;color:var(--brick);letter-spacing:.14em;margin-bottom:8px}
-h2{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.02em;margin:0 0 26px}
-table{width:100%;border-collapse:collapse;font-size:14.5px}
-th,td{padding:13px 14px;border-bottom:1px solid var(--line);text-align:left}
-th{background:var(--cream);font-weight:700;font-size:13px}
+.w{max-width:1140px;margin:0 auto;padding:0 24px}
+/* 에디토리얼: 세리프 타이포, 비대칭 2단, 괘선 */
+header{border-bottom:1px solid var(--ink);background:var(--cream);position:sticky;top:0;z-index:10}
+.nav{display:flex;align-items:center;height:60px;gap:24px}
+.logo{font-family:var(--serif);font-weight:900;font-size:20px}
+.logo i{font-style:normal;color:var(--brick)}
+.nav nav{margin-left:auto;display:flex;gap:22px;font-size:13.5px;font-weight:600;color:#6d5b44}
+.nav nav a{border-bottom:1.5px solid transparent;padding-bottom:2px;transition:border-color .15s,color .15s}
+.nav nav a:hover{color:var(--ink);border-color:var(--brick)}
+.cta{border:1.5px solid var(--ink);font-weight:700;font-size:13.5px;padding:9px 18px;border-radius:2px;transition:background .15s,color .15s}
+.cta:hover{background:var(--ink);color:var(--cream)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero{padding:76px 0 56px;border-bottom:1px solid var(--ink)}
+.hero .grid{display:grid;grid-template-columns:7fr 5fr;gap:46px;align-items:end}
+.hero .kicker{font-size:12.5px;font-weight:700;letter-spacing:.2em;color:var(--brick);margin-bottom:20px;animation:rise .5s ease both}
+.hero h1{font-family:var(--serif);font-size:clamp(38px,5.6vw,64px);font-weight:900;letter-spacing:-.015em;line-height:1.3;margin:0;animation:rise .6s .08s ease both}
+.hero h1 em{font-style:normal;color:var(--brick)}
+.hero .side{animation:rise .6s .16s ease both}
+.hero .side p{font-size:15.5px;color:#5d4e3a;margin:0 0 24px}
+.btn{display:inline-block;background:var(--brick);color:#fff;font-weight:700;font-size:14.5px;padding:14px 26px;border-radius:2px;transition:background .15s,transform .12s}
+.btn:hover{background:var(--ink);transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.hero .facts{display:flex;gap:0;margin-top:46px;border-top:1px solid var(--ink);animation:rise .6s .24s ease both}
+.hero .facts div{flex:1;padding:16px 18px 0;border-right:1px solid var(--line)}
+.hero .facts div:last-child{border-right:0}
+.hero .facts b{font-family:var(--serif);display:block;font-size:21px;font-weight:900}
+.hero .facts span{font-size:12px;color:#857357}
+section{padding:70px 0;border-bottom:1px solid var(--line)}
+.ed{display:grid;grid-template-columns:4fr 8fr;gap:46px}
+.ed-l .no{font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--brick)}
+.ed-l h2{font-family:var(--serif);font-size:clamp(24px,3vw,33px);font-weight:900;line-height:1.35;margin:10px 0 14px}
+.ed-l p{font-size:14px;color:#6d5b44;margin:0}
+.menu{border-top:1px solid var(--ink)}
+.menu .row{display:grid;grid-template-columns:1fr auto;gap:18px;padding:18px 4px;border-bottom:1px solid var(--line);transition:background .15s}
+.menu .row:hover{background:#fff}
+.menu b{font-family:var(--serif);font-size:17px;font-weight:700}
+.menu .d{font-size:13.5px;color:#6d5b44}
+.menu .n{font-size:12px;color:var(--brick);font-weight:700;white-space:nowrap;padding-top:4px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+th,td{padding:13px 15px;border:1px solid var(--line);text-align:left}
+th{background:#f3ecdf;font-weight:700;font-size:12.5px}
 td b{font-weight:700}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.item{background:var(--cream);border-radius:14px;padding:22px 20px}
-.item b{display:block;font-size:15.5px;margin-bottom:6px}.item span{font-size:13px;color:#6b5a49;line-height:1.7}
-.card{border:1px solid var(--line);border-radius:14px;padding:22px}
-.card b{display:block;font-size:16px;margin-bottom:6px}.card span{font-size:13.5px;color:#6b5a49;line-height:1.7}
-.band{background:var(--cream)}
-.quote{background:var(--ink);color:#fff}
-.quote h2{color:#fff}
-.quote form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
-.quote label{font-size:12.5px;color:rgba(255,255,255,.55);display:block;margin-bottom:6px}
-.quote input,.quote select{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:12px;color:#fff;font:inherit;font-size:14px}
-.send{grid-column:1/-1;background:var(--brick);color:#fff;border:0;font:inherit;font-weight:700;font-size:15px;padding:15px;border-radius:999px;cursor:pointer}
-footer{background:#1c140d;color:rgba(255,255,255,.55);font-size:13px;padding:36px 0}
-.demo-mark{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:rgba(255,255,255,.4)}
-@media(max-width:860px){.g3{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}.quote form{grid-template-columns:1fr}.nav nav{display:none}}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.card{background:var(--cream);padding:22px;transition:background .15s}
+.card:hover{background:#fff}
+.card b{font-family:var(--serif);display:block;font-size:16px;font-weight:700;margin-bottom:6px}
+.card span{font-size:13px;color:#6d5b44;line-height:1.7}
+.quote{background:var(--ink);color:var(--cream);border-bottom:0}
+.quote .ed-l .no{color:#e0906c}
+.quote .ed-l h2{color:var(--cream)}
+.quote .ed-l p{color:#b4a68d}
+.quote form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.quote label{font-size:12px;color:#b4a68d;display:block;margin-bottom:6px;letter-spacing:.06em}
+.quote input,.quote select{width:100%;background:transparent;border:1px solid #5a4c38;border-radius:2px;padding:12px;color:#fff;font:inherit;font-size:14px}
+.quote input:focus,.quote select:focus{outline:none;border-color:var(--brick)}
+.send{grid-column:1/-1;background:var(--brick);color:#fff;border:0;font:inherit;font-weight:800;font-size:15px;padding:15px;border-radius:2px;cursor:pointer;transition:background .15s,transform .12s}
+.send:hover{background:#fff;color:var(--ink);transform:translateY(-1px)}.send:active{transform:translateY(1px)}
+footer{background:var(--ink);color:#b4a68d;font-size:13px;padding:32px 0}
+.demo-mark{margin-top:12px;padding-top:12px;border-top:1px solid #4a3e2d;font-size:11.5px;color:#8d7f66}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:900px){.hero .grid,.ed{grid-template-columns:1fr;gap:24px}.hero .facts{flex-wrap:wrap}.hero .facts div{flex:1 1 40%;margin-bottom:12px}.g3{grid-template-columns:1fr}.quote form{grid-template-columns:1fr}.nav nav{display:none}}
 </style>
 </head>
 <body>
 <header><div class="w nav">
-  <div class="logo">담은식품 <i>DAMUN FOODS</i></div>
-  <nav><a href="#cat">생산 품목</a><a href="#fac">공장·인증</a><a href="#oem">OEM 조건</a><a href="#flow">진행 과정</a></nav>
+  <div class="logo">담은<i>.</i>식품</div>
+  <nav><a href="#cat">생산 품목</a><a href="#fac">공장·인증</a><a href="#oem">OEM 조건</a></nav>
   <a class="cta" href="#quote">생산 상담</a>
 </div></header>
 
 <div class="hero"><div class="w">
-  <div class="tag">FOOD OEM · PRIVATE BRAND</div>
-  <h1>레시피를 가져오시면,<br>상품이 되어 나갑니다</h1>
-  <p>소스·장류·간편식 OEM 전문. 식당 레시피, 손맛 그대로의 배합을 공장 생산으로 옮기고, 표시사항·품목제조보고까지 대행합니다.</p>
-  <a class="cta" href="#quote">레시피 상담 신청 — 비밀 유지 약속</a>
-  <div class="badge-row">
-    <span class="badge">HACCP 인증 사업장</span><span class="badge">MOQ 1,000개</span><span class="badge">품목제조보고 대행</span><span class="badge">표시사항 검토 지원</span>
+  <div class="grid">
+    <div>
+      <div class="kicker">FOOD OEM · PRIVATE BRAND · HACCP</div>
+      <h1>레시피를 가져오시면,<br><em>상품</em>이 되어 나갑니다</h1>
+    </div>
+    <div class="side">
+      <p>식당의 손맛, 대표님의 배합 그대로. 소스·장류·간편식을 HACCP 라인에서 생산하고 품목제조보고까지 대행합니다.</p>
+      <a class="btn" href="#quote">레시피 상담 신청 — 비밀 유지 약속</a>
+    </div>
+  </div>
+  <div class="facts">
+    <div><b>1,000개</b><span>최소 수량 (파우치)</span></div>
+    <div><b>HACCP</b><span>소스류 · 레토르트 인증</span></div>
+    <div><b>3~4주</b><span>본생산 납기</span></div>
+    <div><b>서류 대행</b><span>품목제조보고 · 표시사항</span></div>
   </div>
 </div></div>
 
-<section id="cat"><div class="w">
-  <div class="sec-t">PRODUCTS</div>
-  <h2>생산 품목</h2>
-  <div class="g4">
-    <div class="item"><b>소스 · 드레싱</b><span>파스타 · 돈가스 · 샐러드 소스, 파우치·보틀 충진</span></div>
-    <div class="item"><b>장류 · 양념</b><span>고추장 베이스 양념, 불고기·갈비 양념</span></div>
-    <div class="item"><b>간편식(RTC/RTH)</b><span>밀키트 소스 세트, 레토르트 파우치</span></div>
-    <div class="item"><b>농축액 · 육수</b><span>사골·채수 농축, 업소용 대용량</span></div>
+<section id="cat"><div class="w ed">
+  <div class="ed-l"><div class="no">01 — PRODUCTS</div><h2>생산 품목</h2><p>파우치 50g부터 업소용 대용량까지, 레시피에 맞는 충진 형태로 제안합니다.</p></div>
+  <div class="menu">
+    <div class="row"><div><b>소스 · 드레싱</b><div class="d">파스타 · 돈가스 · 샐러드 소스, 파우치·보틀 충진</div></div><div class="n">POUCH · BOTTLE</div></div>
+    <div class="row"><div><b>장류 · 양념</b><div class="d">고추장 베이스 양념, 불고기·갈비 양념</div></div><div class="n">POUCH · TUB</div></div>
+    <div class="row"><div><b>간편식 (RTC·RTH)</b><div class="d">밀키트 소스 세트, 레토르트 파우치 — 실온 유통</div></div><div class="n">RETORT</div></div>
+    <div class="row"><div><b>농축액 · 육수</b><div class="d">사골·채수 농축, 업소용 대용량</div></div><div class="n">BULK</div></div>
   </div>
 </div></section>
 
-<section id="fac" class="band"><div class="w">
-  <div class="sec-t">FACILITY · CERTIFICATION</div>
-  <h2>공장과 인증</h2>
+<section id="fac"><div class="w ed">
+  <div class="ed-l"><div class="no">02 — FACILITY</div><h2>공장과 인증</h2><p>전 로트를 미생물·pH·염도 검사하고 출하합니다.</p></div>
+  <div>
+    <table>
+      <tr><th>설비</th><th>사양</th><th>비고</th></tr>
+      <tr><td><b>배합 탱크</b></td><td>교반·가열 500L × 6기</td><td>소량 배치 대응</td></tr>
+      <tr><td><b>충진 라인</b></td><td>파우치 50g~2kg · 보틀 200~900ml</td><td>4기</td></tr>
+      <tr><td><b>레토르트 살균</b></td><td>121℃ 가압 살균</td><td>실온 유통 대응</td></tr>
+      <tr><td><b>저온 창고</b></td><td>원료·완제품 분리 보관</td><td>—</td></tr>
+    </table>
+  </div>
+</div></section>
+
+<section id="oem"><div class="w ed">
+  <div class="ed-l"><div class="no">03 — TERMS</div><h2>OEM 생산 조건</h2><p>작게 시작해도 좋습니다. 첫 생산 1,000개부터.</p></div>
   <div class="g3">
-    <div class="card"><b>HACCP</b><span>소스류·레토르트 식품 안전관리인증</span></div>
-    <div class="card"><b>충진 라인 4기</b><span>파우치 50g ~ 2kg · 보틀 200~900ml</span></div>
-    <div class="card"><b>레토르트 살균</b><span>121℃ 가압 살균 — 실온 유통 대응</span></div>
-    <div class="card"><b>배합 탱크</b><span>교반·가열 500L × 6기</span></div>
-    <div class="card"><b>품질 검사실</b><span>미생물·pH·염도 전 로트 검사</span></div>
-    <div class="card"><b>저온 창고</b><span>원료·완제품 분리 보관</span></div>
+    <div class="card"><b>최소 수량</b><span>파우치 1,000개 / 보틀 2,000개 — 소량 첫 생산 환영</span></div>
+    <div class="card"><b>샘플 개발</b><span>배합 조정 2~3회, 2~3주 · 레시피 비밀유지 계약</span></div>
+    <div class="card"><b>납기</b><span>발주 후 3~4주 (포장재 수급 포함)</span></div>
+    <div class="card"><b>서류</b><span>품목제조보고 · 표시사항 · 성적서 — 스마트스토어 입점 서류 지원</span></div>
+    <div class="card"><b>품질</b><span>전 로트 미생물·pH·염도 검사 후 출하</span></div>
+    <div class="card"><b>재주문</b><span>배합 이력 보관 — 품목명과 수량만으로 재생산</span></div>
   </div>
 </div></section>
 
-<section id="oem"><div class="w">
-  <div class="sec-t">OEM TERMS</div>
-  <h2>OEM 생산 조건</h2>
-  <table>
-    <tr><th>항목</th><th>조건</th><th>비고</th></tr>
-    <tr><td><b>최소 수량(MOQ)</b></td><td>파우치 1,000개 / 보틀 2,000개</td><td>소량 첫 생산 환영</td></tr>
-    <tr><td><b>샘플 개발</b></td><td>2~3회 배합 조정, 2~3주</td><td>레시피 비밀유지 계약</td></tr>
-    <tr><td><b>본생산 납기</b></td><td>발주 후 3~4주</td><td>포장재 수급 포함</td></tr>
-    <tr><td><b>서류</b></td><td>품목제조보고 · 표시사항 · 성적서</td><td>스마트스토어 입점 서류 지원</td></tr>
-  </table>
-</div></section>
-
-<section id="flow" class="band"><div class="w">
-  <div class="sec-t">PROCESS</div>
-  <h2>진행 과정</h2>
-  <div class="g4">
-    <div class="card"><b>01 레시피 상담</b><span>원가 범위와 유통 방식 확인</span></div>
-    <div class="card"><b>02 샘플 배합</b><span>맛 재현 · 보존성 테스트</span></div>
-    <div class="card"><b>03 본생산</b><span>HACCP 라인 생산 · 전 로트 검사</span></div>
-    <div class="card"><b>04 납품 · 서류</b><span>표시사항 라벨 · 성적서와 함께</span></div>
-  </div>
-</div></section>
-
-<section id="quote" class="quote"><div class="w">
-  <div class="sec-t" style="color:#f0a28e">CONSULT</div>
-  <h2>레시피와 목표 가격을 알려주세요.<br>생산 가능 여부를 먼저 답드립니다.</h2>
+<section id="quote" class="quote"><div class="w ed">
+  <div class="ed-l"><div class="no">04 — CONSULT</div><h2>레시피와 목표 가격을<br>알려주세요</h2><p>생산 가능 여부를 먼저 답드립니다. 레시피는 비밀유지 계약으로 지킵니다.</p></div>
   <form onsubmit="return false">
-    <div><label>상호·브랜드명</label><input placeholder="○○식당 / ○○브랜드"></div>
+    <div><label>상호 · 브랜드명</label><input placeholder="○○식당 / ○○브랜드"></div>
     <div><label>담당자 연락처</label><input placeholder="010-0000-0000"></div>
     <div><label>품목</label><select><option>소스 · 드레싱</option><option>양념 · 장류</option><option>간편식 · 레토르트</option><option>미정 · 상담</option></select></div>
     <div><label>예상 수량</label><select><option>1,000~5,000개</option><option>5,000개 이상</option><option>미정</option></select></div>
@@ -124,7 +148,7 @@ footer{background:#1c140d;color:rgba(255,255,255,.55);font-size:13px;padding:36p
 </div></section>
 
 <footer><div class="w">
-  담은식품 · 충북 음성군 금왕읍 식품산단길 000 · T. 043-000-0000 · damun@example.com
+  담은식품 · 충북 음성군 금왕읍 · damun@example.com
   <div class="demo-mark">이 사이트는 이디스하우스(EDITH HOUSE)가 제작한 제조업 홈페이지 업종 시안입니다. 담은식품은 가상의 기업이며, 폼은 실제로 전송되지 않습니다.</div>
 </div></footer>
 </body>
