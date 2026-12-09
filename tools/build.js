@@ -181,14 +181,14 @@ ${foot()}
 // ---------- home (제조사 타깃 영업 랜딩) ----------
 function buildHome() {
   const demoCards = [
-    { slug: 'demodandan', name: '단단정밀', tag: '금속 정밀가공 · CNC', desc: '공차·소재 사양표, 설비 목록, 도면 첨부 견적 폼.', live: '/showroom/dandan/' },
-    { slug: 'demopolyum', name: '폴리움', tag: '플라스틱 사출 · 금형', desc: '수지·톤수 범위, 금형 관리, DFM 견적 폼.', live: '/showroom/polyum/' },
-    { slug: 'demouridam', name: '유리담', tag: '복층유리 · 시스템창호', desc: 'KS 인증, 제품 치수표, 실측 치수 당일 견적 폼.', live: '/showroom/uridam/' },
-    { slug: 'demoonbaram', name: '온바람공조', tag: '공조기 · 냉각탑 제조', desc: 'CMH·RT 제작 범위, 시운전 성적, 사양 검토 요청.', live: '/showroom/onbaram/' },
-    { slug: 'demogowoon', name: '고운랩', tag: '화장품 OEM · ODM', desc: '제형 카탈로그, CGMP 인증, 샘플 의뢰 폼.', live: '/showroom/gowoon/' },
-    { slug: 'demodamun', name: '담은식품', tag: '소스 · 간편식 OEM', desc: 'HACCP, MOQ·납기 조건표, 레시피 상담 폼.', live: '/showroom/damun/' },
-    { slug: 'demomaruflow', name: 'MARU FLOW', tag: '펌프 제조 · 영문 수출형', desc: '영문 랜딩, duty point 선정표, Incoterms·수출 서류.', live: '/showroom/maruflow/' },
-    { slug: 'demobaroair', name: '바로에어', tag: '집진기 · IoT 모니터링', desc: '모델 체계 사양표, 차압·필터 수명 원격 대시보드.', live: '/showroom/baroair/' },
+    { slug: 'demodandan', name: '단단정밀', tag: '금속 정밀가공 · CNC', fn: '도면 첨부 견적', desc: '품목 표에서 바로 견적으로 — 가공 분야·소재가 폼에 미리 채워집니다.', live: '/showroom/dandan/' },
+    { slug: 'demopolyum', name: '폴리움', tag: '플라스틱 사출 · 금형', fn: '사진 중심 소개', desc: '공장 사진이 첫 화면을 채우는 구성. 수지·톤수 범위와 금형 관리까지.', live: '/showroom/polyum/' },
+    { slug: 'demouridam', name: '유리담', tag: '복층유리 · 시스템창호', fn: '시공사례 게시판', desc: '현장이 끝나면 담당자가 사진과 글을 직접 올립니다.', live: '/showroom/uridam/' },
+    { slug: 'demoonbaram', name: '온바람공조', tag: '공조기 · 냉각탑 제조', fn: '용량 계산기', desc: '면적과 발열을 넣으면 필요 RT를 계산하고 모델을 추천합니다.', live: '/showroom/onbaram/' },
+    { slug: 'demogowoon', name: '고운랩', tag: '화장품 OEM · ODM', fn: '제형 필터 카탈로그', desc: '찾는 제형만 눌러서 거르는 카탈로그. CGMP 인증과 샘플 의뢰까지.', live: '/showroom/gowoon/' },
+    { slug: 'demodamun', name: '담은식품', tag: '소스 · 간편식 OEM', fn: '조건표 · 상담 접수', desc: 'MOQ·납기·서류 조건을 표로 먼저 보여주고 레시피 상담을 받습니다.', live: '/showroom/damun/' },
+    { slug: 'demomaruflow', name: 'MARU FLOW', tag: '펌프 제조 · 수출', fn: '영문 수출 사이트', desc: '바이어용 영문 구성, duty point 선정표, Incoterms·수출 서류.', live: '/showroom/maruflow/' },
+    { slug: 'demobaroair', name: '바로에어', tag: '집진기 · 환경설비', fn: 'IoT 원격 모니터링', desc: '차압·필터 수명을 담당자 화면에서 확인하는 관리형 구성.', live: '/showroom/baroair/' },
   ];
   const collage1 = ['demodandan', 'demouridam', 'demobaroair'];
   const collage2 = ['demomaruflow', 'demoonbaram', 'demogowoon'];
@@ -310,8 +310,8 @@ ${sidebar('home')}
     </section>
 
     <section class="land-sec">
-      <h2 class="land-h"><span>03</span>업종별 시안을 열어보고 결정하세요</h2>
-      <p class="land-sub">여덟 시안 전부 실제로 열리는 페이지입니다. 이미지가 아니라 완성 화면으로 — 사양표와 견적 폼 구조까지 직접 눌러보세요. 카드에 마우스를 올리면 화면이 움직입니다.</p>
+      <h2 class="land-h"><span>03</span>업종이 다르면 화면도, 기능도 달라야 합니다</h2>
+      <p class="land-sub">같은 틀에 색만 바꾸지 않습니다. 가공업은 도면을 받아야 하고, 설비업은 용량을 계산해 줘야 하고, 창호업은 시공 사진을 쌓아야 합니다. 아래 여덟 시안은 구성도 기능도 전부 다르게 만들었고, 지금 바로 열어서 눌러볼 수 있습니다.</p>
       <div class="grid land-grid demo-grid">
         ${demoCards.map((c) => `
         <div class="card">
@@ -323,6 +323,7 @@ ${sidebar('home')}
             </a>
           </div>
           <div class="info"><span class="name">${c.name}</span><span class="meta">${c.tag}</span></div>
+          <div class="fn-row"><span class="fn">${c.fn}</span></div>
           <div class="tag">${c.desc}</div>
           <div class="card-links"><a href="${c.live}" target="_blank" rel="noopener">시안 열어보기 ↗</a></div>
         </div>`).join('\n')}

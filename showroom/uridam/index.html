@@ -16,7 +16,11 @@ header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:bl
 .logo{font-weight:800;font-size:19px;letter-spacing:-.01em}.logo i{font-style:normal;color:var(--blue);font-weight:700;font-size:12px;margin-left:6px;letter-spacing:.1em}
 .nav nav{margin-left:auto;display:flex;gap:22px;font-size:14px;font-weight:600;color:#4c5a63}
 .cta{background:var(--blue);color:#fff;font-weight:700;font-size:14px;padding:10px 18px;border-radius:8px}
-.hero{background:linear-gradient(170deg,var(--sky) 0%,#fff 65%);padding:84px 0 60px;border-bottom:1px solid var(--line)}
+.hero{border-bottom:1px solid var(--line)}
+.hero .hsplit{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:600px}
+.hero .hcopy{padding:70px 46px 70px 0;max-width:620px;margin-left:auto}
+.hero .hphoto{align-self:stretch;background:url("/assets/img/window.webp") center/cover no-repeat;min-height:420px}
+@media(max-width:900px){.hero .hsplit{grid-template-columns:1fr}.hero .hcopy{padding:52px 0 36px;margin:0}.hero .hphoto{min-height:260px}}
 .hero .tag{color:var(--blue);font-weight:700;font-size:13px;letter-spacing:.14em;margin-bottom:16px}
 .hero h1{font-size:clamp(32px,4.8vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1.22;margin:0 0 18px}
 .hero p{color:#51616b;font-size:16.5px;max-width:580px;margin:0 0 30px}
@@ -39,6 +43,18 @@ td b{font-weight:700}
 .quote label{font-size:12.5px;color:rgba(255,255,255,.55);display:block;margin-bottom:6px}
 .quote input,.quote select{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:12px;color:#fff;font:inherit;font-size:14px}
 .send{grid-column:1/-1;background:var(--blue);color:#fff;border:0;font:inherit;font-weight:700;font-size:15px;padding:15px;border-radius:9px;cursor:pointer}
+/* 시공사례 게시판 */
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.post{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:block;transition:transform .15s,box-shadow .2s}
+.post:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(22,36,46,.1)}
+.post .thumb{height:150px;display:flex;align-items:flex-end;padding:12px}
+.post .thumb span{background:rgba(255,255,255,.9);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;color:var(--ink)}
+.post .meta{display:flex;justify-content:space-between;padding:14px 16px 0;font-size:11.5px}
+.post .cat{color:var(--blue);font-weight:700}
+.post .date{color:#93a4ae}
+.post b{display:block;padding:6px 16px 0;font-size:15px;line-height:1.5}
+.post p{margin:8px 16px 18px;font-size:13px;color:#5d6c76;line-height:1.65}
+.post-note{margin-top:18px;font-size:12.5px;color:#7b8a94}
 footer{background:#101a21;color:rgba(255,255,255,.55);font-size:13px;padding:36px 0}
 .demo-mark{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:rgba(255,255,255,.4)}
 @media(max-width:860px){.g3{grid-template-columns:1fr}.quote form{grid-template-columns:1fr}.nav nav{display:none}}
@@ -47,11 +63,11 @@ footer{background:#101a21;color:rgba(255,255,255,.55);font-size:13px;padding:36p
 <body>
 <header><div class="w nav">
   <div class="logo">유리담 <i>URIDAM GLASS</i></div>
-  <nav><a href="#prod">제품</a><a href="#fab">가공 범위</a><a href="#cert">인증</a><a href="#record">납품 실적</a></nav>
+  <nav><a href="#prod">제품</a><a href="#fab">가공 범위</a><a href="#works">시공 현장</a><a href="#cert">인증</a><a href="#record">납품 실적</a></nav>
   <a class="cta" href="#quote">견적 문의</a>
 </div></header>
 
-<div class="hero"><div class="w">
+<div class="hero"><div class="hsplit"><div class="hcopy"><div class="w" style="padding-right:0">
   <div class="tag">INSULATED GLASS · WINDOW SYSTEM</div>
   <h1>복층유리부터 시스템창호까지,<br>현장 치수 그대로 제작합니다</h1>
   <p>로이·복층·접합유리 제조와 시스템창호 제작. 실측 치수와 수량을 보내주시면 당일 견적, 전국 현장 납품까지 진행합니다.</p>
@@ -62,7 +78,7 @@ footer{background:#101a21;color:rgba(255,255,255,.55);font-size:13px;padding:36p
     <div><b>KS 인증</b><span>복층유리 · 강화유리</span></div>
     <div><b>340곳</b><span>시공사·창호사 거래처</span></div>
   </div>
-</div></div>
+</div></div><div class="hphoto" role="img" aria-label="시스템창호 시공 현장"></div></div></div>
 
 <section id="prod"><div class="w">
   <div class="sec-t">PRODUCTS</div>
@@ -98,6 +114,33 @@ footer{background:#101a21;color:rgba(255,255,255,.55);font-size:13px;padding:36p
     <div class="card"><b>KS L 2002</b><span>강화유리 KS 인증</span></div>
     <div class="card"><b>시험성적서</b><span>단열·차음 성능 성적서 제공</span></div>
   </div>
+</div></section>
+
+<section id="works"><div class="w">
+  <div class="sec-t">FIELD WORKS</div>
+  <h2>최근 시공 현장</h2>
+  <p class="sub" style="margin-bottom:26px">현장이 끝나면 담당자가 관리 화면에서 사진과 글을 직접 올립니다. 새 글은 이 자리에 자동으로 쌓입니다.</p>
+  <div class="posts">
+    <a class="post" href="#quote">
+      <div class="thumb" style="background:linear-gradient(135deg,#dbe9f3,#9cc3de)"><span>복층유리</span></div>
+      <div class="meta"><span class="cat">아파트 교체</span><span class="date">2026-11-28</span></div>
+      <b>남양주 ○○아파트 1,240세대 발코니 창호 교체</b>
+      <p>22mm 로이 복층유리로 교체해 겨울 결로 민원을 줄였습니다. 세대별 실측 후 2주에 걸쳐 순차 시공했습니다.</p>
+    </a>
+    <a class="post" href="#quote">
+      <div class="thumb" style="background:linear-gradient(135deg,#e7eef2,#b9ccd6)"><span>커튼월</span></div>
+      <div class="meta"><span class="cat">상업시설</span><span class="date">2026-10-15</span></div>
+      <b>판교 오피스 커튼월 유리 보수 4,200㎡</b>
+      <p>파손 유리를 야간에 교체해 입주사 업무를 멈추지 않았습니다. 고소작업차 2대로 7일간 진행했습니다.</p>
+    </a>
+    <a class="post" href="#quote">
+      <div class="thumb" style="background:linear-gradient(135deg,#dde8e4,#a8c6bd)"><span>시스템창호</span></div>
+      <div class="meta"><span class="cat">관공서</span><span class="date">2026-09-02</span></div>
+      <b>경기 ○○교육청 학교 창호 개선 12개교</b>
+      <p>방학 기간에 맞춰 12개교를 동시에 진행했습니다. 단열 성능 시험성적서를 학교별로 제출했습니다.</p>
+    </a>
+  </div>
+  <p class="post-note">· 게시판은 담당자가 직접 글·사진을 등록하도록 만들어 드립니다. 개발자를 거치지 않아도 됩니다.</p>
 </div></section>
 
 <section id="record" class="band"><div class="w">

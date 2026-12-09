@@ -22,7 +22,7 @@ header{position:fixed;left:0;top:0;bottom:0;width:224px;background:var(--ink);co
 .cta{margin-top:auto;text-align:center;background:var(--teal);color:#06201c;font-weight:700;font-size:14px;padding:10px 18px;border-radius:8px;transition:transform .12s,box-shadow .2s}
 .cta:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(16,24,29,.25)}
 .cta:active{transform:translateY(0)}
-.hero{background:var(--ink);color:#fff;padding:84px 0 64px}
+.hero{position:relative;background:var(--ink);color:#fff;padding:84px 0 64px;overflow:hidden}.hero::before{content:"";position:absolute;inset:0;background:url("/assets/img/dust.webp") center/cover no-repeat;opacity:.5}.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(95deg,var(--ink) 34%,rgba(16,24,29,.8) 62%,rgba(16,24,29,.45))}.hero .w{position:relative;z-index:1}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .hero .in>*{animation:rise .6s ease both}
 .hero .in>*:nth-child(2){animation-delay:.08s}.hero .in>*:nth-child(3){animation-delay:.16s}.hero .in>*:nth-child(4){animation-delay:.24s}.hero .in>*:nth-child(5){animation-delay:.32s}

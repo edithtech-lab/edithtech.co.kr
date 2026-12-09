@@ -177,6 +177,8 @@ img,video{max-width:100%;display:block}
 .demo-row{margin-top:40px;padding-top:34px;border-top:1px dashed var(--line)}
 .demo-lead{font-size:14.5px;font-weight:600;color:#444;margin:0 0 20px}
 .demo-grid{grid-template-columns:repeat(3,1fr);gap:28px 24px}
+.fn-row{margin-top:7px}
+.fn{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent);background:rgba(43,91,227,.08);border:1px solid rgba(43,91,227,.2);border-radius:6px;padding:4px 9px}
 .demo-badge{position:absolute;top:10px;left:10px;z-index:2;background:var(--accent);color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em;padding:4px 9px;border-radius:999px}
 
 /* 노트북 목업 프레임 */

@@ -16,7 +16,7 @@ header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:10}
 .logo{font-weight:800;font-size:19px}.logo i{font-style:normal;font-weight:600;font-size:11.5px;color:#7db4ec;margin-left:7px;letter-spacing:.12em}
 .nav nav{margin-left:auto;display:flex;gap:22px;font-size:14px;font-weight:600;color:rgba(255,255,255,.75)}
 .cta{background:var(--blue);color:#fff;font-weight:700;font-size:14px;padding:10px 18px;border-radius:8px}
-.hero{background:var(--ink);color:#fff;padding:78px 0 64px}
+.hero{position:relative;background:var(--ink);color:#fff;padding:78px 0 64px;overflow:hidden}.hero::before{content:"";position:absolute;inset:0;background:url("/assets/img/hvac.webp") center right/cover no-repeat;opacity:.42}.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,var(--ink) 30%,rgba(14,27,42,.82) 60%,rgba(14,27,42,.55))}.hero .w{position:relative;z-index:1}
 .hero .tag{color:#7db4ec;font-weight:700;font-size:13px;letter-spacing:.16em;margin-bottom:16px}
 .hero h1{font-size:clamp(32px,4.8vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1.22;margin:0 0 18px}
 .hero p{color:rgba(255,255,255,.6);font-size:16.5px;max-width:580px;margin:0 0 30px}
@@ -41,6 +41,34 @@ td b{font-weight:700}
 .full{grid-column:1/-1}
 .file{border:1.5px dashed rgba(255,255,255,.3);border-radius:10px;padding:24px;text-align:center;font-size:13.5px;color:rgba(255,255,255,.55)}
 .send{grid-column:1/-1;background:var(--blue);color:#fff;border:0;font:inherit;font-weight:700;font-size:15px;padding:15px;border-radius:9px;cursor:pointer}
+/* 용량 선정 계산기 */
+.calc-sec{background:var(--ice)}
+.calc{display:grid;grid-template-columns:5fr 7fr;gap:0;border-radius:16px;overflow:hidden;box-shadow:0 14px 34px rgba(14,27,42,.12)}
+.calc-in{background:#fff;padding:30px 28px}
+.calc-in .f{margin-bottom:18px}
+.calc-in label{display:block;font-size:12.5px;font-weight:700;color:#5b6d7e;margin-bottom:7px}
+.calc-in label span{color:#9aabb8;font-weight:600}
+.calc-in select,.calc-in input{width:100%;border:1px solid var(--line);border-radius:9px;padding:12px 13px;font:inherit;font-size:15px;color:#17283a;background:#fff;transition:border-color .15s}
+.calc-in select:focus,.calc-in input:focus{outline:none;border-color:var(--blue)}
+.calc-note{font-size:11.5px;color:#8b9cab;line-height:1.6;margin:0}
+.calc-out{background:var(--ink);color:#fff;padding:30px 28px;display:flex;flex-direction:column}
+.calc-out .k{font-size:12px;color:#7da2c8;font-weight:700;letter-spacing:.1em}
+.calc-out .v{display:flex;align-items:baseline;gap:7px;margin:6px 0 4px}
+.calc-out .v b{font-size:52px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.calc-out .v span{font-size:17px;font-weight:700;color:#7db4ec}
+.calc-out .kw{font-size:12.5px;color:rgba(255,255,255,.55)}
+.split-bar{display:flex;height:9px;border-radius:5px;overflow:hidden;margin:18px 0 10px;background:rgba(255,255,255,.1)}
+.split-bar i{background:#2f7fd0}.split-bar em{background:#7db4ec}.split-bar u{background:rgba(255,255,255,.22)}
+.legend{display:flex;gap:16px;font-size:11.5px;color:rgba(255,255,255,.6)}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i,.legend em,.legend u{width:9px;height:9px;border-radius:2px;display:block}
+.legend i{background:#2f7fd0}.legend em{background:#7db4ec}.legend u{background:rgba(255,255,255,.22)}
+.pick{margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}
+.models{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.models span{font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.5);transition:all .2s}
+.models span.on{background:var(--blue);border-color:var(--blue);color:#fff}
+#c-rec{font-size:13.5px;color:rgba(255,255,255,.8);line-height:1.65;margin:0 0 18px}
+.calc-out .cta{margin-top:auto;text-align:center}
 footer{background:#0a1420;color:rgba(255,255,255,.55);font-size:13px;padding:36px 0}
 .demo-mark{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:rgba(255,255,255,.4)}
 @media(max-width:860px){.g3{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.quote form{grid-template-columns:1fr}.nav nav{display:none}}
@@ -49,7 +77,7 @@ footer{background:#0a1420;color:rgba(255,255,255,.55);font-size:13px;padding:36p
 <body>
 <header><div class="w nav">
   <div class="logo">온바람공조 <i>ONBARAM HVAC</i></div>
-  <nav><a href="#prod">제품</a><a href="#fac">생산 설비</a><a href="#svc">설치·A/S</a><a href="#record">납품 실적</a></nav>
+  <nav><a href="#prod">제품</a><a href="#fac">생산 설비</a><a href="#calc">용량 계산</a><a href="#svc">설치·A/S</a><a href="#record">납품 실적</a></nav>
   <a class="cta" href="#quote">사양 검토 요청</a>
 </div></header>
 
@@ -91,6 +119,48 @@ footer{background:#0a1420;color:rgba(255,255,255,.55);font-size:13px;padding:36p
   </div>
 </div></section>
 
+<section id="calc" class="calc-sec"><div class="w">
+  <div class="sec-t">CAPACITY</div>
+  <h2>필요 용량, 여기서 바로 계산하세요</h2>
+  <p class="sub">공간 면적과 장비 발열만 넣으면 필요한 냉방능력을 계산합니다. RT(냉동톤)는 냉방능력 단위로 1 RT는 약 3.5 kW입니다. 계산 결과는 아래 견적 요청서에 그대로 옮겨집니다.</p>
+  <div class="calc">
+    <div class="calc-in">
+      <div class="f">
+        <label for="c-use">용도</label>
+        <select id="c-use">
+          <option value="180">전산실 · 통신실</option>
+          <option value="220">클린룸</option>
+          <option value="150">제약 · 시료 창고</option>
+          <option value="200">식품 저온 작업장</option>
+        </select>
+      </div>
+      <div class="f">
+        <label for="c-area">면적 <span>㎡</span></label>
+        <input id="c-area" type="number" value="320" min="10" step="10">
+      </div>
+      <div class="f">
+        <label for="c-load">장비 발열 <span>kW</span></label>
+        <input id="c-load" type="number" value="40" min="0" step="5">
+      </div>
+      <p class="calc-note">간이 계산입니다. 단열·외기·출입 인원에 따라 달라지므로 정확한 용량은 현장 실사 후 정해 드립니다.</p>
+    </div>
+    <div class="calc-out">
+      <div class="k">필요 냉방능력</div>
+      <div class="v"><b id="c-rt">25.6</b><span>RT</span></div>
+      <div class="kw"><span id="c-kw">89.6</span> kW · 설계 여유율 15% 포함</div>
+      <div class="split-bar"><i id="b-space" style="width:46%"></i><em id="b-load" style="width:39%"></em><u style="width:15%"></u></div>
+      <div class="legend"><span><i></i>공간 열부하</span><span><em></em>장비 발열</span><span><u></u>여유율</span></div>
+      <div class="pick">
+        <div class="models" id="c-models">
+          <span data-rt="5">OS-A5</span><span data-rt="10">OS-A10</span><span data-rt="20">OS-A20</span><span data-rt="30">OS-A30</span><span data-rt="60">OS-A60</span>
+        </div>
+        <p id="c-rec">공기조화기 OS-A30 1대에 예비 1대를 더해 교대로 운전하는 구성을 권합니다.</p>
+      </div>
+      <a class="cta" id="c-go" href="#quote">이 조건으로 견적 요청</a>
+    </div>
+  </div>
+</div></section>
+
 <section id="svc"><div class="w">
   <div class="sec-t">INSTALL · A/S</div>
   <h2>설치와 사후 관리</h2>
@@ -120,7 +190,7 @@ footer{background:#0a1420;color:rgba(255,255,255,.55);font-size:13px;padding:36p
     <div><label>회사·현장명</label><input placeholder="(주)○○식품 2공장"></div>
     <div><label>담당자 연락처</label><input placeholder="010-0000-0000"></div>
     <div><label>품목</label><select><option>공조기 (AHU)</option><option>항온항습기</option><option>냉각탑</option><option>미정 · 상담</option></select></div>
-    <div><label>요구 사양</label><input placeholder="예: 풍량 30,000 CMH / 100RT"></div>
+    <div><label>요구 사양</label><input id="q-spec" placeholder="예: 풍량 30,000 CMH / 100RT"></div>
     <div class="full"><label>도면·현장 사진</label><div class="file">평면도 · 장비 일람표 · 현장 사진을 첨부하세요</div></div>
     <button class="send">사양 검토 요청 보내기</button>
   </form>
@@ -130,5 +200,34 @@ footer{background:#0a1420;color:rgba(255,255,255,.55);font-size:13px;padding:36p
   온바람공조 · 충남 아산시 둔포면 공단길 000 · T. 041-000-0000 · onbaram@example.com
   <div class="demo-mark">이 사이트는 이디스하우스(EDITH HOUSE)가 제작한 제조업 홈페이지 업종 시안입니다. 온바람공조는 가상의 기업이며, 폼은 실제로 전송되지 않습니다.</div>
 </div></footer>
+<script>
+// 용량 선정 계산기 — 면적 열부하 + 장비 발열 + 여유율 15% → RT
+(function(){
+  var use=document.getElementById('c-use'),area=document.getElementById('c-area'),load=document.getElementById('c-load');
+  var rtEl=document.getElementById('c-rt'),kwEl=document.getElementById('c-kw'),recEl=document.getElementById('c-rec');
+  var bS=document.getElementById('b-space'),bL=document.getElementById('b-load');
+  var models=[].slice.call(document.querySelectorAll('#c-models span'));
+  var go=document.getElementById('c-go'),spec=document.getElementById('q-spec');
+  if(!use) return;
+  function calc(){
+    var w=+use.value, a=Math.max(0,+area.value||0), l=Math.max(0,+load.value||0);
+    var spaceKw=a*w/1000, loadKw=l, total=(spaceKw+loadKw)*1.15, rt=total/3.517;
+    rtEl.textContent=rt.toFixed(1); kwEl.textContent=total.toFixed(1);
+    var sum=spaceKw+loadKw||1;
+    bS.style.width=(spaceKw/sum*85).toFixed(1)+'%';
+    bL.style.width=(loadKw/sum*85).toFixed(1)+'%';
+    var pick=models.filter(function(m){return +m.dataset.rt>=rt})[0]||models[models.length-1];
+    models.forEach(function(m){m.classList.toggle('on',m===pick)});
+    var over=+pick.dataset.rt<rt;
+    recEl.textContent=over
+      ? '필요 용량이 단일 모델 범위를 넘습니다. '+pick.textContent+' 복수 대수로 나누어 구성하며, 정확한 대수는 현장 실사 후 정해 드립니다.'
+      : '공기조화기 '+pick.textContent+' 1대에 예비 1대를 더해 교대로 운전하는 구성을 권합니다.';
+    go.dataset.spec=rt.toFixed(1)+' RT · '+use.options[use.selectedIndex].text+' '+a+'㎡ · 발열 '+l+'kW · '+pick.textContent;
+  }
+  [use,area,load].forEach(function(el){el.addEventListener('input',calc);el.addEventListener('change',calc)});
+  go.addEventListener('click',function(){ if(spec&&go.dataset.spec) spec.value=go.dataset.spec; });
+  calc();
+})();
+</script>
 </body>
 </html>
