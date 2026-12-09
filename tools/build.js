@@ -12,7 +12,7 @@ const SITE = {
   corp: '주식회사 이디스테크',
   bizNo: '889-88-03316',
   address: '서울특별시 금천구 두산로 70, A동 13층 1308-3호',
-  description: '사업을 이해하고 웹사이트로 완성합니다. 기업 홈페이지부터 브랜드 사이트와 웹서비스까지 — 기획·디자인·개발·운영을 하나의 흐름으로 연결하는 웹 에이전시.',
+  description: '제품·소재·설비·가공 역량과 제작 사례를 발주처가 확인할 수 있게 정리하고, 견적 문의로 연결하는 제조업 홈페이지를 만듭니다. 제조 B2B를 직접 운영해 온 팀.',
   pricing: null, // 가격 확정 시 { basic, multilang, commerce } — 제조업 상세에 노출
 };
 
@@ -39,7 +39,7 @@ const CAT_LABEL = { mfg: '제조 · 기술', space: '공간 · 브랜드', servi
 
 const ROOT = path.join(__dirname, '..');
 
-const favicon = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B0812'/%3E%3Ctext x='8' y='23' font-family='Helvetica,Arial' font-weight='800' font-size='19' fill='%23F6F2FF'%3EE%3C/text%3E%3Ccircle cx='24' cy='21' r='3' fill='%23C7FF4D'/%3E%3C/svg%3E`;
+const favicon = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111214'/%3E%3Ctext x='8' y='23' font-family='Helvetica,Arial' font-weight='800' font-size='19' fill='%23F4F5F7'%3EE%3C/text%3E%3Ccircle cx='24' cy='21' r='3' fill='%23C7FF4D'/%3E%3C/svg%3E`;
 
 function head({ title, desc, url, ogImage, jsonld }) {
   return `<!doctype html>
@@ -55,7 +55,7 @@ function head({ title, desc, url, ogImage, jsonld }) {
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE.domain}${ogImage || '/assets/og.jpg'}">
-<meta name="theme-color" content="#0B0812">
+<meta name="theme-color" content="#111214">
 <link rel="icon" href="${favicon}">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/css/site.css">
@@ -72,23 +72,23 @@ function nav(active) {
   <div class="topbar-in">
     <a href="/" class="wordmark" aria-label="EDITH HOUSE 홈">EDITH&thinsp;HOUSE<i>.</i></a>
     <nav class="capsule" aria-label="주 메뉴">
-      <a href="/works.html"${on('works')}>Works</a>
-      <a href="/concepts/"${on('concept')}>Concept</a>
-      <a href="/#services"${on('services')}>Services</a>
-      <a href="/about.html"${on('about')}>About</a>
+      <a href="/concepts/"${on('concept')}>업종별 시안</a>
+      <a href="/#services"${on('services')}>제작 범위</a>
+      <a href="/industries/manufacturing/"${on('mfg')}>제조업 안내</a>
+      <a href="/about.html"${on('about')}>소개</a>
     </nav>
-    <a class="top-cta" href="/contact.html">프로젝트 문의</a>
+    <a class="top-cta" href="/contact.html">견적 문의</a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mNav">메뉴</button>
   </div>
 </header>
 <div class="m-nav" id="mNav" role="dialog" aria-modal="true" aria-label="메뉴">
   <button class="m-close" id="menuClose">닫기 ✕</button>
   <a href="/">홈</a>
-  <a href="/works.html">Works</a>
-  <a href="/concepts/">Concept Lab</a>
-  <a href="/#services">Services</a>
-  <a href="/about.html">About</a>
-  <a href="/contact.html">프로젝트 문의</a>
+  <a href="/concepts/">업종별 시안</a>
+  <a href="/#services">제작 범위</a>
+  <a href="/industries/manufacturing/">제조업 안내</a>
+  <a href="/about.html">소개</a>
+  <a href="/contact.html">견적 문의</a>
 </div>`;
 }
 
@@ -98,15 +98,14 @@ function foot() {
   <div class="foot-in">
     <div class="foot-brand">
       <div class="wm-foot">EDITH&thinsp;HOUSE<i>.</i></div>
-      <p>사업을 이해하고, 웹사이트로 완성합니다.<br>기업 홈페이지 · 브랜드 사이트 · 웹서비스.</p>
+      <p>제품·설비·가공 역량이 보이는 제조업 홈페이지.<br>제조 B2B를 직접 운영해 온 팀이 만듭니다.</p>
     </div>
     <div class="foot-col">
       <div class="foot-t">메뉴</div>
-      <a href="/works.html">Works</a>
-      <a href="/concepts/">Concept Lab</a>
-      <a href="/industries/manufacturing/">제조업 홈페이지</a>
-      <a href="/about.html">About</a>
-      <a href="/contact.html">문의</a>
+      <a href="/concepts/">업종별 시안</a>
+      <a href="/industries/manufacturing/">제조업 안내</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">견적 문의</a>
     </div>
     <div class="foot-col">
       <div class="foot-t">상담</div>
@@ -136,10 +135,10 @@ function foot() {
   // 섹션 등장 — 역할별 reveal (reduced-motion이면 아예 적용하지 않음)
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
     var soft=document.querySelectorAll('.lbl,.sec-sub,.proc-note,.land-sub');
-    var hard=document.querySelectorAll('.sec-h,.story-big,.cap,.scene,.wk,.con,.pstep,.faq,.finale h2,.finale p,.finale .btn-lime,.land-h');
+    var hard=document.querySelectorAll('.sec-h,.story-big,.cap,.scene,.wk,.con,.pstep,.faq,.svc,.frow,.prep-col,.q,.ops,.hand,.finale h2,.finale p,.finale .btn-lime,.land-h');
     soft.forEach(function(el){el.setAttribute('data-rv','soft')});
     hard.forEach(function(el){el.setAttribute('data-rv','')});
-    ['.caps','.scenes','.works-g','.con-g','.proc'].forEach(function(s){
+    ['.caps','.scenes','.works-g','.con-g','.proc','.svc3','.q-grid','.prep'].forEach(function(s){
       document.querySelectorAll(s).forEach(function(g){[].slice.call(g.children).forEach(function(c,i){c.style.transitionDelay=Math.min(i*80,320)+'ms'})});
     });
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px -10% 0px'});
@@ -164,6 +163,13 @@ const hoverVideoJs = `
 
 // ---------- Home ----------
 function buildHome() {
+  // 히어로 릴 — 시안 포스터가 흐르는 쇼케이스 (두 그룹 복제로 무한 루프, 복제분은 aria-hidden)
+  const reelRow = (list, cls) => {
+    const group = (hidden) => `<div class="reel-h"${hidden ? ' aria-hidden="true"' : ''}>${list.map((c) =>
+      `<a class="reel-card" href="${c.live}" target="_blank" rel="noopener"${hidden ? ' tabindex="-1"' : ''} aria-label="${c.name} 시안 열기"><img src="/assets/work/${c.slug}/poster.webp" alt="" loading="eager"><span class="rc-name">${c.name} · ${c.fn}</span></a>`).join('')}</div>`;
+    return `<div class="reel ${cls}">${group(false)}${group(true)}</div>`;
+  };
+  const reel = `<div class="hero-reel">${reelRow(CONCEPTS.slice(0, 4), 'r1')}${reelRow(CONCEPTS.slice(4), 'r2')}</div>`;
   const selected = [
     { slug: 'dude', name: '두드브루어리', ind: 'F&B · 양조', scope: '브랜드 사이트 · 카피 · 개발', wide: true },
     { slug: 'brandchecker', name: '브랜드체커', ind: '리걸테크 SaaS', scope: '서비스 기획 · 풀스택 · 결제' },
@@ -186,121 +192,179 @@ ${nav('home')}
 <main>
 
   <section class="hero">
-    <h1>사업을 이해하고,<br>웹사이트로 완성합니다.</h1>
-    <p class="lead">기업 홈페이지부터 브랜드 사이트와 웹서비스까지.<br>기획·디자인·개발·운영을 하나의 흐름으로 연결합니다.</p>
+    <h1>견적이 도착하는<br>제조업 홈페이지</h1>
+    <p class="lead">제품·소재·설비·가공 역량과 제작 사례를 발주처가 확인할 수 있게 정리합니다.<br>제조 B2B를 직접 운영해 온 팀이 만듭니다.</p>
     <div class="cta-row">
-      <a class="btn-lime" href="/contact.html">프로젝트 문의</a>
-      <a class="btn-ghost" href="/works.html">작업 보기 →</a>
+      <a class="btn-lime" href="/contact.html">견적 상담하기</a>
+      <a class="btn-ghost" href="/concepts/">업종별 시안 보기 →</a>
     </div>
-    <div class="hero-art"><img src="/assets/img/hero-main.webp" alt="" width="1920" height="1080" fetchpriority="high"></div>
+    ${reel}
   </section>
 
-  <section id="services"><div class="wn">
-    <span class="lbl">What we build</span>
-    <h2 class="sec-h">사업에 맞는 구조, 필요한 기능.</h2>
-    <p class="sec-sub">화면을 그리기 전에 무엇을 팔고 누가 보는지부터 정리합니다. 세 가지 형태로 만듭니다.</p>
-    <div class="caps">
-      <div class="cap">
-        <div class="art"><svg width="110" height="96" viewBox="0 0 110 96" fill="none" aria-hidden="true"><rect x="6" y="14" width="56" height="68" rx="7" stroke="#8B5CF6" stroke-width="1.6" fill="rgba(139,92,246,.07)"/><rect x="30" y="7" width="56" height="68" rx="7" stroke="#6d49c4" stroke-width="1.6" fill="rgba(139,92,246,.05)"/><rect x="52" y="22" width="52" height="60" rx="7" stroke="#53427e" stroke-width="1.6" fill="rgba(20,14,33,.8)"/><line x1="60" y1="36" x2="96" y2="36" stroke="#C7FF4D" stroke-width="2"/></svg></div>
-        <h3>기업 · 서비스 사이트</h3>
-        <p class="d">회사와 서비스를 소개하고, 문의와 견적으로 이어지는 사이트.</p>
-        <ul><li>서비스 · 제품 정보 구조</li><li>사례 · 자료 아카이브</li><li>상담 · 견적 연결</li></ul>
-        <a class="more" href="/industries/manufacturing/">제조업 전문 보기<em>→</em></a>
-      </div>
-      <div class="cap">
-        <div class="art"><svg width="110" height="96" viewBox="0 0 110 96" fill="none" aria-hidden="true"><path d="M14 76c0-30 18-54 44-54 22 0 36 14 36 32" stroke="#8B5CF6" stroke-width="1.6" fill="none"/><path d="M26 76c0-22 13-40 32-40 17 0 28 10 28 24" stroke="#6d49c4" stroke-width="1.6" fill="rgba(139,92,246,.06)"/><rect x="40" y="62" width="34" height="16" rx="3" stroke="#53427e" stroke-width="1.6" fill="rgba(20,14,33,.8)"/><circle cx="88" cy="56" r="3" fill="#C7FF4D"/></svg></div>
-        <h3>브랜드 · 커머스 사이트</h3>
-        <p class="d">브랜드의 이야기와 제품을 전하고, 구매까지 연결하는 사이트.</p>
-        <ul><li>브랜드 스토리 · 제품</li><li>콘텐츠 · 블로그</li><li>스토어 · 구매 연결</li></ul>
-        <a class="more" href="/works.html">작업 보기<em>→</em></a>
-      </div>
-      <div class="cap">
-        <div class="art"><svg width="110" height="96" viewBox="0 0 110 96" fill="none" aria-hidden="true"><rect x="8" y="34" width="26" height="26" rx="6" stroke="#8B5CF6" stroke-width="1.6" fill="rgba(139,92,246,.07)"/><rect x="64" y="12" width="26" height="26" rx="6" stroke="#6d49c4" stroke-width="1.6" fill="rgba(139,92,246,.05)"/><rect x="64" y="58" width="26" height="26" rx="6" stroke="#53427e" stroke-width="1.6" fill="rgba(20,14,33,.8)"/><path d="M34 47h14V25h16M48 47h16v24" stroke="#5e4b8e" stroke-width="1.6"/><circle cx="48" cy="47" r="3.4" fill="#C7FF4D"/></svg></div>
-        <h3>웹서비스 · 운영 기능</h3>
-        <p class="d">탐색, 입력, 관리까지 — 실제로 돌아가는 기능을 만듭니다.</p>
-        <ul><li>검색 · 필터 · 계산 도구</li><li>회원 · 결제 · 업무 흐름</li><li>관리 화면 · 운영 기능</li></ul>
-        <a class="more" href="/works.html">작업 보기<em>→</em></a>
-      </div>
+  <section class="lt" id="why"><div class="wn">
+    <span class="lbl">왜 필요한가</span>
+    <h2 class="sec-h">발주처는 전화를 걸기 전에,<br>홈페이지부터 확인합니다</h2>
+    <p class="sec-sub">저희가 제조 B2B를 직접 운영하며 견적 메일함에서 확인한 사실입니다. 발주 담당자는 묻기 전에 아래 다섯 가지를 확인하고 옵니다 — 홈페이지에 이 대답이 없으면 비교 후보에 들지 못합니다.</p>
+    <div class="q-grid">
+      <div class="q"><i>01</i><b>"이 품목을 하는 곳인가"</b><span>품목별 제품 소개와 사양표</span></div>
+      <div class="q"><i>02</i><b>"우리 규격이 되는가"</b><span>소재·규격·공차가 적힌 스펙</span></div>
+      <div class="q"><i>03</i><b>"설비는 갖췄는가"</b><span>장비명·규격·대수 목록</span></div>
+      <div class="q"><i>04</i><b>"믿을 만한가"</b><span>인증·특허·시험성적서</span></div>
+      <div class="q"><i>05</i><b>"납품해 봤는가"</b><span>실적과 적용 사례</span></div>
+      <div class="q q-punch"><b>이 대답을<br>홈페이지가 하게 하세요.</b><span>전화와 명함만으로는 다 전할 수 없습니다.</span></div>
     </div>
   </div></section>
 
-  <section><div class="wn">
-    <span class="lbl">How it works</span>
-    <h2 class="story-big">좋은 화면에서 시작해,<br><em>쓰이는 사이트</em>로 이어집니다.</h2>
-    <div class="scenes">
-      <div class="scene">
-        <div class="shot" aria-hidden="true">
-          <svg class="plan-svg" viewBox="0 0 400 275"><rect width="400" height="275" fill="#20162F"/><rect x="28" y="28" width="150" height="14" rx="4" fill="#4C247A"/><rect x="28" y="56" width="344" height="1.5" fill="#393046"/><rect x="28" y="76" width="100" height="44" rx="6" fill="none" stroke="#8B5CF6" stroke-width="1.4"/><rect x="150" y="76" width="100" height="44" rx="6" fill="none" stroke="#5e4b8e" stroke-width="1.4"/><rect x="272" y="76" width="100" height="44" rx="6" fill="none" stroke="#53427e" stroke-width="1.4"/><path d="M78 120v22h244v-22M200 120v22" stroke="#4a3d6d" stroke-width="1.3" fill="none"/><rect x="128" y="152" width="144" height="38" rx="6" fill="rgba(139,92,246,.14)" stroke="#8B5CF6" stroke-width="1.4"/><rect x="146" y="166" width="108" height="9" rx="3" fill="#8B5CF6"/><rect x="28" y="212" width="80" height="30" rx="5" fill="none" stroke="#393046"/><rect x="120" y="212" width="80" height="30" rx="5" fill="none" stroke="#393046"/><rect x="212" y="212" width="80" height="30" rx="5" fill="none" stroke="#393046"/><circle cx="330" cy="227" r="9" fill="#C7FF4D"/></svg>
+  <section id="services" class="lt"><div class="wn">
+    <span class="lbl">무엇을 맡기나</span>
+    <h2 class="sec-h">맡기실 업무는 세 덩어리입니다</h2>
+    <p class="sec-sub">제조업 홈페이지의 중심은 이 세 가지입니다. 기능마다 왜 필요한지, 저희가 무엇을 해 드리는지, 실제 화면은 어떤 모습인지 그대로 보여드립니다.</p>
+    <div class="frows">
+      <div class="frow">
+        <div class="ftx">
+          <i class="no">01</i>
+          <h3>제품 · 기술 소개 — 회사가 아니라 품목이 먼저 보이게</h3>
+          <p class="why">발주 담당자는 대표 인사말을 읽으러 오지 않습니다. 찾는 품목이 있는지, 우리 규격이 되는지를 확인하러 옵니다. 제품 페이지에 사양이 없으면 묻지 않고 다음 업체로 넘어갑니다.</p>
+          <p class="do-t">저희가 하는 일</p>
+          <ul class="do-list">
+            <li>품목별 제품 페이지와 재질·규격·공차 사양표 구성</li>
+            <li>설비 목록(장비명·규격·대수)과 인증·시험성적서 정리</li>
+            <li>담당자 인터뷰로 원고 초안 작성 — 자료가 없어도 진행됩니다</li>
+            <li>공개 범위 조율 — 수치는 범위로, 민감한 거래처는 업종으로만</li>
+          </ul>
         </div>
-        <div class="tx"><span class="no">01</span><b>사업을 듣고</b><p>무엇을 팔고 누가 사는지부터 정리해 페이지 구조와 동선을 설계합니다.</p></div>
+        <figure class="fshot">
+          <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>시안 — 제품 사양표</span></div><img src="/assets/work/demouridam/feat1.webp" alt="제품 사양표 화면 예시" loading="lazy"></div>
+          <figcaption>구성·치수·용도를 표로 — 발주 담당자가 찾는 순서대로 배치한 시안 화면입니다.</figcaption>
+        </figure>
       </div>
-      <div class="scene">
-        <div class="shot"><img src="/assets/work/demodandan/poster.webp" alt="직접 설계·구현한 제조 사이트 화면" loading="lazy"></div>
-        <div class="tx"><span class="no">02</span><b>구조를 만들고</b><p>구조에 맞는 화면을 직접 구현합니다. 모든 화면은 저희가 만든 실제 결과물입니다.</p></div>
+      <div class="frow rev">
+        <div class="ftx">
+          <i class="no">02</i>
+          <h3>제작 사례 게시판 — "해 봤는가"에 기록으로 답하게</h3>
+          <p class="why">납품 실적은 말보다 기록이 답합니다. 사례가 쌓이는 게시판이 있으면 영업 때마다 같은 설명을 반복하지 않아도 되고, 홈페이지가 오래될수록 더 믿을 만해집니다.</p>
+          <p class="do-t">저희가 하는 일</p>
+          <ul class="do-list">
+            <li>사진 중심의 사례 게시판 구성 — 현장·품목·작업 내용 중심</li>
+            <li>오픈 후에는 담당자가 관리 화면에서 직접 등록 — 개발자 없이 운영</li>
+            <li>처음 올릴 사례 몇 건은 원고 정리를 함께 합니다</li>
+          </ul>
+        </div>
+        <figure class="fshot">
+          <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>시안 — 시공 사례 게시판</span></div><img src="/assets/work/demouridam/feat2.webp" alt="시공 사례 게시판 화면 예시" loading="lazy"></div>
+          <figcaption>현장이 끝나면 담당자가 사진과 글을 직접 올리는 구조의 시안 화면입니다.</figcaption>
+        </figure>
       </div>
-      <div class="scene">
-        <div class="shot"><img src="/assets/work/demodandan/feat1.webp" alt="도면 첨부 견적 폼 — 직접 구현한 기능 화면" loading="lazy"></div>
-        <div class="tx"><span class="no">03</span><b>운영을 연결합니다</b><p>견적 폼, 필터, 계산 도구처럼 실제로 쓰이는 기능과 관리 흐름까지 만듭니다.</p></div>
+      <div class="frow">
+        <div class="ftx">
+          <i class="no">03</i>
+          <h3>견적 문의 폼 — "전화 주세요" 한 줄 대신</h3>
+          <p class="why">비교 단계의 발주처는 전화보다 폼이 편합니다. 필요한 정보를 한 번에 받으면 되묻는 왕복이 줄고, 견적 회신도 빨라집니다.</p>
+          <p class="do-t">저희가 하는 일</p>
+          <ul class="do-list">
+            <li>품목·수량·납기에 도면·사진 첨부까지 — 견적에 필요한 것을 한 번에 받는 폼</li>
+            <li>접수되면 메일로 바로 알림 — 문의를 놓치지 않습니다</li>
+            <li>업종에 맞는 입력 항목 설계 — 가공업은 소재·공차, 설비업은 용량처럼</li>
+          </ul>
+        </div>
+        <figure class="fshot">
+          <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>시안 — 도면 첨부 견적 폼</span></div><img src="/assets/work/demodandan/feat1.webp" alt="도면 첨부 견적 폼 화면 예시" loading="lazy"></div>
+          <figcaption>문의 유형·소재·수량에 도면 첨부까지 받는 시안 화면입니다.</figcaption>
+        </figure>
       </div>
     </div>
+    <p class="proc-note">위 화면은 전부 저희가 직접 구현한 시안입니다. 가상 브랜드 예시이며, 납품 실적이 아닙니다.</p>
   </div></section>
 
-  <section><div class="wn">
-    <span class="lbl">Selected works</span>
-    <h2 class="sec-h">직접 만들어 운영까지 해 본 작업들.</h2>
-    <p class="sec-sub">아래는 저희가 직접 제작해 운영 중인 프로젝트입니다. 화면은 전부 실제 사이트 캡처입니다.</p>
-    <div class="works-g">
-      ${selected.map((s) => `<a class="wk${s.wide ? ' wide' : ''}" href="/work/${s.slug}/">
-        <div class="shot"><img src="/assets/work/${s.slug}/poster.webp" alt="${s.name} 웹사이트" loading="lazy"></div>
-        <div class="inf"><span class="st">자체 제작 · 운영</span><div><b>${s.name}</b><div class="ind">${s.ind} · ${s.scope}</div></div><span class="arr">→</span></div>
-      </a>`).join('\n      ')}
-    </div>
-    <div class="con-more"><a class="btn-ghost" href="/works.html">작업 전체 보기 (${PROJECTS.length}) →</a></div>
-  </div></section>
-
-  <section><div class="wn">
-    <span class="lbl">Concept Lab</span>
-    <h2 class="sec-h">우리 업종이라면, 어떤 사이트가 될까요?</h2>
-    <p class="sec-sub">가상 브랜드로 설계한 업종별 웹사이트를 직접 살펴보세요. 전부 실제로 열리는 페이지이고, 업종마다 화면과 기능이 다릅니다.</p>
+  <section id="concepts" class="lt"><div class="wn">
+    <span class="lbl">우리 업종도 되나</span>
+    <h2 class="sec-h">업종이 다르면, 화면도 기능도 다릅니다</h2>
+    <p class="sec-sub">가공업은 도면을 받아야 하고, 설비업은 용량을 계산해 줘야 하고, 창호업은 시공 사진을 쌓아야 합니다. 같은 틀에 색만 바꾸지 않고 업종마다 구성과 기능을 다르게 설계합니다. 아래는 가상 브랜드로 설계한 시안이며, 전부 실제로 열리는 화면입니다. 원하는 업종이 없으면 상담 때 말씀해 주세요 — 그 업종의 구성안을 먼저 그려드립니다.</p>
     <div class="con-g">
-      ${picks.map((c) => `<a class="con" href="${c.live}" target="_blank" rel="noopener">
+      ${CONCEPTS.filter((c) => ['demodandan', 'demogowoon', 'demodamun', 'demobaroair'].includes(c.slug)).map((c) => `<a class="con" href="${c.live}" target="_blank" rel="noopener">
         <div class="shot"><span class="con-badge">Concept · 가상 브랜드</span><img src="/assets/work/${c.slug}/poster.webp" alt="${c.name} 콘셉트 사이트" loading="lazy"></div>
         <div class="tx"><b>${c.name}</b><span>${c.tag}</span><br><span class="fnl">${c.fn}</span></div>
       </a>`).join('\n      ')}
     </div>
-    <div class="con-more"><a class="btn-ghost" href="/concepts/">콘셉트 ${CONCEPTS.length}종 전체 보기 →</a></div>
+    <div class="con-more"><a class="btn-ghost" href="/concepts/">업종별 시안 ${CONCEPTS.length}종 전체 보기 →</a></div>
   </div></section>
 
-  <section><div class="wn">
-    <span class="lbl">Process</span>
-    <h2 class="sec-h">네 단계로 진행합니다.</h2>
-    <div class="proc">
-      <div class="pstep"><b>인터뷰 · 기획</b><p>사업과 고객, 목표를 듣고 페이지 구조를 정리합니다.</p><div class="dl">전달물 — <b>구조안</b></div></div>
-      <div class="pstep"><b>콘텐츠 · 디자인</b><p>원고를 함께 만들고 주요 화면을 디자인합니다.</p><div class="dl">전달물 — <b>주요 화면 시안</b></div></div>
-      <div class="pstep"><b>제작 · 연결</b><p>화면을 구현하고 폼·기능·외부 서비스를 연결합니다.</p><div class="dl">전달물 — <b>작동하는 미리보기</b></div></div>
-      <div class="pstep"><b>검수 · 인계</b><p>기기별로 함께 검수하고 운영 방법을 안내합니다.</p><div class="dl">전달물 — <b>운영 안내</b></div></div>
+  <section class="lt" id="prepare"><div class="wn">
+    <span class="lbl">무엇을 준비하나</span>
+    <h2 class="sec-h">자료가 없어도 시작할 수 있습니다</h2>
+    <p class="sec-sub">"홈페이지 하려면 뭘 드려야 하나요"를 가장 많이 받습니다. 답은 간단합니다 — 있는 것만 주시면 되고, 없는 것은 함께 만듭니다.</p>
+    <div class="prep">
+      <div class="prep-col have">
+        <h3>있으면 주시면 되는 것</h3>
+        <ul>
+          <li><b>품목·제품 목록</b> — 엑셀, 카탈로그, 수기 메모 무엇이든 괜찮습니다</li>
+          <li><b>설비 목록</b> — 장비명과 대수 정도면 충분합니다</li>
+          <li><b>보유 사진</b> — 공장·설비·제품·현장 사진</li>
+          <li><b>인증서 · 시험성적서</b> — 스캔본이나 사진</li>
+          <li><b>회사소개서 · 기존 홈페이지</b> — 있다면 내용을 살려서 씁니다</li>
+        </ul>
+      </div>
+      <div class="prep-col none">
+        <h3>없어도 되는 것 — 함께 만듭니다</h3>
+        <ul>
+          <li><b>원고</b> — 담당자 인터뷰로 품목·설비·실적을 정리해 초안을 저희가 씁니다</li>
+          <li><b>사진이 부족할 때</b> — 보유 사진은 보정해서 쓰고, 부족한 부분은 제작 방안을 제안합니다</li>
+          <li><b>메뉴 구성</b> — 어떤 페이지가 필요한지 구조안을 먼저 그려서 보여드립니다</li>
+          <li><b>공개 범위 판단</b> — 어디까지 공개할지 항목별로 함께 정합니다</li>
+        </ul>
+      </div>
     </div>
-    <p class="proc-note">견적은 페이지 수 · 기능 · 콘텐츠 준비 상태 · 언어 · 관리 범위를 기준으로 상담 후 안내드립니다.</p>
   </div></section>
 
-  <section><div class="wn">
-    <span class="lbl">FAQ</span>
-    <h2 class="sec-h">자주 묻는 질문</h2>
+  <section class="lt" id="process"><div class="wn">
+    <span class="lbl">어떻게 진행되나</span>
+    <h2 class="sec-h">네 단계로 진행하고,<br>단계마다 눈으로 확인합니다</h2>
+    <p class="sec-sub">단계가 끝날 때마다 확인할 결과물을 드립니다. 다 만들어질 때까지 기다렸다가 한 번에 보는 방식이 아닙니다.</p>
+    <div class="proc">
+      <div class="pstep"><b>인터뷰 · 기획</b><p>품목과 고객, 목표를 듣고 어떤 페이지가 필요한지 정리합니다. 이 단계에서 공개 범위도 함께 정합니다.</p><div class="dl">확인물 — <b>페이지 구조안</b></div></div>
+      <div class="pstep"><b>콘텐츠 · 디자인</b><p>인터뷰를 원고로 정리하고, 주요 화면을 디자인해 보여드립니다. 방향이 다르면 이 단계에서 바로잡습니다.</p><div class="dl">확인물 — <b>원고 초안 · 주요 화면 시안</b></div></div>
+      <div class="pstep"><b>제작 · 연결</b><p>화면을 구현하고 견적 폼·사례 게시판·메일 알림을 연결합니다. 실제 주소에서 눌러보며 확인합니다.</p><div class="dl">확인물 — <b>작동하는 미리보기</b></div></div>
+      <div class="pstep"><b>검수 · 인계</b><p>PC·모바일 기기별로 함께 검수하고, 관리 화면에서 사례·제품을 직접 등록하는 방법을 알려드립니다.</p><div class="dl">확인물 — <b>완성 사이트 · 운영 안내</b></div></div>
+    </div>
+    <div class="hand">
+      <span>반응형 홈페이지 (PC·모바일)</span>
+      <span>소스 코드 인계</span>
+      <span>관리 화면 + 사용법 교육</span>
+      <span>네이버 · 구글 검색 등록</span>
+      <span>페이지 구조안 · 시안 문서</span>
+    </div>
+    <p class="proc-note">일정과 견적은 페이지 수, 필요한 기능, 콘텐츠 준비 상태에 따라 달라집니다. 상담에서 범위를 정리해 함께 안내드립니다.</p>
+  </div></section>
+
+  <section class="lt" id="care"><div class="wn">
+    <span class="lbl">오픈 후에는</span>
+    <h2 class="sec-h">오픈하고 끝나는 홈페이지가 아닙니다</h2>
+    <div class="ops">
+      <div><b>사례 · 제품 등록</b><p>관리 화면에서 담당자가 직접 합니다. 새 현장 사진을 올리거나 제품을 추가할 때 개발자를 거치지 않아도 됩니다. 등록 방법은 인계 때 교육해 드립니다.</p></div>
+      <div><b>오류 수정</b><p>오픈 후 일정 기간은 제작 범위 안의 오류를 수정해 드립니다. 이후의 운영·수정 작업은 필요한 범위를 정해 별도로 안내드립니다.</p></div>
+      <div><b>비용 구조</b><p>자체 코드로 만들기 때문에 웹빌더 월 이용료가 없습니다. 도메인·호스팅 등 외부 서비스 비용은 별개입니다.</p></div>
+      <div><b>소스 인계</b><p>소스 코드를 전부 인계하므로 사이트가 저희에게 묶이지 않습니다. 이후 확장이나 다른 개발사와의 작업도 자유롭습니다.</p></div>
+    </div>
+  </div></section>
+
+  <section class="lt" id="faq"><div class="wn">
+    <span class="lbl">자주 묻는 질문</span>
+    <h2 class="sec-h">그 밖에 자주 받는 질문</h2>
     <div class="faq">
-      <details><summary>자료가 거의 없는데 시작할 수 있나요?</summary><p>네. 인터뷰로 서비스와 제품 내용을 정리해 원고 초안을 함께 만듭니다. 보유 사진은 보정해서 쓰고, 부족한 이미지는 제작 방안을 제안합니다.</p></details>
-      <details><summary>이미 홈페이지가 있는데 개선만 가능한가요?</summary><p>가능합니다. 현재 사이트 주소를 보내주시면 구조와 콘텐츠에서 무엇을 바꿔야 할지 먼저 짚어드리고, 리뉴얼 범위를 함께 정합니다.</p></details>
-      <details><summary>완성 후 직접 수정할 수 있나요?</summary><p>직접 수정이 필요한 영역(사례·제품·공지 등)은 관리 방법과 함께 인계합니다. 어떤 부분을 직접 관리할지 기획 단계에서 정합니다.</p></details>
-      <details><summary>유지관리는 어떻게 하나요?</summary><p>오픈 후 일정 기간 제작 범위의 오류를 수정해 드리고, 이후 운영·수정은 범위를 정해 별도로 안내드립니다. 도메인·호스팅 등 외부 비용은 별개입니다.</p></details>
-      <details><summary>일정과 견적은 어떻게 정해지나요?</summary><p>페이지 수, 필요한 기능, 콘텐츠 준비 상태, 언어 수에 따라 달라집니다. 상담에서 범위를 정리해 일정과 견적을 드립니다.</p></details>
+      <details><summary>지금 홈페이지가 이미 있는데, 개선만 가능한가요?</summary><p>가능합니다. 기존 사이트의 내용과 검색 유입을 살리면서 구조만 견적 중심으로 바꾸는 리뉴얼도 진행합니다. 현재 사이트 주소를 보내주시면 무엇을 바꿔야 할지 먼저 짚어드립니다.</p></details>
+      <details><summary>설비나 거래처를 일부만 공개하고 싶습니다.</summary><p>공개 범위는 항목별로 함께 정합니다. 수치는 범위로 쓰고, 민감한 거래처는 업종으로만 적는 방법도 있습니다.</p></details>
+      <details><summary>영문(수출형)도 되나요?</summary><p>됩니다. 메뉴만 번역하는 방식이 아니라 바이어가 쓰는 용어로 다시 쓰고, 언어별 견적 요청 폼까지 구성합니다. 필요한 언어는 상담에서 정합니다.</p></details>
+      <details><summary>완성 후 직접 수정할 수 있나요?</summary><p>사례·제품처럼 자주 바뀌는 영역은 관리 화면에서 직접 등록하도록 만들어 드립니다. 어떤 부분을 직접 관리할지는 기획 단계에서 함께 정합니다.</p></details>
+      <details><summary>일정과 견적은 어떻게 정해지나요?</summary><p>페이지 수, 필요한 기능, 콘텐츠 준비 상태, 언어 수에 따라 달라집니다. 품목과 현재 상황을 보내주시면 상담에서 범위를 정리해 일정과 견적을 드리고, 영업일 1–2일 안에 회신드립니다.</p></details>
     </div>
   </div></section>
 
 </main>
 
 <section class="finale">
-  <h2>다음 사이트를,<br>함께 시작해 볼까요?</h2>
-  <p>만들고 싶은 사이트를 간단히 적어 보내주세요. 영업일 1–2일 안에 회신드립니다.</p>
-  <a class="btn-lime" href="/contact.html">프로젝트 이야기하기</a>
+  <h2>공장 이야기를<br>들려주세요.</h2>
+  <p>품목과 현재 상황을 간단히 적어 보내주시면, 구성안과 함께 영업일 1–2일 안에 회신드립니다.</p>
+  <a class="btn-lime" href="/contact.html">견적 상담하기</a>
   <span class="mail">또는 <a href="mailto:${SITE.email}">${SITE.email}</a></span>
 </section>
 ${foot()}

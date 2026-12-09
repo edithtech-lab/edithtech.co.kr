@@ -11,8 +11,8 @@
 <meta property="og:description" content="셀러를 위한 상표 위험 검사 SaaS — 검사 엔진부터 충전 결제까지">
 <meta property="og:url" content="https://edithtech.co.kr/work/brandchecker/">
 <meta property="og:image" content="https://edithtech.co.kr/assets/work/brandchecker/poster.jpg">
-<meta name="theme-color" content="#0B0812">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B0812'/%3E%3Ctext x='8' y='23' font-family='Helvetica,Arial' font-weight='800' font-size='19' fill='%23F6F2FF'%3EE%3C/text%3E%3Ccircle cx='24' cy='21' r='3' fill='%23C7FF4D'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#111214">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111214'/%3E%3Ctext x='8' y='23' font-family='Helvetica,Arial' font-weight='800' font-size='19' fill='%23F4F5F7'%3EE%3C/text%3E%3Ccircle cx='24' cy='21' r='3' fill='%23C7FF4D'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/css/site.css">
 
@@ -23,23 +23,23 @@
   <div class="topbar-in">
     <a href="/" class="wordmark" aria-label="EDITH HOUSE 홈">EDITH&thinsp;HOUSE<i>.</i></a>
     <nav class="capsule" aria-label="주 메뉴">
-      <a href="/works.html" class="on">Works</a>
-      <a href="/concepts/">Concept</a>
-      <a href="/#services">Services</a>
-      <a href="/about.html">About</a>
+      <a href="/concepts/">업종별 시안</a>
+      <a href="/#services">제작 범위</a>
+      <a href="/industries/manufacturing/">제조업 안내</a>
+      <a href="/about.html">소개</a>
     </nav>
-    <a class="top-cta" href="/contact.html">프로젝트 문의</a>
+    <a class="top-cta" href="/contact.html">견적 문의</a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mNav">메뉴</button>
   </div>
 </header>
 <div class="m-nav" id="mNav" role="dialog" aria-modal="true" aria-label="메뉴">
   <button class="m-close" id="menuClose">닫기 ✕</button>
   <a href="/">홈</a>
-  <a href="/works.html">Works</a>
-  <a href="/concepts/">Concept Lab</a>
-  <a href="/#services">Services</a>
-  <a href="/about.html">About</a>
-  <a href="/contact.html">프로젝트 문의</a>
+  <a href="/concepts/">업종별 시안</a>
+  <a href="/#services">제작 범위</a>
+  <a href="/industries/manufacturing/">제조업 안내</a>
+  <a href="/about.html">소개</a>
+  <a href="/contact.html">견적 문의</a>
 </div>
 <main><div class="wn">
   <article class="work">
@@ -94,15 +94,14 @@
   <div class="foot-in">
     <div class="foot-brand">
       <div class="wm-foot">EDITH&thinsp;HOUSE<i>.</i></div>
-      <p>사업을 이해하고, 웹사이트로 완성합니다.<br>기업 홈페이지 · 브랜드 사이트 · 웹서비스.</p>
+      <p>제품·설비·가공 역량이 보이는 제조업 홈페이지.<br>제조 B2B를 직접 운영해 온 팀이 만듭니다.</p>
     </div>
     <div class="foot-col">
       <div class="foot-t">메뉴</div>
-      <a href="/works.html">Works</a>
-      <a href="/concepts/">Concept Lab</a>
-      <a href="/industries/manufacturing/">제조업 홈페이지</a>
-      <a href="/about.html">About</a>
-      <a href="/contact.html">문의</a>
+      <a href="/concepts/">업종별 시안</a>
+      <a href="/industries/manufacturing/">제조업 안내</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">견적 문의</a>
     </div>
     <div class="foot-col">
       <div class="foot-t">상담</div>
@@ -132,10 +131,10 @@
   // 섹션 등장 — 역할별 reveal (reduced-motion이면 아예 적용하지 않음)
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
     var soft=document.querySelectorAll('.lbl,.sec-sub,.proc-note,.land-sub');
-    var hard=document.querySelectorAll('.sec-h,.story-big,.cap,.scene,.wk,.con,.pstep,.faq,.finale h2,.finale p,.finale .btn-lime,.land-h');
+    var hard=document.querySelectorAll('.sec-h,.story-big,.cap,.scene,.wk,.con,.pstep,.faq,.svc,.frow,.prep-col,.q,.ops,.hand,.finale h2,.finale p,.finale .btn-lime,.land-h');
     soft.forEach(function(el){el.setAttribute('data-rv','soft')});
     hard.forEach(function(el){el.setAttribute('data-rv','')});
-    ['.caps','.scenes','.works-g','.con-g','.proc'].forEach(function(s){
+    ['.caps','.scenes','.works-g','.con-g','.proc','.svc3','.q-grid','.prep'].forEach(function(s){
       document.querySelectorAll(s).forEach(function(g){[].slice.call(g.children).forEach(function(c,i){c.style.transitionDelay=Math.min(i*80,320)+'ms'})});
     });
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px -10% 0px'});
