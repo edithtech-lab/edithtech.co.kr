@@ -34,6 +34,9 @@ svg.spark{width:100%;height:150px;display:block}
 section{padding:70px 0}
 h2{font-size:clamp(22px,2.8vw,32px);letter-spacing:-.02em;margin:0 0 8px}
 .sub{color:var(--mut);font-size:14.5px;margin:0 0 30px;max-width:540px}
+.how2{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center}
+.himg{border:1px solid var(--line);border-radius:12px;overflow:hidden;aspect-ratio:16/11}
+.himg img{width:100%;height:100%;object-fit:cover;display:block}
 .qs{display:grid;gap:10px;max-width:640px}
 .q{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:14px 18px;display:flex;gap:12px;align-items:baseline;font-size:14.5px}
 .q i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--amb)}
@@ -47,7 +50,7 @@ h2{font-size:clamp(22px,2.8vw,32px);letter-spacing:-.02em;margin:0 0 8px}
 .grade{font-family:var(--mono);font-weight:700;text-align:right}
 .g-a{color:#7DDE92}.g-b{color:var(--amb)}.g-c{color:#FF8B6B}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:12px;color:var(--mut)}
-@media(max-width:820px){.hgrid{grid-template-columns:1fr}.rrow{grid-template-columns:1fr;gap:4px}.grade{text-align:left}}
+@media(max-width:820px){.hgrid,.how2{grid-template-columns:1fr}.rrow{grid-template-columns:1fr;gap:4px}.grade{text-align:left}}
 </style></head>
 <body>
 <div class="notice"><span>EDITH HOUSE 제작 시안 · <b>이디스체크는 가상 브랜드입니다.</b></span><span>차트·등급·수치는 설명용 데모 / 실제 서비스 아님</span></div>
@@ -74,10 +77,13 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:12px;color
 <section id="how"><div class="wrap">
   <h2>이 질문에 숫자로 답합니다.</h2>
   <p class="sub">사장님이 매일 감으로 판단하던 것들 — 측정 한 번이면 등급이 나옵니다.</p>
-  <div class="qs">
-    <div class="q"><i>Q1</i>이 프레스, 내년까지 버틸까?</div>
-    <div class="q"><i>Q2</i>베어링 소리, 교체 시점인가 그냥 소음인가?</div>
-    <div class="q"><i>Q3</i>전기요금이 느는 게 설비 노후 때문인가?</div>
+  <div class="how2">
+    <div class="qs">
+      <div class="q"><i>Q1</i>이 프레스, 내년까지 버틸까?</div>
+      <div class="q"><i>Q2</i>베어링 소리, 교체 시점인가 그냥 소음인가?</div>
+      <div class="q"><i>Q3</i>전기요금이 느는 게 설비 노후 때문인가?</div>
+    </div>
+    <div class="himg"><img src="/assets/img/check-thermal.webp" alt="열화상 카메라 설비 점검 장면 연출 예시"></div>
   </div>
 </div></section>
 

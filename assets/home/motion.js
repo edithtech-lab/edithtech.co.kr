@@ -55,4 +55,40 @@
     }), { threshold: 0.15 });
     io2.observe(table);
   }
+
+  /* 06 사진 비교 자동 데모 — 처음 보일 때 손잡이가 좌→우로 훑고 가운데로 (1회) */
+  const cmp = document.querySelector('.photo-compare');
+  const rng = document.getElementById('photo-split');
+  if (cmp && rng) {
+    const io3 = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io3.disconnect();
+      let user = false;
+      rng.addEventListener('pointerdown', () => { user = true; }, { once: true });
+      const keys = [[0, 50], [0.26, 10], [0.74, 90], [1, 50]];
+      const T = 3400;
+      const ease = (x) => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+      const run = () => {
+        const t0 = performance.now();
+        const tick = (now) => {
+          if (user) return;
+          const p = Math.min(1, (now - t0) / T);
+          let v = 50;
+          for (let i = 1; i < keys.length; i++) {
+            if (p <= keys[i][0]) {
+              const a = keys[i - 1], b = keys[i];
+              v = a[1] + (b[1] - a[1]) * ease((p - a[0]) / (b[0] - a[0]));
+              break;
+            }
+          }
+          rng.value = Math.round(v);
+          rng.dispatchEvent(new Event('input', { bubbles: true }));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
+      setTimeout(run, 420);
+    }), { threshold: 0.55 });
+    io3.observe(cmp);
+  }
 })();

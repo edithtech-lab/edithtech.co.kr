@@ -47,17 +47,17 @@
 .ai-steps .orb .glow{position:absolute;inset:27px;border-radius:50%;background:radial-gradient(circle,rgba(199,255,77,.32),transparent 70%);filter:blur(8px)}
 .ai-steps .dsym{position:relative;width:30px;height:30px}
 .ai-steps .dsym svg{width:100%;height:100%;stroke:var(--lime);stroke-width:2;fill:none;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(199,255,77,.45))}
-.ai-steps .w1 .a1{animation:edWifi 3s ease-in-out infinite}
-.ai-steps .w1 .a2{animation:edWifi 3s ease-in-out .35s infinite}
-.ai-steps .w1 .a3{animation:edWifi 3s ease-in-out .7s infinite}
-@keyframes edWifi{0%,100%{opacity:.25}30%{opacity:1}60%{opacity:.25}}
-.ai-steps .w2 .dot{fill:var(--lime);stroke:none}
-.ai-steps .w2 .ping{transform-box:fill-box;transform-origin:center;animation:edPing 2s ease-out infinite}
-.ai-steps .w2 .ping2{animation-delay:1s}
-@keyframes edPing{0%{transform:scale(.3);opacity:.9}80%{transform:scale(1.5);opacity:0}100%{transform:scale(1.5);opacity:0}}
+.ai-steps .w1 .doc{opacity:.8}
+.ai-steps .w1 .dl{animation:edDoc 3.6s ease-in-out infinite;animation-delay:calc(var(--i) * .4s)}
+@keyframes edDoc{0%,8%{opacity:.15}22%,72%{opacity:1}90%,100%{opacity:.15}}
+.ai-steps .w2 .track{opacity:.35}
+.ai-steps .w2 .core{fill:var(--lime);stroke:none}
+.ai-steps .w2 .sat circle{fill:var(--lime);stroke:none}
+.ai-steps .w2 .sat{transform-origin:17px 17px;animation:edOrbit 4.5s linear infinite}
+@keyframes edOrbit{to{transform:rotate(360deg)}}
 .ai-steps .w3 line{animation:edSeg 4.5s linear infinite;animation-delay:calc(var(--i)*-0.28125s);opacity:.15}
 @keyframes edSeg{0%{opacity:1}12%{opacity:1}40%{opacity:.15}100%{opacity:.15}}
 @media (prefers-reduced-motion:reduce){
-  .ai-steps .w1 path,.ai-steps .w3 line{animation:none;opacity:.9}
-  .ai-steps .w2 .ping{animation:none;opacity:.35}
+  .ai-steps .w1 .dl,.ai-steps .w3 line{animation:none;opacity:.9}
+  .ai-steps .w2 .sat{animation:none}
 }

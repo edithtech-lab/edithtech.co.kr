@@ -57,6 +57,7 @@
     const lines = [
       `회사명: ${data.get('company').trim()}`,
       `회신 이메일: ${data.get('email').trim()}`,
+      `연락처: ${(data.get('phone') || '').trim() || '미입력'}`,
       `관심 항목: ${data.get('interest')}`,
       `홈페이지: ${data.get('website').trim() || '없음 / 미입력'}`,
       '', '주력 품목 및 필요한 작업:', data.get('message').trim()
