@@ -93,4 +93,21 @@
     }), { threshold: 0.55 });
     io3.observe(cmp);
   }
+
+  /* 07 재촬영 카드 — 처음 보일 때 '촬영 전'을 잠깐 보여주고 '후'로 전환 (1회) */
+  const baGrid = document.querySelector('.reshoot-grid');
+  if (baGrid) {
+    const io4 = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io4.disconnect();
+      baGrid.querySelectorAll('.ba').forEach((ba, i) => {
+        ba.classList.add('show-before');
+        setTimeout(() => {
+          ba.classList.remove('show-before');
+          ba.querySelectorAll('.ba-tags button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === 'after')));
+        }, 1100 + i * 350);
+      });
+    }), { threshold: 0.35 });
+    io4.observe(baGrid);
+  }
 })();
