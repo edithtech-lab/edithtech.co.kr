@@ -2,6 +2,7 @@
 'use strict';
 
 const brands = {
+  link: '이디스링크',
   precision: '이디스정밀',
   materials: '이디스머티리얼',
   flow: '이디스플로우',
