@@ -9,9 +9,9 @@ const SITE = {
   brandEn: 'EDITH HOUSE',
   domain: 'https://edithtech.co.kr', // GitHub Pages apex 서빙 — canonical 통일
   email: 'edithtech@edithtech.co.kr',
-  corp: '주식회사 이디스테크',
+  corp: '주식회사 이디스',
   bizNo: '889-88-03316',
-  address: '서울특별시 금천구 두산로 70, A동 13층 1308-3호',
+  address: '경기도 안양시 동안구 엘에스로 92, 20동 234,235호(호계동, 국제유통단지)',
   description: '제품·소재·설비·가공 역량과 제작 사례를 발주처가 확인할 수 있게 정리하고, 견적 문의로 연결하는 제조업 홈페이지를 만듭니다. 제조 B2B를 직접 운영해 온 팀.',
   pricing: null, // 가격 확정 시 { basic, multilang, commerce } — 제조업 상세에 노출
 };
@@ -173,7 +173,7 @@ function buildHome() {
     jsonld: {
       '@context': 'https://schema.org', '@type': 'Organization',
       name: SITE.corp, alternateName: SITE.brandEn, url: SITE.domain + '/', email: SITE.email, taxID: SITE.bizNo,
-      address: { '@type': 'PostalAddress', streetAddress: '두산로 70, A동 13층 1308-3호', addressLocality: '금천구', addressRegion: '서울특별시', postalCode: '08584', addressCountry: 'KR' },
+      address: { '@type': 'PostalAddress', streetAddress: '엘에스로 92, 20동 234,235호', addressLocality: '안양시 동안구', addressRegion: '경기도', addressCountry: 'KR' },
     },
   });
   const body = fs.readFileSync(path.join(__dirname, 'templates', 'home.html'), 'utf8');
