@@ -366,6 +366,10 @@
 .brand.lg i{width:.17em;height:.17em;background:var(--lime);margin-left:.12em;display:inline-block}
 .footer .brand.lg{font-size:14px}
 @media(max-width:800px){.brand.lg{font-size:16px}}
+/* 콘셉트 카드 호버 — 시안 페이지가 아래로 스크롤되는 미리보기 */
+.concept-scene>img.scroll-shot{z-index:1;opacity:0;transform:none;object-fit:cover;object-position:50% 0%;transition:opacity .35s ease,object-position 7s linear;background:#fff}
+.concept-card:hover .concept-scene>img.scroll-shot,.concept-card:focus-visible .concept-scene>img.scroll-shot{opacity:1;object-position:50% 100%}
+@media(prefers-reduced-motion:reduce){.concept-scene>img.scroll-shot{transition:opacity .35s ease}}
 /* 촬영 전후 드래그 슬라이더 카드 */
 .ba-slider{border-radius:10px}
 .ba-slider .compare-line>span{width:32px;height:32px;font-size:17px}

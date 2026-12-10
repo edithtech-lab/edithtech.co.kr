@@ -172,7 +172,7 @@ function buildHome() {
     desc: '제품·가공 조건·제작 사례부터 검색과 AI 검색 대응, 견적 문의 동선까지. 제조업 홈페이지를 만드는 이디스하우스입니다.',
     url: SITE.domain + '/',
     themeColor: '#141615',
-    styles: ['styles.css', 'v5.css', 'linear.css?v=lg2', 'motion.css?v=mo6'].map((name) => '/assets/home/' + name),
+    styles: ['styles.css', 'v5.css', 'linear.css?v=sc1', 'motion.css?v=mo6'].map((name) => '/assets/home/' + name),
     scripts: ['app.js?v=ba3', 'v5.js', 'motion.js?v=ba2'].map((name) => '/assets/home/' + name),
     jsonld: {
       '@context': 'https://schema.org', '@type': 'Organization',
