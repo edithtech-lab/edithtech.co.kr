@@ -169,7 +169,7 @@ function buildHome() {
     url: SITE.domain + '/',
     themeColor: '#141615',
     styles: ['styles.css', 'v5.css', 'linear.css?v=mo3', 'motion.css?v=mo2'].map((name) => '/assets/home/' + name),
-    scripts: ['app.js?v=75d0b9f', 'v5.js', 'motion.js?v=mo1'].map((name) => '/assets/home/' + name),
+    scripts: ['app.js?v=75d0b9f', 'v5.js', 'motion.js?v=mo3'].map((name) => '/assets/home/' + name),
     jsonld: {
       '@context': 'https://schema.org', '@type': 'Organization',
       name: SITE.corp, alternateName: SITE.brandEn, url: SITE.domain + '/', email: SITE.email, taxID: SITE.bizNo,
