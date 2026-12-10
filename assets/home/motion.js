@@ -63,10 +63,12 @@
     const io3 = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
+      rng.value = 8;
+      rng.dispatchEvent(new Event('input', { bubbles: true }));
       let user = false;
       rng.addEventListener('pointerdown', () => { user = true; }, { once: true });
-      const keys = [[0, 50], [0.26, 10], [0.74, 90], [1, 50]];
-      const T = 3400;
+      const keys = [[0, 8], [0.62, 92], [1, 50]];
+      const T = 2800;
       const ease = (x) => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
       const run = () => {
         const t0 = performance.now();
