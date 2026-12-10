@@ -448,3 +448,18 @@ section.lt + section.lt{padding-top:24px}
   *{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
+
+/* 기술노트 */
+.ins-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+.ins-card{display:block;border:1px solid var(--line);border-radius:14px;padding:22px;background:rgba(255,255,255,.02);transition:transform .2s,border-color .2s}
+.ins-card:hover{transform:translateY(-2px);border-color:var(--lime)}
+.ins-date{font-size:12px;color:var(--muted);letter-spacing:.05em}
+.ins-title{font-size:19px;font-weight:700;margin-top:8px;letter-spacing:-.02em;line-height:1.4}
+.ins-desc{font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.65}
+.ins-more{display:inline-block;margin-top:14px;font-size:13px;color:var(--lime);font-weight:600}
+.ins-cta{margin-top:44px;border:1px solid var(--line);border-radius:14px;padding:22px 24px;display:flex;gap:20px;align-items:center;justify-content:space-between;font-size:14px;line-height:1.7;color:var(--muted)}
+.ins-cta b{color:var(--fg)}
+.ins-cta .btn-lime{flex:none}
+.prose-legal h2{font-size:17px;margin-top:30px}
+.prose-legal p,.prose-legal li{font-size:14px;line-height:1.8}
+@media(max-width:720px){.ins-grid{grid-template-columns:1fr}.ins-cta{flex-direction:column;align-items:flex-start}}

@@ -384,3 +384,8 @@
 /* ===== 텍스트 링크 → 칩 버튼 (밑줄 가독성 피드백) ===== */
 .text-link{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(28,33,27,.28);border-radius:999px;padding:10px 18px;font-size:13px;font-weight:700;color:var(--ink);text-decoration:none;transition:border-color .18s,background .18s,transform .16s}
 .text-link:hover{border-color:var(--ink);background:rgba(28,33,27,.04);transform:translateY(-1px)}
+
+/* 개인정보 동의 */
+.contact .agree{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:#C7CFBC;margin:-4px 0 18px}
+.contact .agree input{width:auto;min-width:0;padding:0;margin:3px 0 0;accent-color:var(--lime);background:none;border:1px solid #566149}
+.contact .agree a{text-decoration:underline;color:#D8E6C2}

@@ -3,6 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const PROJECTS = require('../data/projects.js');
+const POSTS = require('../data/posts.js');
 
 const SITE = {
   brandKo: '이디스하우스',
@@ -79,6 +80,7 @@ function nav(active) {
       <a href="/concepts/"${on('concept')}>업종별 시안</a>
       <a href="/#services"${on('services')}>제작 범위</a>
       <a href="/industries/manufacturing/"${on('mfg')}>제조업 안내</a>
+      <a href="/insights/"${on('insights')}>기술노트</a>
       <a href="/about.html"${on('about')}>소개</a>
     </nav>
     <a class="top-cta" href="/contact.html">견적 문의</a>
@@ -91,6 +93,7 @@ function nav(active) {
   <a href="/concepts/">업종별 시안</a>
   <a href="/#services">제작 범위</a>
   <a href="/industries/manufacturing/">제조업 안내</a>
+  <a href="/insights/">기술노트</a>
   <a href="/about.html">소개</a>
   <a href="/contact.html">견적 문의</a>
 </div>`;
@@ -108,6 +111,7 @@ function foot() {
       <div class="foot-t">메뉴</div>
       <a href="/concepts/">업종별 시안</a>
       <a href="/industries/manufacturing/">제조업 안내</a>
+      <a href="/insights/">기술노트</a>
       <a href="/about.html">소개</a>
       <a href="/contact.html">견적 문의</a>
     </div>
@@ -120,7 +124,7 @@ function foot() {
   </div>
   <div class="foot-bar">
     <span>상호 ${SITE.corp} · 사업자등록번호 ${SITE.bizNo} · 주소 ${SITE.address}</span>
-    <span>© ${new Date().getFullYear()} ${SITE.brandEn}. All rights reserved.</span>
+    <span><a href="/privacy.html">개인정보처리방침</a> · © ${new Date().getFullYear()} ${SITE.brandEn}. All rights reserved.</span>
   </div>
 </footer>
 <script>
@@ -173,7 +177,7 @@ function buildHome() {
     desc: '제품·가공 조건·제작 사례부터 네이버·구글 검색과 AI 답변 대응, 견적 문의 동선까지. 안양 국제유통단지의 제조업 홈페이지 제작 전문 이디스하우스입니다.',
     url: SITE.domain + '/',
     themeColor: '#141615',
-    styles: ['styles.css', 'v5.css', 'linear.css?v=seo1', 'motion.css?v=mo6'].map((name) => '/assets/home/' + name),
+    styles: ['styles.css', 'v5.css', 'linear.css?v=pv1', 'motion.css?v=mo6'].map((name) => '/assets/home/' + name),
     scripts: ['app.js?v=ba3', 'v5.js', 'motion.js?v=ba2'].map((name) => '/assets/home/' + name),
     jsonld: {
       '@context': 'https://schema.org',
@@ -532,6 +536,7 @@ function buildAbout() {
     title: `About — ${SITE.brandKo}`,
     desc: SITE.description,
     url: SITE.domain + '/about.html',
+    jsonld: { '@context': 'https://schema.org', '@type': 'AboutPage', name: '이디스하우스 소개', url: SITE.domain + '/about.html', about: { '@id': SITE.domain + '/#org' } },
   })}
 ${nav('about')}
 <main><div class="wn">
@@ -572,6 +577,7 @@ function buildContact() {
     title: `Contact — ${SITE.brandKo}`,
     desc: '프로젝트 문의 — ' + SITE.description,
     url: SITE.domain + '/contact.html',
+    jsonld: { '@context': 'https://schema.org', '@type': 'ContactPage', name: '이디스하우스 문의', url: SITE.domain + '/contact.html', about: { '@id': SITE.domain + '/#org' } },
   })}
 ${nav('contact')}
 <main><div class="wn">
@@ -583,6 +589,7 @@ ${nav('contact')}
 
     <h2>Contact</h2>
     <div class="contact-rows">
+      <div class="contact-row"><div class="k">Phone</div><div><a href="tel:010-2541-1858">010-2541-1858</a></div></div>
       <div class="contact-row"><div class="k">Email</div><div><a href="mailto:${SITE.email}">${SITE.email}</a></div></div>
       <div class="contact-row"><div class="k">Company</div><div>${SITE.corp}</div></div>
       <div class="contact-row"><div class="k">Address</div><div>${SITE.address}</div></div>
@@ -597,9 +604,134 @@ ${foot()}
   fs.writeFileSync(path.join(ROOT, 'contact.html'), html);
 }
 
+// ---------- Insights (기술자료) ----------
+function buildInsights() {
+  const list = POSTS.map((p) => `
+    <a class="ins-card" href="/insights/${p.slug}/">
+      <div class="ins-date">${p.date} · ${p.minutes}분</div>
+      <div class="ins-title">${p.title}</div>
+      <div class="ins-desc">${p.desc}</div>
+      <span class="ins-more">읽기 →</span>
+    </a>`).join('\n');
+  const html = `${head({
+    title: `기술노트 — ${SITE.brandKo}`,
+    desc: '발주 전에 읽어두면 좋은 가공·소재·도면 이야기. 구매 담당자의 실제 질문에 답하는 글을 올립니다.',
+    url: SITE.domain + '/insights/',
+    jsonld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: '기술노트', url: SITE.domain + '/insights/' },
+  })}
+${nav('insights')}
+<main><div class="wn">
+  <div class="prose">
+    <h1>발주 전에 읽어두면<br>좋은 이야기.</h1>
+    <p class="lead">공차, 소재, 도면 — 구매 담당자가 검색창과 AI에 묻는 질문에 먼저 답해 둡니다. 궁금한 주제가 있으면 문의로 알려주세요. 다음 글이 됩니다.</p>
+    <div class="ins-grid">${list}</div>
+  </div>
+</div></main>
+${foot()}
+</body>
+</html>
+`;
+  fs.mkdirSync(path.join(ROOT, 'insights'), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, 'insights', 'index.html'), html);
+  POSTS.forEach(buildPost);
+}
+
+function buildPost(p) {
+  const url = `${SITE.domain}/insights/${p.slug}/`;
+  const html = `${head({
+    title: `${p.title} — ${SITE.brandKo}`,
+    desc: p.desc,
+    url,
+    jsonld: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        { '@type': 'Article', headline: p.title, description: p.desc, datePublished: p.date, dateModified: p.date, inLanguage: 'ko',
+          author: { '@type': 'Organization', name: '이디스하우스', url: SITE.domain + '/' },
+          publisher: { '@id': SITE.domain + '/#org' }, mainEntityOfPage: url },
+        { '@type': 'BreadcrumbList', itemListElement: [
+          { '@type': 'ListItem', position: 1, name: '홈', item: SITE.domain + '/' },
+          { '@type': 'ListItem', position: 2, name: '기술노트', item: SITE.domain + '/insights/' },
+          { '@type': 'ListItem', position: 3, name: p.title, item: url },
+        ] },
+      ],
+    },
+  })}
+${nav('insights')}
+<main><div class="wn">
+  <article class="prose">
+    <div class="ins-date">기술노트 · ${p.date}</div>
+    <h1>${p.title}</h1>
+    ${p.body}
+    <div class="ins-cta">
+      <div><b>이런 내용이 홈페이지에 정리돼 있으면, AI도 사장님 회사를 인용합니다.</b><br>제조업 홈페이지 제작과 검색·AI 답변 대응을 함께 설계합니다.</div>
+      <a class="btn-lime" href="/#contact">제작 상담하기</a>
+    </div>
+  </article>
+</div></main>
+${foot()}
+</body>
+</html>
+`;
+  fs.mkdirSync(path.join(ROOT, 'insights', p.slug), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, 'insights', p.slug, 'index.html'), html);
+}
+
+// ---------- Privacy (개인정보처리방침) ----------
+function buildPrivacy() {
+  const html = `${head({
+    title: `개인정보처리방침 — ${SITE.brandKo}`,
+    desc: `${SITE.corp}의 개인정보처리방침입니다.`,
+    url: SITE.domain + '/privacy.html',
+  })}
+${nav('')}
+<main><div class="wn">
+  <div class="prose prose-legal">
+    <h1>개인정보처리방침</h1>
+    <p class="lead">${SITE.corp}(이하 "회사")는 「개인정보 보호법」에 따라 정보주체의 개인정보를 보호하고 관련 고충을 신속하게 처리하기 위해 다음과 같이 개인정보처리방침을 둡니다.</p>
+
+    <h2>1. 처리 목적과 수집 항목</h2>
+    <p>회사는 홈페이지 제작 상담 문의의 접수와 회신을 위해 아래 개인정보를 수집·이용합니다. 그 외 목적으로 이용하지 않습니다.</p>
+    <ul>
+      <li><b>필수</b> — 회사명, 회신 이메일, 문의 내용</li>
+      <li><b>선택</b> — 연락처(전화번호), 현재 홈페이지 주소</li>
+    </ul>
+
+    <h2>2. 보유 및 이용 기간</h2>
+    <p>수집한 개인정보는 문의 처리 완료 후 1년간 보관한 뒤 지체 없이 파기합니다. 다만 계약이 체결되는 경우 계약 이행과 관련 법령에서 정한 기간 동안 보관할 수 있습니다.</p>
+
+    <h2>3. 처리 위탁 및 국외 이전</h2>
+    <p>문의 접수는 Google LLC의 서비스(Google Apps Script·Google Sheets)를 통해 처리·보관됩니다. 이에 따라 입력하신 정보는 Google LLC(미국)의 서버에 전송·보관될 수 있으며, 이전되는 항목은 제1항의 수집 항목과 같고 보유 기간은 제2항을 따릅니다.</p>
+
+    <h2>4. 제3자 제공</h2>
+    <p>회사는 정보주체의 동의 또는 법령의 근거 없이 개인정보를 제3자에게 제공하지 않습니다.</p>
+
+    <h2>5. 파기 절차 및 방법</h2>
+    <p>보유 기간이 경과하거나 처리 목적이 달성된 개인정보는 재생할 수 없는 방법으로 지체 없이 삭제합니다.</p>
+
+    <h2>6. 정보주체의 권리</h2>
+    <p>정보주체는 언제든지 자신의 개인정보에 대한 열람·정정·삭제·처리정지를 요구할 수 있습니다. 아래 연락처로 요청하시면 지체 없이 조치합니다.</p>
+
+    <h2>7. 안전성 확보 조치</h2>
+    <p>회사는 개인정보가 저장된 계정에 대한 접근 권한을 최소 인원으로 제한하고, 접근 수단(비밀번호·2단계 인증)을 안전하게 관리합니다.</p>
+
+    <h2>8. 개인정보 보호책임자</h2>
+    <p>책임자: 대표 신창엽<br>이메일: <a href="mailto:${SITE.email}">${SITE.email}</a> · 전화: <a href="tel:010-2541-1858">010-2541-1858</a></p>
+    <p>개인정보 침해에 대한 신고·상담은 개인정보침해신고센터(privacy.kisa.or.kr, 국번 없이 118)에 문의할 수 있습니다.</p>
+
+    <h2>9. 시행일</h2>
+    <p>이 방침은 2026년 12월 10일부터 시행합니다.</p>
+  </div>
+</div></main>
+${foot()}
+</body>
+</html>
+`;
+  fs.writeFileSync(path.join(ROOT, 'privacy.html'), html);
+}
+
 // ---------- sitemap / 404 ----------
 function buildSitemap() {
-  const urls = ['/', '/works.html', '/concepts/', '/industries/manufacturing/', '/about.html', '/contact.html', ...PROJECTS.map((p) => `/work/${p.slug}/`)];
+  const urls = ['/', '/works.html', '/concepts/', '/industries/manufacturing/', '/insights/', ...POSTS.map((p) => `/insights/${p.slug}/`), '/about.html', '/contact.html', '/privacy.html', ...PROJECTS.map((p) => `/work/${p.slug}/`)];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${SITE.domain}${u}</loc></url>`).join('\n')}
@@ -630,6 +762,8 @@ ${foot()}
 }
 
 buildHome();
+buildInsights();
+buildPrivacy();
 buildWorks();
 buildConcepts();
 buildManufacturing();
