@@ -5,6 +5,9 @@ const brands = {
   precision: '이디스정밀',
   materials: '이디스머티리얼',
   flow: '이디스플로우',
+  instruments: '이디스계측',
+  mobility: '이디스모빌리티',
+  automation: '이디스오토메이션',
 };
 const steps = [...document.querySelectorAll('.demo-step')];
 function selectStep(panelId, moveFocus = false) {
