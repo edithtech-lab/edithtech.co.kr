@@ -1,0 +1,39 @@
+/* ===== EDITH 모션 레이어 — 등장 1회, transform/opacity만. data-mo는 JS가 부여(실패 시 전부 표시) ===== */
+
+/* 01 히어로 순차 등장 (로드 시) */
+[data-mo="hero"]{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.22,.61,.36,1),transform .6s cubic-bezier(.22,.61,.36,1)}
+[data-mo="hero"].mo-in{opacity:1;transform:none}
+
+/* 02 배경 켄번즈 — 1회 */
+.mo-kb{animation:moKb 6s ease-out 1 both}
+@keyframes moKb{from{transform:scale(1.05)}to{transform:scale(1)}}
+
+/* 03 섹션 리빌 / 04 카드 스태거 (딜레이는 JS 인라인) */
+[data-mo="rv"]{opacity:0;transform:translateY(20px);transition:opacity .6s cubic-bezier(.22,.61,.36,1),transform .6s cubic-bezier(.22,.61,.36,1)}
+[data-mo="rv"].mo-in{opacity:1;transform:none}
+
+/* 05 체크 팝 — 비교표 ✓ */
+.mo-pop .plan-status.included{opacity:0;transform:scale(.4)}
+.mo-pop.mo-in .plan-status.included{opacity:1;transform:scale(1);transition:opacity .25s,transform .45s cubic-bezier(.34,1.5,.5,1)}
+
+/* 가격 형광펜 스윕 (좌→우 1회) */
+.mo-sweep .plan-price strong{background-size:0% 100%}
+.mo-sweep.mo-in .plan-price strong{transition:background-size .7s ease .35s;background-size:100% 100%}
+
+/* 11 버튼 마이크로 */
+.button.primary{transition:transform .16s ease,box-shadow .2s ease}
+.button.primary:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(199,255,77,.28)}
+.button.primary:active{transform:translateY(0) scale(.98)}
+.header-cta{transition:transform .16s ease,background .2s,color .2s}
+.header-cta:hover{transform:translateY(-1px)}
+.hero-price-link,.text-link{position:relative}
+.hero-price-link::after,.text-link::after{content:'';position:absolute;left:0;right:100%;bottom:-3px;height:1px;background:currentColor;transition:right .25s ease}
+.hero-price-link:hover::after,.text-link:hover::after{right:0}
+
+@media (prefers-reduced-motion:reduce){
+  [data-mo],[data-mo].mo-in{opacity:1;transform:none;transition:none}
+  .mo-kb{animation:none}
+  .mo-pop .plan-status.included{opacity:1;transform:none}
+  .mo-sweep .plan-price strong{background-size:100% 100%}
+  .button.primary,.header-cta{transition:none}
+}
