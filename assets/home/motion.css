@@ -37,3 +37,27 @@
   .mo-sweep .plan-price strong{background-size:100% 100%}
   .button.primary,.header-cta{transition:none}
 }
+
+/* ===== D안 아이콘 — Artaud 모사 오브제 (AI 3단계, 다크 섹션 전용) ===== */
+.ai-steps .orb{position:relative;width:96px;height:96px;margin:0 auto 18px;display:grid;place-items:center}
+.ai-steps .orb .ring{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.07)}
+.ai-steps .orb .r3{inset:0}
+.ai-steps .orb .r2{inset:12px;border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.015)}
+.ai-steps .orb .r1{inset:24px;border-color:rgba(199,255,77,.25);background:rgba(199,255,77,.035)}
+.ai-steps .orb .glow{position:absolute;inset:27px;border-radius:50%;background:radial-gradient(circle,rgba(199,255,77,.32),transparent 70%);filter:blur(8px)}
+.ai-steps .dsym{position:relative;width:30px;height:30px}
+.ai-steps .dsym svg{width:100%;height:100%;stroke:var(--lime);stroke-width:2;fill:none;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(199,255,77,.45))}
+.ai-steps .w1 .a1{animation:edWifi 3s ease-in-out infinite}
+.ai-steps .w1 .a2{animation:edWifi 3s ease-in-out .35s infinite}
+.ai-steps .w1 .a3{animation:edWifi 3s ease-in-out .7s infinite}
+@keyframes edWifi{0%,100%{opacity:.25}30%{opacity:1}60%{opacity:.25}}
+.ai-steps .w2 .dot{fill:var(--lime);stroke:none}
+.ai-steps .w2 .ping{transform-box:fill-box;transform-origin:center;animation:edPing 2s ease-out infinite}
+.ai-steps .w2 .ping2{animation-delay:1s}
+@keyframes edPing{0%{transform:scale(.3);opacity:.9}80%{transform:scale(1.5);opacity:0}100%{transform:scale(1.5);opacity:0}}
+.ai-steps .w3 line{animation:edSeg 4.5s linear infinite;animation-delay:calc(var(--i)*-0.28125s);opacity:.15}
+@keyframes edSeg{0%{opacity:1}12%{opacity:1}40%{opacity:.15}100%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){
+  .ai-steps .w1 path,.ai-steps .w3 line{animation:none;opacity:.9}
+  .ai-steps .w2 .ping{animation:none;opacity:.35}
+}
