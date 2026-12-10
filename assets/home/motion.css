@@ -26,9 +26,9 @@
 .button.primary:active{transform:translateY(0) scale(.98)}
 .header-cta{transition:transform .16s ease,background .2s,color .2s}
 .header-cta:hover{transform:translateY(-1px)}
-.hero-price-link,.text-link{position:relative}
-.hero-price-link::after,.text-link::after{content:'';position:absolute;left:0;right:100%;bottom:-3px;height:1px;background:currentColor;transition:right .25s ease}
-.hero-price-link:hover::after,.text-link:hover::after{right:0}
+.hero-price-link{position:relative}
+.hero-price-link::after{content:'';position:absolute;left:0;right:100%;bottom:-3px;height:1px;background:currentColor;transition:right .25s ease}
+.hero-price-link:hover::after{right:0}
 
 @media (prefers-reduced-motion:reduce){
   [data-mo],[data-mo].mo-in{opacity:1;transform:none;transition:none}
