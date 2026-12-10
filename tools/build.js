@@ -113,6 +113,7 @@ function foot() {
     </div>
     <div class="foot-col">
       <div class="foot-t">상담</div>
+      <a href="tel:010-2541-1858">010-2541-1858</a>
       <a href="mailto:${SITE.email}">${SITE.email}</a>
       <span>평일 09:00 – 18:00</span>
     </div>
@@ -169,15 +170,44 @@ const hoverVideoJs = `
 function buildHome() {
   const pageHead = head({
     title: 'EDITH HOUSE — 제품과 기술이 보이는 제조업 홈페이지',
-    desc: '제품·가공 조건·제작 사례부터 검색과 AI 검색 대응, 견적 문의 동선까지. 제조업 홈페이지를 만드는 이디스하우스입니다.',
+    desc: '제품·가공 조건·제작 사례부터 네이버·구글 검색과 AI 답변 대응, 견적 문의 동선까지. 안양 국제유통단지의 제조업 홈페이지 제작 전문 이디스하우스입니다.',
     url: SITE.domain + '/',
     themeColor: '#141615',
-    styles: ['styles.css', 'v5.css', 'linear.css?v=sc1', 'motion.css?v=mo6'].map((name) => '/assets/home/' + name),
+    styles: ['styles.css', 'v5.css', 'linear.css?v=seo1', 'motion.css?v=mo6'].map((name) => '/assets/home/' + name),
     scripts: ['app.js?v=ba3', 'v5.js', 'motion.js?v=ba2'].map((name) => '/assets/home/' + name),
     jsonld: {
-      '@context': 'https://schema.org', '@type': 'Organization',
-      name: SITE.corp, alternateName: SITE.brandEn, url: SITE.domain + '/', email: SITE.email, taxID: SITE.bizNo,
-      address: { '@type': 'PostalAddress', streetAddress: '엘에스로 92, 20동 234,235호', addressLocality: '안양시 동안구', addressRegion: '경기도', addressCountry: 'KR' },
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'ProfessionalService', '@id': SITE.domain + '/#org',
+          name: SITE.corp, alternateName: ['이디스하우스', 'EDITH HOUSE'], url: SITE.domain + '/',
+          email: SITE.email, telephone: '+82-10-2541-1858', taxID: SITE.bizNo,
+          description: '제조업 전문 홈페이지 제작. 제품·가공 조건·설비·제작 사례를 발주처가 확인할 수 있게 정리하고, 네이버·구글 검색과 AI 답변(AEO) 대응까지 설계합니다.',
+          address: { '@type': 'PostalAddress', streetAddress: '엘에스로 92, 20동 234,235호 (호계동, 국제유통단지)', addressLocality: '안양시 동안구', addressRegion: '경기도', addressCountry: 'KR' },
+          areaServed: ['안양시', '군포시', '의왕시', '수원시', '화성시', '수도권'],
+          knowsAbout: ['제조업 홈페이지 제작', '공장 홈페이지', 'B2B 웹사이트', '검색엔진 최적화', 'AI 검색 대응'],
+        },
+        { '@type': 'WebSite', url: SITE.domain + '/', name: '이디스하우스 — 제조업 홈페이지 제작', publisher: { '@id': SITE.domain + '/#org' }, inLanguage: 'ko' },
+        {
+          '@type': 'Service', name: '제조업 홈페이지 제작', serviceType: '웹사이트 제작',
+          provider: { '@id': SITE.domain + '/#org' }, areaServed: '대한민국',
+          offers: [
+            { '@type': 'Offer', name: '홈페이지 제작', price: '990000', priceCurrency: 'KRW', description: '회사 소개·제품·가공 조건 정리와 견적 문의 동선, 모바일 최적화 포함. VAT 별도.' },
+            { '@type': 'Offer', name: '홈페이지 + 검색설계', price: '1500000', priceCurrency: 'KRW', description: '홈페이지 제작 전체에 네이버·구글 검색과 AI 답변 대비, 오픈 60일 후 재점검 리포트 포함. VAT 별도.' },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: [
+            { '@type': 'Question', name: '제품 사진이나 소개 자료가 부족해도 되나요?', acceptedAnswer: { '@type': 'Answer', text: '보유 중인 사진·제품 목록·소개서를 먼저 확인합니다. 기존 사진의 배경 정리와 색감 보정, 인터뷰를 통한 설명 정리를 함께 검토하며, 편집 장수와 추가 촬영 등은 견적 단계에서 범위를 안내합니다.' } },
+            { '@type': 'Question', name: 'ChatGPT·Gemini·Claude에 꼭 나오게 해주나요?', acceptedAnswer: { '@type': 'Answer', text: 'AI에는 업체를 등록하는 곳이 없습니다. AI는 답할 때 웹을 검색해 색인된 페이지를 읽고 질문에 가장 잘 맞는 내용을 인용합니다. 그래서 발주처 질문에 답이 되도록 품목·조건·사례 페이지를 정리하고, 검색 로봇이 읽을 수 있게 색인 상태를 점검하고, 실제 질문으로 회사명 언급과 출처 연결을 확인해 기록합니다. 특정 노출이나 순위는 보장하지 않으며, 오픈 시점과 60일 후의 답변을 나란히 기록해 보여드립니다.' } },
+            { '@type': 'Question', name: 'AEO·GEO는 무엇인가요?', acceptedAnswer: { '@type': 'Answer', text: '검색 결과에 오르도록 사이트를 다듬는 일이 SEO라면, AEO·GEO는 AI의 답변에 참고되도록 준비하는 작업입니다. 어딘가에 신청하는 등록 절차가 아니라 AI가 읽어 가는 원천인 검색 색인과 공개 페이지를 잘 만들어 두는 일입니다.' } },
+            { '@type': 'Question', name: '제작비와 기간은 어떻게 정하나요?', acceptedAnswer: { '@type': 'Answer', text: '필요한 페이지 수, 기능, 검색설계 범위와 보유 자료를 확인한 뒤 견적을 안내합니다. 제작 일정과 수정·인계 조건은 계약 전에 함께 정합니다.' } },
+            { '@type': 'Question', name: '기존 홈페이지를 일부만 고칠 수도 있나요?', acceptedAnswer: { '@type': 'Answer', text: '현재 사이트의 기술 환경과 수정 권한을 확인한 뒤 판단합니다. 활용할 수 있는 주소와 콘텐츠는 유지하고 필요한 부분부터 개선하는 범위를 검토합니다.' } },
+            { '@type': 'Question', name: '오픈 후 내용 수정과 검색 점검도 맡길 수 있나요?', acceptedAnswer: { '@type': 'Answer', text: '검색설계를 선택하면 오픈 때와 60일 후에 같은 구매 질문을 점검하고 결과를 전달합니다. 그 이후의 재점검, 콘텐츠 추가, 기능 수정은 별도로 협의합니다.' } },
+          ],
+        },
+      ],
     },
   });
   const body = fs.readFileSync(path.join(__dirname, 'templates', 'home.html'), 'utf8');
