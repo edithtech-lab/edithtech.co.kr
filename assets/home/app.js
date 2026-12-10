@@ -120,13 +120,11 @@
     document.querySelectorAll('.pricing-group, .buyer-questions, .ai-steps').forEach(group => motion.observe(group));
   }
 
-  // 재촬영 비포/애프터 토글
-  document.querySelectorAll('.ba').forEach(ba => {
-    ba.querySelectorAll('.ba-tags button').forEach(btn => {
-      btn.addEventListener('click', () => {
-        ba.classList.toggle('show-before', btn.dataset.v === 'before');
-        ba.querySelectorAll('.ba-tags button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-      });
+  // 재촬영 비포/애프터 드래그 슬라이더
+  document.querySelectorAll('.ba-slider input[type="range"]').forEach(range => {
+    range.addEventListener('input', () => {
+      range.closest('.photo-compare').style.setProperty('--split', range.value + '%');
+      range.setAttribute('aria-valuetext', `촬영 전 ${range.value}%, 촬영 후 ${100 - Number(range.value)}%`);
     });
   });
 })();
