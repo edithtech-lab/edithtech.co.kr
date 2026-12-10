@@ -24,11 +24,11 @@
   }));
 
   /* 03 섹션 헤더 리빌 */
-  const heads = document.querySelectorAll('main section .section-top, main section .section-title-row, main section .intro-heading, .ai-heading, .ai-deliverable, .ai-cta, .renewal, .diagnosis-grid > div:first-child, .contact-copy, .photo-intro, .photo-compare, .service-layout, .faq-grid > div:first-child');
+  const heads = document.querySelectorAll('main section .section-top, main section .section-title-row, main section .intro-heading, .ai-heading, .ai-deliverable, .ai-cta, .renewal, .diagnosis-grid > div:first-child, .contact-copy, .photo-intro, .photo-compare, .service-layout, .faq-grid > div:first-child, .reshoot-head');
   heads.forEach((el) => el.setAttribute('data-mo', 'rv'));
 
   /* 04 카드 스태거 */
-  const groups = ['.buyer-questions', '.process-grid', '.concept-grid', '.ai-steps', '.photo-benefits', '.diagnosis-form', '.faq-list'];
+  const groups = ['.buyer-questions', '.process-grid', '.concept-grid', '.ai-steps', '.photo-benefits', '.diagnosis-form', '.faq-list', '.reshoot-grid'];
   groups.forEach((sel) => {
     document.querySelectorAll(sel).forEach((g) => {
       [].slice.call(g.children).forEach((c, i) => {
