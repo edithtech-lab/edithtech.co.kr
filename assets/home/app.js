@@ -120,11 +120,26 @@
     document.querySelectorAll('.pricing-group, .buyer-questions, .ai-steps').forEach(group => motion.observe(group));
   }
 
-  // 재촬영 비포/애프터 드래그 슬라이더
-  document.querySelectorAll('.ba-slider input[type="range"]').forEach(range => {
-    range.addEventListener('input', () => {
-      range.closest('.photo-compare').style.setProperty('--split', range.value + '%');
-      range.setAttribute('aria-valuetext', `촬영 전 ${range.value}%, 촬영 후 ${100 - Number(range.value)}%`);
+  // 재촬영 비포/애프터 드래그 슬라이더 + 전/후 점프 버튼
+  document.querySelectorAll('.ba-slider').forEach(card => {
+    const range = card.querySelector('input[type="range"]');
+    const apply = v => {
+      card.style.setProperty('--split', v + '%');
+      range.value = v;
+      range.setAttribute('aria-valuetext', `촬영 전 ${v}%, 촬영 후 ${100 - v}%`);
+    };
+    range.addEventListener('input', () => apply(Number(range.value)));
+    card.querySelectorAll('button.compare-label').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const from = Number(range.value), to = Number(btn.dataset.split), t0 = performance.now(), D = 450;
+        const ease = x => 1 - Math.pow(1 - x, 3);
+        const tick = now => {
+          const p = Math.min(1, (now - t0) / D);
+          apply(Math.round(from + (to - from) * ease(p)));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
     });
   });
 })();

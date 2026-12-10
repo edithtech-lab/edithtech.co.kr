@@ -39,7 +39,11 @@ const CAT_LABEL = { mfg: '제조 · 기술', space: '공간 · 브랜드', servi
 
 const ROOT = path.join(__dirname, '..');
 
-const favicon = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111214'/%3E%3Ctext x='8' y='23' font-family='Helvetica,Arial' font-weight='800' font-size='19' fill='%23F4F5F7'%3EE%3C/text%3E%3Ccircle cx='24' cy='21' r='3' fill='%23C7FF4D'/%3E%3C/svg%3E`;
+const favicon = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111214'/%3E%3Cpath d='M6 20 16 9l10 11M6 20h20' fill='none' stroke='%23F4F5F7' stroke-width='3'/%3E%3Crect x='22' y='23' width='5' height='5' fill='%23C7FF4D'/%3E%3C/svg%3E`;
+
+// 트러스 로고 (currentColor — 배경색에 따라 상속)
+const LOGO_ROOF = `<svg viewBox="0 0 340 96" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="square"><path d="M8 88h324"/><path d="M12 86 170 14l158 72"/><path d="M170 20v64"/><path d="M100 46v40"/><path d="M240 46v40"/><path d="M102 48 168 84"/><path d="M238 48 172 84"/></g><g fill="currentColor"><path d="M64 22h20v34H64z"/><path d="M59 13h30v10H59z"/></g></svg>`;
+const LOGO_LOCKUP = `${LOGO_ROOF}<b>EDITH HOUSE<i aria-hidden="true"></i></b>`;
 
 function head({ title, desc, url, ogImage, jsonld, styles = ['/assets/css/site.css'], scripts = [], themeColor = '#111214' }) {
   return `<!doctype html>
@@ -70,7 +74,7 @@ function nav(active) {
   return `
 <header class="topbar" id="topbar">
   <div class="topbar-in">
-    <a href="/" class="wordmark" aria-label="EDITH HOUSE 홈">EDITH&thinsp;HOUSE<i>.</i></a>
+    <a href="/" class="wordmark" aria-label="EDITH HOUSE 홈">${LOGO_LOCKUP}</a>
     <nav class="capsule" aria-label="주 메뉴">
       <a href="/concepts/"${on('concept')}>업종별 시안</a>
       <a href="/#services"${on('services')}>제작 범위</a>
@@ -97,7 +101,7 @@ function foot() {
 <footer class="foot">
   <div class="foot-in">
     <div class="foot-brand">
-      <div class="wm-foot">EDITH&thinsp;HOUSE<i>.</i></div>
+      <div class="wm-foot">${LOGO_LOCKUP}</div>
       <p>제품·설비·가공 역량이 보이는 제조업 홈페이지.<br>제조 B2B를 직접 운영해 온 팀이 만듭니다.</p>
     </div>
     <div class="foot-col">
@@ -168,8 +172,8 @@ function buildHome() {
     desc: '제품·가공 조건·제작 사례부터 검색과 AI 검색 대응, 견적 문의 동선까지. 제조업 홈페이지를 만드는 이디스하우스입니다.',
     url: SITE.domain + '/',
     themeColor: '#141615',
-    styles: ['styles.css', 'v5.css', 'linear.css?v=ba3', 'motion.css?v=mo6'].map((name) => '/assets/home/' + name),
-    scripts: ['app.js?v=ba2', 'v5.js', 'motion.js?v=ba2'].map((name) => '/assets/home/' + name),
+    styles: ['styles.css', 'v5.css', 'linear.css?v=lg2', 'motion.css?v=mo6'].map((name) => '/assets/home/' + name),
+    scripts: ['app.js?v=ba3', 'v5.js', 'motion.js?v=ba2'].map((name) => '/assets/home/' + name),
     jsonld: {
       '@context': 'https://schema.org', '@type': 'Organization',
       name: SITE.corp, alternateName: SITE.brandEn, url: SITE.domain + '/', email: SITE.email, taxID: SITE.bizNo,
