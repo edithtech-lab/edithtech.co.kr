@@ -1,84 +1,96 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>이디스머티리얼 — EDITH HOUSE 가상 브랜드 시안</title>
 <style>
-/* 아키타입: 카탈로그형 — 종이 카탈로그 지면. 규격표가 주인공, 세리프 + 딥그린 */
-:root{--bg:#F7F3EA;--ink:#231F18;--mut:#6E675A;--line:#E0D9C7;--grn:#1E5B43;--sans:'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif;--serif:Georgia,'Noto Serif KR',serif;--mono:Consolas,ui-monospace,monospace}
+/* 아키타입: 카탈로그형 v3 — 다크 '소재 라이브러리' 갤러리. 발광 소재 사진이 주인공, 규격표는 받침 */
+:root{--bg:#101214;--panel:#17191C;--line:#2A2D31;--ink:#F0F1EE;--mut:#9DA2A8;--amb:#F5B04C;--sans:'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif;--serif:Georgia,'Noto Serif KR',serif;--mono:Consolas,ui-monospace,monospace}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
+[hidden]{display:none!important}
 body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;word-break:keep-all}
 a{color:inherit;text-decoration:none}img{max-width:100%;display:block}button{font:inherit;cursor:pointer}
-.wrap{max-width:1020px;margin:0 auto;padding:0 24px}
-.notice{background:#231F18;color:#CFC8B8;font-size:12px;padding:8px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.notice b{color:#F0E9D8}
-header{border-bottom:2px solid var(--ink);background:var(--bg);position:sticky;top:0;z-index:40}
-.hrow{display:flex;align-items:center;gap:20px;height:60px}
-.logo{font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:.01em}
-.logo i{font-style:normal;color:var(--grn)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+.notice{background:#08090B;color:#A3A7AD;font-size:12px;padding:8px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.notice b{color:var(--amb)}
+header{position:sticky;top:0;z-index:40;background:rgba(16,18,20,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;gap:20px;height:58px}
+.logo{font-family:var(--serif);font-weight:700;font-size:16.5px}
+.logo i{font-style:normal;color:var(--amb)}
 nav{margin-left:auto;display:flex;gap:16px;font-size:13px;color:var(--mut)}
-.stamp{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;border:1px solid var(--ink);padding:5px 10px;color:var(--ink)}
-/* 히어로 — 카탈로그 표지 지면 */
-.hero{padding:64px 0 56px;border-bottom:1px solid var(--line)}
-.hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.kick{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--grn);font-weight:700}
-h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4.2vw,50px);letter-spacing:-.01em;line-height:1.22;margin:10px 0 16px}
-.lead{color:var(--mut);font-size:14.5px;max-width:440px;margin:0 0 26px}
-.toc{border-top:2px solid var(--ink);max-width:380px}
-.toc a{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding:10px 2px;font-size:14px;font-weight:600}
-.toc a i{font-family:var(--mono);font-style:normal;font-size:11px;color:var(--grn)}
-.hphoto{position:relative;background:#fff;padding:12px 12px 36px;box-shadow:0 14px 34px rgba(35,31,24,.14);transform:rotate(1.4deg)}
-.hphoto figcaption{position:absolute;left:14px;bottom:10px;font-family:var(--mono);font-size:10.5px;color:var(--mut)}
-/* 규격표 — 주인공 */
-section{padding:64px 0}
-h2{font-family:var(--serif);font-weight:600;font-size:clamp(22px,2.8vw,32px);margin:0 0 6px}
-.sub{color:var(--mut);font-size:14px;margin:0 0 24px;max-width:560px}
-.tabs{display:flex;gap:0;border:1px solid var(--ink);width:fit-content;margin-bottom:0}
-.tabs button{background:transparent;border:0;border-right:1px solid var(--ink);padding:10px 20px;font-size:13.5px;font-weight:700}
+.stamp{font-family:var(--mono);font-size:10px;letter-spacing:.16em;border:1px solid var(--line);padding:5px 10px;color:var(--mut)}
+/* 히어로 — 풀블리드 매크로 */
+.hero{position:relative;min-height:66vh;display:grid;align-items:end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,18,20,.25) 0%,rgba(16,18,20,.1) 40%,rgba(16,18,20,.92) 100%)}
+.hero .in{position:relative;z-index:1;padding:120px 0 54px}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--amb);font-weight:700}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.6vw,58px);letter-spacing:-.01em;line-height:1.16;margin:10px 0 12px}
+.lead{color:#C9CDD2;font-size:15px;max-width:480px;margin:0}
+/* 라이브러리 — 사진 타일 3 */
+section{padding:72px 0}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--amb);font-weight:700}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(23px,2.9vw,34px);margin:8px 0 8px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 30px;max-width:540px}
+.lib{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tile{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+.tile img{aspect-ratio:4/3.4;object-fit:cover;width:100%}
+.tile .tx{position:absolute;left:0;right:0;bottom:0;padding:38px 16px 14px;background:linear-gradient(transparent,rgba(8,9,11,.9))}
+.tile b{font-size:15.5px;font-family:var(--serif);font-weight:600}
+.tile span{display:block;font-family:var(--mono);font-size:10.5px;color:var(--mut);margin-top:3px}
+/* 규격표 */
+.tabs{display:flex;border:1px solid var(--line);width:fit-content;border-radius:10px;overflow:hidden}
+.tabs button{background:transparent;border:0;border-right:1px solid var(--line);padding:10px 20px;font-size:13.5px;font-weight:700;color:var(--mut)}
 .tabs button:last-child{border-right:0}
-.tabs button.on{background:var(--ink);color:var(--bg)}
-.sheet{border:1px solid var(--ink);border-top:0;background:#FFFDF6;overflow-x:auto}
+.tabs button.on{background:var(--amb);color:#20150A}
+.sheet{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow-x:auto;margin-top:14px}
 table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:620px}
-caption{text-align:left;font-family:var(--mono);font-size:11px;color:var(--mut);padding:12px 18px 0}
-th,td{text-align:left;padding:11px 18px;border-bottom:1px solid var(--line)}
-thead th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--grn);border-bottom:1.5px solid var(--ink)}
+caption{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--mut);padding:14px 18px 0}
+th,td{text-align:left;padding:12px 18px;border-bottom:1px solid var(--line)}
+thead th{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--amb);border-bottom:1.5px solid var(--amb)}
 td.mono{font-family:var(--mono);font-size:12.5px}
 tr:last-child td{border-bottom:0}
 .stock{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:3px 10px}
-.s1{background:rgba(30,91,67,.12);color:var(--grn)}
-.s2{background:rgba(110,103,90,.12);color:var(--mut)}
+.s1{background:rgba(245,176,76,.14);color:var(--amb)}
+.s2{background:rgba(157,162,168,.14);color:var(--mut)}
 .fine{font-size:11.5px;color:var(--mut);margin-top:10px}
-/* 재단 가공 */
-.cutgrid{display:grid;grid-template-columns:.95fr 1.05fr;gap:40px;align-items:center}
-.cuts{border-top:2px solid var(--ink)}
-.cut{border-bottom:1px solid var(--line);padding:14px 2px;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:baseline}
-.cut i{font-family:var(--mono);font-style:normal;font-size:11px;color:var(--grn)}
+/* 재단 스트립 */
+.cutband{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel)}
+.cutband .in{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;padding:34px 0}
+.cut{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:baseline}
+.cut i{font-family:var(--mono);font-style:normal;font-size:10.5px;color:var(--amb)}
 .cut b{font-size:15px}
-.cut p{grid-column:2;font-size:13px;color:var(--mut);margin:2px 0 0}
-.cimg{background:#fff;padding:12px;box-shadow:0 14px 34px rgba(35,31,24,.12);transform:rotate(-1.2deg)}
+.cut p{grid-column:2;font-size:12.5px;color:var(--mut);margin:2px 0 0}
 /* 문의 */
-.ask{border-top:2px solid var(--ink);text-align:center}
-.ask .b1{display:inline-block;background:var(--grn);color:#fff;border-radius:2px;padding:13px 28px;font-weight:700;font-size:14px;margin-top:14px}
+.ask{text-align:center}
+.ask .b1{display:inline-block;background:var(--amb);color:#20150A;border:0;border-radius:999px;padding:13px 28px;font-weight:700;font-size:14px;margin-top:16px}
 footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:12px;color:var(--mut)}
-@media(max-width:820px){.hgrid,.cutgrid{grid-template-columns:1fr}.hphoto{transform:none}nav{display:none}}
+@media(max-width:820px){.lib,.cutband .in{grid-template-columns:1fr}nav{display:none}.hero{min-height:54vh}}
 </style></head>
 <body>
 <div class="notice"><span>EDITH HOUSE 제작 시안 · <b>이디스머티리얼은 가상 브랜드입니다.</b></span><span>규격·재고·수치는 설명용 데모 / 실제 주문 불가</span></div>
-<header><div class="wrap hrow"><span class="logo">EDITH <i>MATERIALS</i></span><nav><a href="#spec">규격표</a><a href="#cut">재단 가공</a><a href="#ask">문의 체험</a></nav><span class="stamp">CATALOG — DEMO</span></div></header>
+<header><div class="wrap hrow"><span class="logo">EDITH <i>MATERIALS</i></span><nav><a href="#lib">라이브러리</a><a href="#spec">규격표</a><a href="#cut">재단 가공</a><a href="#ask">문의 체험</a></nav><span class="stamp">MATERIAL LIBRARY — DEMO</span></div></header>
 
-<section class="hero"><div class="wrap hgrid">
-  <div>
-    <span class="kick">SHEET &amp; MATERIALS INDEX</span>
-    <h1>찾는 규격이<br>있는지부터, 한 장에.</h1>
-    <p class="lead">소재 유통은 카탈로그가 영업사원입니다. 두께·판 규격·재고 구분을 표로 바로 보여주는 카탈로그형 구성 예시입니다.</p>
-    <div class="toc">
-      <a href="#spec"><span>소재별 규격표</span><i>TABLE 01–03</i></a>
-      <a href="#cut"><span>재단 · 부가 가공</span><i>SERVICE</i></a>
-      <a href="#ask"><span>재고 문의</span><i>CONTACT</i></a>
-    </div>
+<section class="hero" style="padding:0">
+  <img src="/assets/img/mat-macro.webp" alt="적층 아크릴 판재 단면 연출 예시">
+  <div class="wrap in">
+    <span class="kick">SHEET &amp; MATERIALS LIBRARY</span>
+    <h1>소재는, 눈으로 고르는 게<br>가장 빠릅니다.</h1>
+    <p class="lead">사진으로 고르고, 표로 확인하고, 재단까지 한 번에 — 소재 유통사를 위한 라이브러리형 구성 예시입니다.</p>
   </div>
-  <figure class="hphoto"><img src="/assets/img/mat-samples.webp" alt="소재 샘플 칩 연출 예시"><figcaption>SAMPLE CHIPS — 연출 예시</figcaption></figure>
+</section>
+
+<section id="lib"><div class="wrap">
+  <span class="eyebrow">LIBRARY</span>
+  <h2>취급 소재</h2>
+  <p class="sub">소재마다 실물 사진과 주 용도를 먼저 — 표는 그 다음입니다. (사진은 연출 예시)</p>
+  <div class="lib">
+    <figure class="tile" style="margin:0"><img src="/assets/img/mat-samples.webp" alt="아크릴 샘플 칩 연출 예시"><figcaption class="tx"><b>아크릴 ACRYL</b><span>사인 · 디스플레이 · 가공품</span></figcaption></figure>
+    <figure class="tile" style="margin:0"><img src="/assets/img/glass.webp" alt="투명 판재 연출 예시"><figcaption class="tx"><b>폴리카보네이트 PC</b><span>내충격 커버 · 설비 가드</span></figcaption></figure>
+    <figure class="tile" style="margin:0"><img src="/assets/img/mat-rack.webp" alt="판재 보관 랙 연출 예시"><figcaption class="tx"><b>알루미늄 복합판 ACP</b><span>외장 · 간판 · 내장 패널</span></figcaption></figure>
+  </div>
 </div></section>
 
-<section id="spec"><div class="wrap">
+<section id="spec" style="padding-top:0"><div class="wrap">
+  <span class="eyebrow">SPEC INDEX</span>
   <h2>소재별 규격표</h2>
-  <p class="sub">탭을 눌러 소재를 바꿔보세요. 실제 홈페이지에는 보유 재고 기준의 규격이 들어갑니다. 아래 수치는 구성 설명용 데모입니다.</p>
+  <p class="sub">탭을 눌러 소재를 바꿔보세요. 아래 수치는 구성 설명용 데모입니다.</p>
   <div class="tabs" role="tablist" aria-label="소재 선택">
     <button class="on" role="tab" id="tab-t1" aria-controls="t1" aria-selected="true" data-t="t1">아크릴</button>
     <button role="tab" id="tab-t2" aria-controls="t2" aria-selected="false" tabindex="-1" data-t="t2">폴리카보네이트</button>
@@ -115,18 +127,11 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:12px;color
   <p class="fine">표의 두께·규격·재고 구분은 카탈로그형 구성을 보여주는 가상 예시입니다.</p>
 </div></section>
 
-<section id="cut" style="padding-top:0"><div class="wrap cutgrid">
-  <figure class="cimg"><img src="/assets/img/mat-rack.webp" alt="판재 보관 랙 연출 예시"></figure>
-  <div>
-    <h2>판만 팔지 않습니다.</h2>
-    <p class="sub">재단과 부가 가공까지 한 번에 — 소재상 홈페이지에서 가장 많이 받는 질문을 미리 답하는 영역입니다.</p>
-    <div class="cuts">
-      <div class="cut"><i>01</i><b>정밀 재단</b><p>도면 치수 재단 · 최소 주문 기준 안내 (예시)</p></div>
-      <div class="cut"><i>02</i><b>모서리 · 홀 가공</b><p>라운드 · 면취 · 타공 연계 (예시)</p></div>
-      <div class="cut"><i>03</i><b>소량 묶음 출고</b><p>여러 규격 혼합 주문 — 1장부터 (예시)</p></div>
-    </div>
-  </div>
-</div></section>
+<div class="cutband" id="cut"><div class="wrap in">
+  <div class="cut"><i>01</i><b>정밀 재단</b><p>도면 치수 재단 · 최소 주문 기준 안내 (예시)</p></div>
+  <div class="cut"><i>02</i><b>모서리 · 홀 가공</b><p>라운드 · 면취 · 타공 연계 (예시)</p></div>
+  <div class="cut"><i>03</i><b>소량 묶음 출고</b><p>여러 규격 혼합 — 1장부터 (예시)</p></div>
+</div></div>
 
 <section class="ask" id="ask"><div class="wrap">
   <h2>찾는 규격이 표에 없다면</h2>

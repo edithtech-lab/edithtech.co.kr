@@ -1,93 +1,107 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>이디스서피스 — EDITH HOUSE 가상 브랜드 시안</title>
 <style>
-/* 아키타입: 공정 스토리형 (Railway 원리 — 스크롤 따라 공정 챕터, 세리프 제목, 숫자) */
-:root{--bg:#101014;--panel:#17171D;--line:#2A2A33;--ink:#EDEDF2;--mut:#8F8F9C;--vio:#A78BFA;--sans:'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif;--serif:Georgia,'Noto Serif KR',serif}
+/* 아키타입: 공정 스토리형 v3 — 컬러 에디토리얼. 챕터마다 화면 전체가 RAL 색으로 바뀐다 ("색은 번호로 말합니다"를 디자인으로) */
+:root{--ink:#17181A;--mut:#64676C;--line:#E4E2DC;--bg:#F6F5F1;--sans:'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif;--serif:Georgia,'Noto Serif KR',serif;--mono:Consolas,ui-monospace,monospace}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.65;word-break:keep-all}
+body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;word-break:keep-all}
 a{color:inherit;text-decoration:none}img{max-width:100%;display:block}button{font:inherit;cursor:pointer}
 .wrap{max-width:1020px;margin:0 auto;padding:0 24px}
-.notice{background:#0A0A0D;color:#9C9CA8;font-size:12px;padding:8px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
-.notice b{color:var(--vio)}
-header{position:sticky;top:0;z-index:40;background:rgba(16,16,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.notice{background:#17181A;color:#B9BBBF;font-size:12px;padding:8px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.notice b{color:#FF8A3D}
+header{position:sticky;top:0;z-index:40;background:rgba(246,245,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .hrow{display:flex;align-items:center;gap:20px;height:58px}
-.logo{font-weight:800;font-size:16px}.logo i{font-style:normal;color:var(--vio)}
+.logo{font-weight:800;font-size:16px}.logo i{font-style:normal;color:#E25513}
 nav{margin-left:auto;display:flex;gap:16px;font-size:13px;color:var(--mut)}
-.hcta{border:1px solid var(--vio);color:var(--vio);font-size:12.5px;font-weight:700;padding:8px 16px;border-radius:999px}
-.hero{padding:84px 0 56px;text-align:center}
-h1{font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.6vw,56px);letter-spacing:-.015em;line-height:1.2;margin:0 0 14px}
-.lead{color:var(--mut);font-size:15.5px;max-width:520px;margin:0 auto 26px}
-.cta a{display:inline-block;border-radius:999px;padding:12px 22px;font-size:13.5px;font-weight:700;margin:0 5px}
-.b1{background:var(--vio);color:#17102B}.b2{border:1px solid var(--line)}
-/* 공정 챕터 */
-.chapters{counter-reset:ch}
-.ch{border-top:1px solid var(--line);padding:64px 0}
-.cgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
-.ch:nth-child(even) .cgrid{direction:rtl}
-.ch:nth-child(even) .cgrid>*{direction:ltr}
-.ch .no{font-family:var(--serif);font-size:13px;color:var(--vio);letter-spacing:.12em}
-.ch h2{font-family:var(--serif);font-weight:600;font-size:clamp(22px,2.8vw,34px);margin:8px 0 10px;letter-spacing:-.01em}
-.ch p{color:var(--mut);font-size:14.5px;margin:0}
-.ch .pt{margin-top:14px;font-size:12.5px;color:var(--ink)}
-.ch .pt b{color:var(--vio);font-family:var(--serif)}
-.vis{border:1px solid var(--line);border-radius:14px;background:var(--panel);aspect-ratio:16/10;overflow:hidden;position:relative}
-.vis img{width:100%;height:100%;object-fit:cover;opacity:.88}
-.vis .tag{position:absolute;left:12px;bottom:12px;background:rgba(10,10,13,.8);font-size:11px;padding:4px 10px;border-radius:999px;color:var(--mut)}
-.vis.swatch{display:grid;grid-template-columns:repeat(4,1fr)}
-.vis.swatch i{display:block}
-/* 숫자 + 후기 */
-.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:56px 0;border-top:1px solid var(--line)}
-.nums div{text-align:center}
-.nums b{display:block;font-family:var(--serif);font-size:clamp(24px,3vw,36px);color:var(--vio)}
+.stamp{font-family:var(--mono);font-size:10px;letter-spacing:.14em;border:1px solid var(--ink);padding:5px 10px}
+/* 히어로 — 오렌지 도장 실사 */
+.hero{position:relative;min-height:62vh;display:grid;align-items:end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,24,26,.1),rgba(23,24,26,.78) 88%)}
+.hero .in{position:relative;z-index:1;padding:110px 0 50px;color:#fff}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.2em;font-weight:700;color:#FFC79E}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.6vw,56px);letter-spacing:-.01em;line-height:1.18;margin:10px 0 10px}
+.lead{font-size:15px;max-width:480px;margin:0;color:rgba(255,255,255,.88)}
+/* 컬러 챕터 — 풀블리드 밴드 */
+.ch{padding:72px 0;color:#fff}
+.ch .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.ch .no{font-family:var(--mono);font-size:12px;letter-spacing:.16em;opacity:.85}
+.ch .ral{font-family:var(--mono);font-size:clamp(40px,6vw,74px);font-weight:700;letter-spacing:-.03em;line-height:1;opacity:.28;display:block;margin-bottom:8px}
+.ch h2{font-family:var(--serif);font-weight:600;font-size:clamp(23px,3vw,36px);margin:6px 0 10px;letter-spacing:-.01em}
+.ch p{font-size:14.5px;margin:0;opacity:.88;max-width:420px}
+.ch .pt{margin-top:14px;font-size:12.5px;border-top:1px solid rgba(255,255,255,.3);padding-top:10px;display:inline-block}
+.ch .pt b{font-family:var(--serif)}
+.ch .vis{border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.ch .vis img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.ch .tag{display:inline-block;background:rgba(0,0,0,.35);font-size:11px;padding:4px 10px;border-radius:999px;margin-top:10px}
+.c1{background:#2E567E}   /* RAL 5010 느낌 — 입고 */
+.c2{background:#3E4347}   /* RAL 7016 — 전처리 */
+.c3{background:#D4581A}   /* RAL 2004 — 도장 */
+.c4{background:#ECEAE3;color:var(--ink)}  /* RAL 9002 — 검사 (밝은 챕터) */
+.c4 .pt{border-top-color:rgba(23,24,26,.25)}
+.c4 p{color:var(--mut);opacity:1}
+.c5{background:#2F5244}   /* RAL 6005 — 출하 */
+/* 기록 + 후기 */
+section.light{padding:64px 0}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.nums div{text-align:center;border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff}
+.nums b{display:block;font-family:var(--serif);font-size:clamp(23px,2.8vw,33px);color:#D4581A}
 .nums span{font-size:12px;color:var(--mut)}
-.quote{border-top:1px solid var(--line);padding:56px 0;text-align:center}
+.quote{text-align:center;padding:26px 0 0}
 .quote p{font-family:var(--serif);font-size:clamp(17px,2.2vw,23px);line-height:1.6;max-width:640px;margin:0 auto 10px}
 .quote span{font-size:12.5px;color:var(--mut)}
-footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:12px;color:var(--mut)}
 .fine{font-size:11.5px;color:var(--mut)}
-@media(max-width:820px){.cgrid{grid-template-columns:1fr!important}.nums{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:12px;color:var(--mut)}
+@media(max-width:820px){.ch .cgrid{grid-template-columns:1fr}.nums{grid-template-columns:1fr}nav{display:none}.hero{min-height:50vh}}
 </style></head>
 <body>
 <div class="notice"><span>EDITH HOUSE 제작 시안 · <b>이디스서피스는 가상 브랜드입니다.</b></span><span>공정·수치·후기는 설명용 예시 / 실제 주문 불가</span></div>
-<header><div class="wrap hrow"><span class="logo">EDITH<i>SURFACE</i></span><nav><a href="#story">공정 이야기</a><a href="#num">기록</a><a href="#ask">의뢰 문의</a></nav><a class="hcta" href="#ask">공정 상담 체험</a></div></header>
+<header><div class="wrap hrow"><span class="logo">EDITH <i>SURFACE</i></span><nav><a href="#story">공정 이야기</a><a href="#num">기록</a><a href="#ask">의뢰 문의</a></nav><span class="stamp">COLOR STORY — DEMO</span></div></header>
 
-<section class="hero"><div class="wrap">
-  <h1>표면은, 마지막 공정이<br>아니라 첫인상입니다.</h1>
-  <p class="lead">분체도장 · 아노다이징 가상 브랜드 시안 — 입고부터 출하까지, 공정을 챕터처럼 따라가는 구성 예시입니다.</p>
-  <div class="cta"><a class="b1" href="#story">공정 따라가기</a><a class="b2" href="#ask">의뢰 문의 체험</a></div>
-</div></section>
+<section class="hero" style="padding:0">
+  <img src="/assets/img/surf-orange.webp" alt="분체도장 완료 부품 연출 예시">
+  <div class="wrap in">
+    <span class="kick">POWDER COATING &amp; ANODIZING — 가상 브랜드 시안</span>
+    <h1>표면은, 마지막 공정이<br>아니라 첫인상입니다.</h1>
+    <p class="lead">입고부터 출하까지 — 챕터마다 색이 바뀌는 공정 스토리형 구성 예시입니다. 색 번호(RAL)는 연출용 표기입니다.</p>
+  </div>
+</section>
 
-<div class="chapters wrap" id="story">
-  <section class="ch"><div class="cgrid">
-    <div><span class="no">CHAPTER 01</span><h2>입고 — 상태를 기록하고</h2><p>들어온 소재의 표면 상태와 유분·녹 여부를 사진으로 남깁니다. 시작점이 기록돼야 결과를 설명할 수 있습니다.</p><div class="pt"><b>남는 것</b> — 입고 검수 사진</div></div>
+<div id="story">
+  <section class="ch c1"><div class="wrap cgrid">
+    <div><span class="no">CHAPTER 01 — 입고</span><span class="ral">RAL 5010</span><h2>상태를 기록하고</h2><p>들어온 소재의 표면 상태와 유분·녹 여부를 사진으로 남깁니다. 시작점이 기록돼야 결과를 설명할 수 있습니다.</p><span class="pt"><b>남는 것</b> — 입고 검수 사진</span></div>
     <div class="vis"><img src="/assets/img/fab-parts.webp" alt="입고된 금속 부품 연출 예시"><span class="tag">연출 예시</span></div>
   </div></section>
-  <section class="ch"><div class="cgrid">
-    <div><span class="no">CHAPTER 02</span><h2>전처리 — 보이지 않는 반이 여기서</h2><p>탈지와 블라스팅으로 도막이 붙을 바탕을 만듭니다. 전처리 조건은 소재별 표로 공개하는 구성입니다.</p><div class="pt"><b>남는 것</b> — 전처리 조건표</div></div>
+
+  <section class="ch c2"><div class="wrap cgrid">
+    <div><span class="no">CHAPTER 02 — 전처리</span><span class="ral">RAL 7016</span><h2>보이지 않는 반이 여기서</h2><p>탈지와 블라스팅으로 도막이 붙을 바탕을 만듭니다. 전처리 조건은 소재별 표로 공개하는 구성입니다.</p><span class="pt"><b>남는 것</b> — 전처리 조건표</span></div>
     <div class="vis"><img src="/assets/img/dust.webp" alt="전처리 설비 예시"><span class="tag">연출 예시</span></div>
   </div></section>
-  <section class="ch"><div class="cgrid">
-    <div><span class="no">CHAPTER 03</span><h2>도장 — 색은 번호로 말합니다</h2><p>RAL 번호와 도막 두께 기준을 함께 적습니다. "비슷한 색"이 아니라 같은 색이 다시 나오게.</p><div class="pt"><b>남는 것</b> — 색상·도막 사양서</div></div>
+
+  <section class="ch c3"><div class="wrap cgrid">
+    <div><span class="no">CHAPTER 03 — 도장</span><span class="ral">RAL 2004</span><h2>색은 번호로 말합니다</h2><p>RAL 번호와 도막 두께 기준을 함께 적습니다. "비슷한 색"이 아니라, 같은 색이 다시 나오게.</p><span class="pt"><b>남는 것</b> — 색상·도막 사양서</span></div>
     <div class="vis"><img src="/assets/img/surface-coat.webp" alt="분체도장 작업 장면 연출 예시"><span class="tag">연출 예시</span></div>
   </div></section>
-  <section class="ch"><div class="cgrid">
-    <div><span class="no">CHAPTER 04</span><h2>검사 — 수치로 통과를 증명</h2><p>도막 두께와 부착력을 측정해 성적서로 남깁니다. 출하 전 사진과 함께 전달하는 흐름입니다.</p><div class="pt"><b>남는 것</b> — 검사 성적서 (데모)</div></div>
-    <div class="vis"><img src="/assets/img/n1-panel.webp" alt="측정 장비 예시"><span class="tag">연출 예시</span></div>
+
+  <section class="ch c4"><div class="wrap cgrid">
+    <div><span class="no">CHAPTER 04 — 검사</span><span class="ral">RAL 9002</span><h2>수치로 통과를 증명</h2><p>도막 두께와 부착력을 측정해 성적서로 남깁니다. 출하 전 사진과 함께 전달하는 흐름입니다.</p><span class="pt"><b>남는 것</b> — 검사 성적서 (데모)</span></div>
+    <div class="vis"><img src="/assets/img/check-thermal.webp" alt="측정 점검 장면 연출 예시"><span class="tag" style="background:rgba(23,24,26,.6);color:#fff">연출 예시</span></div>
   </div></section>
-  <section class="ch"><div class="cgrid">
-    <div><span class="no">CHAPTER 05</span><h2>출하 — 기록과 함께 떠납니다</h2><p>포장 기준과 납품 사진까지. 다음 주문 때 같은 품질을 다시 꺼낼 수 있도록 이력이 쌓입니다.</p><div class="pt"><b>남는 것</b> — 출하 이력</div></div>
-    <div class="vis"><img src="/assets/img/window.webp" alt="출하 장면 예시"><span class="tag">연출 예시</span></div>
+
+  <section class="ch c5"><div class="wrap cgrid">
+    <div><span class="no">CHAPTER 05 — 출하</span><span class="ral">RAL 6005</span><h2>기록과 함께 떠납니다</h2><p>포장 기준과 납품 사진까지. 다음 주문 때 같은 품질을 다시 꺼낼 수 있도록 이력이 쌓입니다.</p><span class="pt"><b>남는 것</b> — 출하 이력</span></div>
+    <div class="vis"><img src="/assets/img/surf-orange.webp" alt="도장 완료 부품 출하 대기 연출 예시"><span class="tag">연출 예시</span></div>
   </div></section>
 </div>
 
-<div class="wrap">
-  <div class="nums" id="num" aria-label="데모 수치"><div><b>5단계</b><span>기록이 남는 공정</span></div><div><b>±5µm</b><span>도막 관리 기준 (데모)</span></div><div><b>100%</b><span>출하 전 사진 전달 (구성 예시)</span></div></div>
+<section class="light" id="num"><div class="wrap">
+  <div class="nums" aria-label="데모 수치"><div><b>5단계</b><span>기록이 남는 공정</span></div><div><b>±5µm</b><span>도막 관리 기준 (데모)</span></div><div><b>100%</b><span>출하 전 사진 전달 (구성 예시)</span></div></div>
   <div class="quote"><p>"색 번호랑 성적서가 같이 와서, 다음 발주 때 설명할 게 없었어요."</p><span>가상 고객 후기 — 구성 설명용 예시입니다</span></div>
-</div>
+</div></section>
 
-<section class="wrap" id="ask" style="padding:56px 24px;text-align:center;border-top:1px solid var(--line)">
-  <h2 style="font-family:var(--serif);font-weight:600">어떤 표면이 필요하세요?</h2>
+<section class="light" id="ask" style="padding-top:0;text-align:center"><div class="wrap">
+  <h2 style="font-family:var(--serif);font-weight:600;margin:0">어떤 표면이 필요하세요?</h2>
   <p class="fine" style="margin-top:10px">이 화면은 EDITH HOUSE가 제작한 가상 기업 시안입니다. 실제 접수·전송은 하지 않습니다.</p>
-</section>
+</div></section>
 
 <footer><div class="wrap">EDITH HOUSE · 가상 브랜드 홈페이지 시안 — 실제 공정 역량·수치·사업자 정보가 아닙니다.</div></footer>
 </body></html>
