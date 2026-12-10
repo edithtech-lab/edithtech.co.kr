@@ -1,0 +1,66 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>이디스크래프트 — EDITH HOUSE 가상 브랜드 시안</title>
+<style>
+/* 아키타입: 1인 공방형 (danielsun 원리 — 세리프 인사, 상단 글로우, 사례 카드, 따뜻한 톤) */
+:root{--bg:#FDFCF8;--ink:#23211C;--mut:#6A665C;--line:#E7E4DA;--amber:#E8A23D;--sans:'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif;--serif:Georgia,'Noto Serif KR',serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.65;word-break:keep-all}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}button{font:inherit;cursor:pointer}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+.notice{background:#23211C;color:#CFCBC0;font-size:12px;padding:8px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.notice b{color:#F3D9AC}
+.hero{position:relative;padding:96px 0 64px;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:'';position:absolute;top:-220px;left:50%;transform:translateX(-50%);width:760px;height:430px;background:radial-gradient(ellipse at center,rgba(232,162,61,.4),transparent 65%);pointer-events:none}
+.hero .in{position:relative}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(28px,4vw,46px);letter-spacing:-.01em;line-height:1.35;margin:0 0 16px;max-width:720px}
+.lead{color:var(--mut);font-size:15px;max-width:520px;margin:0 0 24px}
+.b1{display:inline-block;background:#23211C;color:#fff;border-radius:999px;padding:12px 24px;font-weight:700;font-size:13.5px}
+.cred{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+/* 사례 카드 */
+section{padding:64px 0}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(21px,2.6vw,30px);margin:0 0 20px}
+.works{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.wk{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.wk img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.wk .tx{padding:16px 18px}
+.wk b{font-size:14.5px}
+.wk p{font-size:12.5px;color:var(--mut);margin:5px 0 0}
+/* 서비스 4 */
+.svcs{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;counter-reset:s}
+.svc{border-top:1px solid var(--line);padding:16px 2px;display:flex;gap:14px;align-items:baseline;font-size:15.5px;font-weight:600}
+.svc::before{counter-increment:s;content:"0" counter(s);font-family:var(--serif);font-size:12px;color:var(--amber)}
+.svc span{display:block;font-size:12.5px;color:var(--mut);font-weight:400;margin-top:2px}
+.fine{font-size:11.5px;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:24px 0 42px;font-size:12px;color:var(--mut)}
+@media(max-width:720px){.works,.svcs{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div class="notice"><span>EDITH HOUSE 제작 시안 · <b>이디스크래프트는 가상 브랜드입니다.</b></span><span>인물·사례는 설명용 예시 / 실제 주문 불가</span></div>
+
+<section class="hero"><div class="wrap in">
+  <h1>안녕하세요. 알루미늄을 깎아<br>시제품을 만드는 1인 공방,<br>이디스크래프트입니다.</h1>
+  <p class="lead">혼자 하지만, 그래서 처음 상담한 사람이 끝까지 만듭니다. 1인 제조·공방을 위한 홈페이지 구성 예시입니다.</p>
+  <a class="b1" href="#ask">제작 이야기 나누기 체험</a>
+  <div class="cred">시제품 CNC 가공 · 소량 제작 · 설계 상담 — 경력·수치는 가상 예시</div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>최근에 만든 것들</h2>
+  <div class="works">
+    <div class="wk"><img src="/assets/img/cnc.webp" alt="가공 사례 연출 예시"><div class="tx"><b>로봇 그리퍼 시제품 — 3차 수정까지</b><p>설계 변경마다 하루 안에 재가공 (사례 예시)</p></div></div>
+    <div class="wk"><img src="/assets/img/n1-ports.webp" alt="부품 사례 연출 예시"><div class="tx"><b>카메라 마운트 50개 소량 생산</b><p>아노다이징까지 묶어서 진행 (사례 예시)</p></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>이런 일을 합니다</h2>
+  <div class="svcs">
+    <div class="svc">시제품 가공<span>도면 1장, 1개부터</span></div>
+    <div class="svc">소량 생산<span>10–100개 반복 주문</span></div>
+    <div class="svc">설계 상담<span>가공 되는 도면으로 다듬기</span></div>
+    <div class="svc">마감 연계<span>아노다이징·도장 외주 묶음</span></div>
+  </div>
+  <p class="fine" id="ask" style="margin-top:26px">이 화면은 EDITH HOUSE가 제작한 가상 기업 시안입니다. 실제 접수·전송은 하지 않습니다.</p>
+</div></section>
+
+<footer><div class="wrap">EDITH HOUSE · 가상 브랜드 홈페이지 시안 — 실제 인물·실적·사업자 정보가 아닙니다.</div></footer>
+</body></html>

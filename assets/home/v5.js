@@ -8,6 +8,12 @@ const brands = {
   instruments: '이디스계측',
   mobility: '이디스모빌리티',
   automation: '이디스오토메이션',
+  sheet: '이디스시트',
+  surface: '이디스서피스',
+  fab: '이디스팹',
+  check: '이디스체크',
+  care: '이디스케어',
+  craft: '이디스크래프트',
 };
 const steps = [...document.querySelectorAll('.demo-step')];
 function selectStep(panelId, moveFocus = false) {
