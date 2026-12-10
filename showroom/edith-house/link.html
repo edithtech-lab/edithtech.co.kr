@@ -3,6 +3,7 @@
 /* 아키타입: 실시간 응대형 (vox.ai 리듬 — 다크 라운드 히어로 카드 + 흰 본문 + UI 목업 주인공) */
 :root{--bg:#FFFFFF;--ink:#17191C;--mut:#60646B;--line:#E8E8E4;--card:#141518;--cink:#F2F2EF;--cmut:#9DA0A8;--grn:#1FB873;--teal:#2BB8C4;--gray:#A0A4AB;--sans:'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif;--serif:Georgia,'Noto Serif KR',serif;--mono:Consolas,ui-monospace,monospace}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
+[hidden]{display:none!important}
 body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;word-break:keep-all}
 a{color:inherit;text-decoration:none}img{max-width:100%;display:block}button{font:inherit;cursor:pointer}
 .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
@@ -46,7 +47,11 @@ h2{font-size:clamp(24px,3vw,38px);letter-spacing:-.025em;line-height:1.25;margin
 .kpi b em{font-style:normal;color:var(--grn)}
 .kpi span{font-size:12px;color:var(--mut)}
 .kpi .vf{font-family:var(--mono);font-size:10px;color:var(--gray);display:block;margin-top:4px}
-.chat{background:#F7F7F4;border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:10px;min-height:360px;align-content:start}
+/* 폰 프레임 */
+.phone{background:#0F1012;border-radius:34px;padding:12px;box-shadow:0 28px 64px rgba(10,12,14,.28)}
+.phone .pbar{display:flex;justify-content:center;padding:6px 0 10px}
+.phone .pbar i{width:72px;height:6px;border-radius:999px;background:#2A2C30}
+.chat{background:#F7F7F4;border-radius:24px;padding:20px;display:grid;gap:10px;min-height:360px;align-content:start}
 .chead{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mut);margin-bottom:4px}
 .chead button{border:1px solid var(--line);background:#fff;border-radius:999px;font-size:11px;padding:4px 10px}
 .msg{max-width:86%;border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.55;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
@@ -56,8 +61,16 @@ h2{font-size:clamp(24px,3vw,38px);letter-spacing:-.025em;line-height:1.25;margin
 .msg.sys{background:transparent;border:1px dashed #C9CCC6;color:var(--mut);font-family:var(--mono);font-size:11.5px;justify-self:center;max-width:100%}
 .msg.chip{background:rgba(31,184,115,.12);color:#0E7A4C;font-weight:700;justify-self:center;border:0}
 /* 04 주문 추적 */
-.order{background:#F7F7F4;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.ochips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.order{background:#F7F7F4;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+.order .sub{margin-left:auto;margin-right:auto}
+.order .tl,.order .cert{text-align:left}
+.orb-live{width:150px;height:150px;border-radius:50%;margin:8px auto 30px;position:relative;
+ background:radial-gradient(circle at 32% 30%,#C8F8E0 0%,#3ED598 30%,#149066 58%,#0B3A2A 100%);
+ box-shadow:0 0 70px rgba(31,184,115,.5),inset -20px -26px 54px rgba(6,25,18,.55);
+ animation:orbFloat 5s ease-in-out infinite}
+.orb-live::after{content:'';position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,rgba(43,184,196,.28),transparent 65%);z-index:0}
+@keyframes orbFloat{50%{transform:translateY(-9px)}}
+.ochips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:26px}
 .ochips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600}
 .ochips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .tl{display:grid;gap:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
@@ -103,8 +116,13 @@ h2{font-size:clamp(24px,3vw,38px);letter-spacing:-.025em;line-height:1.25;margin
 .omni div{border:1px solid var(--line);border-radius:12px;padding:16px 8px;font-size:12.5px;font-weight:600}
 .omni div span{display:block;font-family:var(--mono);font-size:10px;color:var(--mut);margin-top:4px}
 .omni-to{margin:14px auto 0;text-align:center;font-family:var(--mono);font-size:11.5px;color:var(--grn)}
-/* 07 대시보드 */
-.dash{background:var(--card);border-radius:22px;color:var(--cink);padding:26px}
+/* 07 대시보드 — 브라우저(모니터) 프레임 */
+.browser{border-radius:16px;overflow:hidden;border:1px solid #26282D;box-shadow:0 34px 80px rgba(10,12,14,.38)}
+.bbar{display:flex;align-items:center;gap:7px;background:#1C1E22;padding:11px 14px;border-bottom:1px solid #26282D}
+.bbar i{width:10px;height:10px;border-radius:50%}
+.bbar i:nth-child(1){background:#E5604C}.bbar i:nth-child(2){background:#E2B33C}.bbar i:nth-child(3){background:#58B368}
+.bbar span{margin-left:8px;font-family:var(--mono);font-size:10.5px;color:#7A7E86;background:#26282D;border-radius:6px;padding:4px 14px}
+.dash{background:var(--card);color:var(--cink);padding:26px}
 .dhead{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--cmut);margin-bottom:18px}
 .dhead b{color:var(--cink)}
 .live{display:inline-flex;align-items:center;gap:6px}
@@ -127,12 +145,16 @@ h2{font-size:clamp(24px,3vw,38px);letter-spacing:-.025em;line-height:1.25;margin
 .f3 i{font-family:var(--mono);font-style:normal;font-size:10.5px;color:var(--grn);letter-spacing:.12em}
 .f3 b{display:block;font-size:15.5px;margin:6px 0 4px}
 .f3 p{font-size:12.5px;color:var(--mut);margin:0}
-/* 08 품질·보안 */
+/* 08 품질·보안 — 그라데이션 패널 */
+.secpanel{background:radial-gradient(130% 150% at 82% -10%,#17594A 0%,#0F3A33 42%,#0B1713 100%);border-radius:26px;padding:50px 42px;color:#E9F2EC}
+.secpanel .eyebrow{color:#5EE2A8}
+.secpanel h2{color:#fff}
+.secpanel .sub{color:#9FBCAD}
 .sec4{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.s4{border:1px solid var(--line);border-radius:16px;padding:22px}
-.s4 i{font-family:var(--mono);font-style:normal;font-size:10.5px;letter-spacing:.14em;color:var(--grn)}
-.s4 b{display:block;font-size:16px;margin:8px 0 6px}
-.s4 p{font-size:13px;color:var(--mut);margin:0}
+.s4{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);border-radius:16px;padding:22px;backdrop-filter:blur(4px)}
+.s4 i{font-family:var(--mono);font-style:normal;font-size:10.5px;letter-spacing:.14em;color:#5EE2A8}
+.s4 b{display:block;font-size:16px;margin:8px 0 6px;color:#fff}
+.s4 p{font-size:13px;color:#9FBCAD;margin:0}
 /* 09 카운터 */
 .count{text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .count b{font-family:var(--mono);font-size:clamp(44px,8vw,86px);letter-spacing:-.03em;display:block}
@@ -156,7 +178,7 @@ details p{font-size:13.5px;color:var(--mut);margin:0 0 16px}
 footer{padding:28px 0 90px;font-size:12px;color:var(--mut);border-top:1px solid var(--line)}
 .float{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:50;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:13px 24px;font-size:13.5px;font-weight:700;box-shadow:0 12px 32px rgba(10,12,14,.3)}
 @media(max-width:900px){.ovgrid,.ft,.sec4,.dlow{grid-template-columns:1fr}.hl,.flow3{grid-template-columns:1fr}.dgrid,.omni{grid-template-columns:1fr 1fr}.posts{grid-template-columns:1fr 1fr}nav{display:none}.step{grid-template-columns:32px 1fr auto}.step img{display:none}}
-@media(prefers-reduced-motion:reduce){.hero svg.tp path{animation:none;stroke-dashoffset:0}.mrow{animation:none}.live i{animation:none}.msg{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.hero svg.tp path{animation:none;stroke-dashoffset:0}.mrow{animation:none}.live i{animation:none}.msg{opacity:1;transform:none}.orb-live{animation:none}}
 </style></head>
 <body>
 <div class="notice"><span>EDITH HOUSE 제작 시안 · <b>이디스링크는 가상 브랜드입니다.</b></span><span>수치·주문·대화는 전부 가상 예시 / 실제 주문 불가</span></div>
@@ -195,6 +217,7 @@ footer{padding:28px 0 90px;font-size:12px;color:var(--mut);border-top:1px solid 
       <div class="kpi"><b><em>1</em>개부터</b><span>최소 주문 — 시제품부터 양산까지 같은 창구</span><span class="vf">구성 예시</span></div>
       <div class="kpi"><b><em>120만</em> 개+</b><span>누적 납품 — 정밀 부품 출하 수</span><span class="vf">가상 수치</span></div>
     </div>
+    <div class="phone"><div class="pbar"><i></i></div>
     <div class="chat" id="chat" aria-label="견적 대화 예시 (가상)">
       <div class="chead"><span>견적 대화 — 가상 시나리오</span><button id="chat-toggle" aria-pressed="false">일시정지</button></div>
       <div class="msg buyer">안녕하세요, SUS304 2t 브래킷 300개 견적 가능할까요?</div>
@@ -206,6 +229,7 @@ footer{padding:28px 0 90px;font-size:12px;color:var(--mut);border-top:1px solid 
       <div class="msg us">다음 주 목요일 출하 가능합니다. 견적서는 오늘 오후 4시 전에 보내드릴게요.</div>
       <div class="msg chip">✓ 견적 회신 3시간 12분 (가상)</div>
     </div>
+    </div>
   </div>
 </div></section>
 
@@ -214,6 +238,7 @@ footer{padding:28px 0 90px;font-size:12px;color:var(--mut);border-top:1px solid 
   <span class="eyebrow">TRY LIVE ORDER</span>
   <h2>주문이 지금 어디쯤인지,<br>직접 확인해 보세요.</h2>
   <p class="sub">실제 발주처가 보는 추적 화면을 샘플 주문으로 체험합니다. 입력 없이 클릭 한 번이면 됩니다.</p>
+  <div class="orb-live" aria-hidden="true"></div>
   <div class="ochips" role="group" aria-label="샘플 주문 선택">
     <button class="on" data-o="0">알루미늄 하우징 50개</button>
     <button data-o="1">SUS 브래킷 300개</button>
@@ -300,6 +325,7 @@ footer{padding:28px 0 90px;font-size:12px;color:var(--mut);border-top:1px solid 
     <div class="f3"><i>02 생산</i><b>일정 확정 · 공정 진행</b><p>중간 사진과 단계별 시각 기록</p></div>
     <div class="f3"><i>03 출하</i><b>검사 성적서 · 납품</b><p>성적서 PDF, 같은 조건 재주문</p></div>
   </div>
+  <div class="browser"><div class="bbar"><i></i><i></i><i></i><span>link.edithhouse.demo — 생산 현황 (가상)</span></div>
   <div class="dash" aria-label="생산 현황판 목업 (가상 데이터)">
     <div class="dhead"><b>이번 주 생산 현황</b><span class="live"><i></i>가동 중 — 데모</span></div>
     <div class="dgrid">
@@ -318,10 +344,11 @@ footer{padding:28px 0 90px;font-size:12px;color:var(--mut);border-top:1px solid 
       </div>
     </div>
   </div>
+  </div>
 </div></section>
 
 <!-- 08 품질·보안 -->
-<section id="sec" style="padding-top:0"><div class="wrap">
+<section id="sec" style="padding-top:0"><div class="wrap"><div class="secpanel">
   <span class="eyebrow">QUALITY &amp; SECURITY</span>
   <h2>도면과 거래 정보를 다루는<br>기준까지.</h2>
   <p class="sub">위탁 생산에서는 정밀도만큼이나, 도면이 어디에 남고 누가 보는지가 중요합니다.</p>
@@ -331,7 +358,7 @@ footer{padding:28px 0 90px;font-size:12px;color:var(--mut);border-top:1px solid 
     <div class="s4"><i>03 TRACEABILITY</i><b>로트 추적</b><p>주문별 로트 번호, 자재 성적서, 검사 성적서 제공.</p></div>
     <div class="s4"><i>04 SUPPLY</i><b>공급 안정성</b><p>긴급 주문 대응, 핵심 설비 이중화, 협력 공장 네트워크 (구성 예시).</p></div>
   </div>
-</div></section>
+</div></div></section>
 
 <!-- 09 카운터 -->
 <section class="count"><div class="wrap">
