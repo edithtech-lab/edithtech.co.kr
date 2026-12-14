@@ -60,7 +60,8 @@ function head({ title, desc, url, ogImage, jsonld, styles = ['/assets/css/site.c
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE.domain}${ogImage || '/assets/og.jpg'}">
-<meta name="theme-color" content="${themeColor}">
+${url === SITE.domain + '/' ? `<meta name="naver-site-verification" content="f3e77496b6d4878d7409f799a75ee908a3a78bed">
+<meta name="google-site-verification" content="RKV19GT6FP85DFosy2Nn3CMXGpQz2xvxdB-CUII6pWw">\n` : ''}<meta name="theme-color" content="${themeColor}">
 <link rel="icon" href="${favicon}">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 ${styles.map((src) => `<link rel="stylesheet" href="${src}">`).join('\n')}
@@ -173,19 +174,19 @@ const hoverVideoJs = `
 // ---------- Home ----------
 function buildHome() {
   const pageHead = head({
-    title: 'EDITH HOUSE — 제품과 기술이 보이는 제조업 홈페이지',
+    title: '제조업 홈페이지 제작 · 안양 웹에이전시 | 이디스하우스 EDITH HOUSE',
     desc: '제품·가공 조건·제작 사례부터 네이버·구글 검색과 AI 답변 대응, 견적 문의 동선까지. 안양 국제유통단지의 제조업 홈페이지 제작 전문 이디스하우스입니다.',
     url: SITE.domain + '/',
     themeColor: '#141615',
     styles: ['styles.css', 'v5.css', 'linear.css?v=pv1', 'motion.css?v=mo6'].map((name) => '/assets/home/' + name),
-    scripts: ['app.js?v=ba3', 'v5.js', 'motion.js?v=ba2'].map((name) => '/assets/home/' + name),
+    scripts: ['app.js?v=contact2', 'v5.js', 'motion.js?v=ba2'].map((name) => '/assets/home/' + name),
     jsonld: {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'ProfessionalService', '@id': SITE.domain + '/#org',
-          name: SITE.corp, alternateName: ['이디스하우스', 'EDITH HOUSE'], url: SITE.domain + '/',
-          email: SITE.email, telephone: '+82-10-2541-1858', taxID: SITE.bizNo,
+          name: SITE.brandKo, legalName: SITE.corp, alternateName: SITE.brandEn, url: SITE.domain + '/',
+          email: SITE.email, telephone: '+82-10-2541-1858', taxID: SITE.bizNo, openingHours: 'Mo-Fr 09:00-18:00',
           description: '제조업 전문 홈페이지 제작. 제품·가공 조건·설비·제작 사례를 발주처가 확인할 수 있게 정리하고, 네이버·구글 검색과 AI 답변(AEO) 대응까지 설계합니다.',
           address: { '@type': 'PostalAddress', streetAddress: '엘에스로 92, 20동 234,235호 (호계동, 국제유통단지)', addressLocality: '안양시 동안구', addressRegion: '경기도', addressCountry: 'KR' },
           areaServed: ['안양시', '군포시', '의왕시', '수원시', '화성시', '수도권'],
@@ -204,7 +205,7 @@ function buildHome() {
           '@type': 'FAQPage',
           mainEntity: [
             { '@type': 'Question', name: '제품 사진이나 소개 자료가 부족해도 되나요?', acceptedAnswer: { '@type': 'Answer', text: '보유 중인 사진·제품 목록·소개서를 먼저 확인합니다. 기존 사진의 배경 정리와 색감 보정, 인터뷰를 통한 설명 정리를 함께 검토하며, 편집 장수와 추가 촬영 등은 견적 단계에서 범위를 안내합니다.' } },
-            { '@type': 'Question', name: 'ChatGPT·Gemini·Claude에 꼭 나오게 해주나요?', acceptedAnswer: { '@type': 'Answer', text: 'AI에는 업체를 등록하는 곳이 없습니다. AI는 답할 때 웹을 검색해 색인된 페이지를 읽고 질문에 가장 잘 맞는 내용을 인용합니다. 그래서 발주처 질문에 답이 되도록 품목·조건·사례 페이지를 정리하고, 검색 로봇이 읽을 수 있게 색인 상태를 점검하고, 실제 질문으로 회사명 언급과 출처 연결을 확인해 기록합니다. 특정 노출이나 순위는 보장하지 않으며, 오픈 시점과 60일 후의 답변을 나란히 기록해 보여드립니다.' } },
+            { '@type': 'Question', name: 'ChatGPT·Gemini·Claude에 꼭 나오게 해주나요?', acceptedAnswer: { '@type': 'Answer', text: 'AI에는 업체를 등록하는 곳이 없습니다. 웹 검색을 사용하는 AI 답변에는 공개된 웹페이지가 출처로 표시될 수 있습니다. 그래서 발주처 질문에 답이 되도록 품목·조건·사례 페이지를 정리하고, 검색 로봇이 읽을 수 있게 색인 상태를 점검하고, 실제 질문으로 회사명 언급과 출처 연결을 확인해 기록합니다. 특정 노출이나 순위는 보장하지 않으며, 오픈 시점과 60일 후의 답변을 나란히 기록해 보여드립니다.' } },
             { '@type': 'Question', name: 'AEO·GEO는 무엇인가요?', acceptedAnswer: { '@type': 'Answer', text: '검색 결과에 오르도록 사이트를 다듬는 일이 SEO라면, AEO·GEO는 AI의 답변에 참고되도록 준비하는 작업입니다. 어딘가에 신청하는 등록 절차가 아니라 AI가 읽어 가는 원천인 검색 색인과 공개 페이지를 잘 만들어 두는 일입니다.' } },
             { '@type': 'Question', name: '제작비와 기간은 어떻게 정하나요?', acceptedAnswer: { '@type': 'Answer', text: '필요한 페이지 수, 기능, 검색설계 범위와 보유 자료를 확인한 뒤 견적을 안내합니다. 제작 일정과 수정·인계 조건은 계약 전에 함께 정합니다.' } },
             { '@type': 'Question', name: '기존 홈페이지를 일부만 고칠 수도 있나요?', acceptedAnswer: { '@type': 'Answer', text: '현재 사이트의 기술 환경과 수정 권한을 확인한 뒤 판단합니다. 활용할 수 있는 주소와 콘텐츠는 유지하고 필요한 부분부터 개선하는 범위를 검토합니다.' } },
@@ -574,7 +575,7 @@ ${foot()}
 // ---------- Contact ----------
 function buildContact() {
   const html = `${head({
-    title: `Contact — ${SITE.brandKo}`,
+    title: `제조업 홈페이지 제작 상담 · 연락처 — ${SITE.brandKo}`,
     desc: '프로젝트 문의 — ' + SITE.description,
     url: SITE.domain + '/contact.html',
     jsonld: { '@context': 'https://schema.org', '@type': 'ContactPage', name: '이디스하우스 문의', url: SITE.domain + '/contact.html', about: { '@id': SITE.domain + '/#org' } },
@@ -582,12 +583,12 @@ function buildContact() {
 ${nav('contact')}
 <main><div class="wn">
   <div class="prose">
-    <h1>프로젝트를 이야기해 주세요.</h1>
-    <p class="lead">어떤 사이트가 필요하신지 알려주세요. 접수한 내용은 회신 이메일로 답변드립니다.</p>
+    <h1>홈페이지 제작 상담</h1>
+    <p class="lead">제품 목록이나 기존 홈페이지 주소를 보내주시면 제작 범위와 견적을 안내합니다. 전화 상담은 평일 09:00–18:00에 가능합니다.</p>
 
     <p><a class="btn-lime" href="/#contact">온라인 상담 접수</a></p>
 
-    <h2>Contact</h2>
+    <h2>연락처와 사업자 정보</h2>
     <div class="contact-rows">
       <div class="contact-row"><div class="k">Phone</div><div><a href="tel:010-2541-1858">010-2541-1858</a></div></div>
       <div class="contact-row"><div class="k">Email</div><div><a href="mailto:${SITE.email}">${SITE.email}</a></div></div>
@@ -623,7 +624,7 @@ ${nav('insights')}
 <main><div class="wn">
   <div class="prose">
     <h1>발주 전에 읽어두면<br>좋은 이야기.</h1>
-    <p class="lead">공차, 소재, 도면 — 구매 담당자가 검색창과 AI에 묻는 질문에 먼저 답해 둡니다. 궁금한 주제가 있으면 문의로 알려주세요. 다음 글이 됩니다.</p>
+    <p class="lead">제조업 홈페이지 제작비부터 소재와 도면까지, 발주 담당자가 자주 묻는 질문을 정리합니다.</p>
     <div class="ins-grid">${list}</div>
   </div>
 </div></main>
@@ -661,9 +662,9 @@ ${nav('insights')}
   <article class="prose">
     <div class="ins-date">기술노트 · ${p.date}</div>
     <h1>${p.title}</h1>
-    ${p.body}
+    ${p.body.trim()}
     <div class="ins-cta">
-      <div><b>이런 내용이 홈페이지에 정리돼 있으면, AI도 사장님 회사를 인용합니다.</b><br>제조업 홈페이지 제작과 검색·AI 답변 대응을 함께 설계합니다.</div>
+      <div><b>거래처가 자주 묻는 질문을 홈페이지에 담아보세요.</b><br>제조업 홈페이지 제작과 검색·AI 답변 대응을 함께 설계합니다.</div>
       <a class="btn-lime" href="/#contact">제작 상담하기</a>
     </div>
   </article>

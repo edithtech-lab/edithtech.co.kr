@@ -13,6 +13,7 @@
 - AI 노출·검색 순위는 보장하지 않으며, 점검 시점의 실제 답변 화면을 캡처로 전달하는 방식으로 일합니다
 
 ## 주요 페이지
+- [제작 가격과 검색설계 비교](https://edithtech.co.kr/insights/manufacturing-website-cost/): 상품별 범위, 실제 제작 사례, 견적 준비 자료
 - [홈](https://edithtech.co.kr/): 서비스 전체 소개, 업종별 시안 12종 체험, 가격, FAQ, 상담 문의
 - [업종별 시안](https://edithtech.co.kr/concepts/): 제조 업종별 홈페이지 시안 모음
 - [제조업 안내](https://edithtech.co.kr/industries/manufacturing/): 제조업 홈페이지 제작 상세 안내

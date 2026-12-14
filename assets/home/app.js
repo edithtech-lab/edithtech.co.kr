@@ -81,7 +81,10 @@
     status.textContent = '';
   });
   document.querySelector('#copy-inquiry').addEventListener('click', async () => {
-    if (!form.reportValidity()) return;
+    const requiredFields = ['company', 'email', 'message'];
+    for (const name of requiredFields) {
+      if (!form.elements[name].reportValidity()) return;
+    }
     const {subject, body} = makeInquiry();
     const text = `받는 사람: edithtech@edithtech.co.kr\n제목: ${subject}\n\n${body}`;
     try {

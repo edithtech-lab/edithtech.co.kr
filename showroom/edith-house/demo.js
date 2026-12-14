@@ -1,7 +1,13 @@
 (()=>{'use strict';
 document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',e=>{const id=link.getAttribute('href').slice(1);const target=document.getElementById(id);if(target){e.preventDefault();target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'start'});}}));
 const kind=document.body.dataset.brand;
-const titles={precision:[['도면의 의도를,','완성된 부품으로.','소재와 형상, 쓰임을 함께 검토하는 정밀 가공.'],['첫 형상부터,','반복되는 품질까지.','금형과 수량, 제품의 쓰임에 맞춰 검토합니다.'],['설비를 움직이는,','작은 차이의 기술.','연결과 체결, 사용 환경까지 생각하는 부품.']],materials:[['필요한 소재를,','분명한 기준으로.','재질과 규격, 사용 조건부터 확인합니다.'],['표면부터 두께까지,','선택을 더 정확하게.','제품별 설명으로 상담에 필요한 조건을 정리합니다.'],['공정에 맞는 소재,','작업에 맞는 규격.','거래처가 판단할 수 있는 제품 정보를 담습니다.']],flow:[['보이지 않는 흐름을,','설계하는 기술.','설비의 조건과 쓰임을 함께 살펴봅니다.'],['시스템의 연결,','현장에서의 완성.','설치 환경과 유지 관리를 고려하는 제품 소개.'],['제품의 사양을 넘어,','적용할 현장까지.','쓰임과 조건을 확인하고 문의로 연결합니다.']]};
+const titles={
+  instruments: [
+    ['측정값이 공정을', '움직이게 하는 장비.', '현장 조건에 맞는 계측 구성을 함께 검토합니다.'],
+    ['패널에서 확인하는', '측정값과 제어 상태.', '표시부와 조작부의 구성을 가까이에서 확인하세요.'],
+    ['설치 위치에 맞춰', '계측 장비를 고릅니다.', '현장 설치와 통신 연결에 필요한 조건을 확인하세요.'],
+  ],
+  precision:[['도면의 의도를,','완성된 부품으로.','소재와 형상, 쓰임을 함께 검토하는 정밀 가공.'],['첫 형상부터,','반복되는 품질까지.','금형과 수량, 제품의 쓰임에 맞춰 검토합니다.'],['설비를 움직이는,','작은 차이의 기술.','연결과 체결, 사용 환경까지 생각하는 부품.']],materials:[['필요한 소재를,','분명한 기준으로.','재질과 규격, 사용 조건부터 확인합니다.'],['표면부터 두께까지,','선택을 더 정확하게.','제품별 설명으로 상담에 필요한 조건을 정리합니다.'],['공정에 맞는 소재,','작업에 맞는 규격.','거래처가 판단할 수 있는 제품 정보를 담습니다.']],flow:[['보이지 않는 흐름을,','설계하는 기술.','설비의 조건과 쓰임을 함께 살펴봅니다.'],['시스템의 연결,','현장에서의 완성.','설치 환경과 유지 관리를 고려하는 제품 소개.'],['제품의 사양을 넘어,','적용할 현장까지.','쓰임과 조건을 확인하고 문의로 연결합니다.']]};
 const slides=[...document.querySelectorAll('.slide-images img')];const buttons=[...document.querySelectorAll('[data-slide]')];const reduced=matchMedia('(prefers-reduced-motion:reduce)');let current=0,paused=reduced.matches,interval;
 const pauseButton=document.querySelector('#pause-slides');
 const selectSlide=i=>{current=i;slides.forEach((s,n)=>s.classList.toggle('active',n===i));buttons.forEach((b,n)=>b.setAttribute('aria-selected',String(n===i)));const t=titles[kind][i];const heading=document.querySelector('#slide-title');heading.replaceChildren(document.createTextNode(t[0]),document.createElement('br'),document.createTextNode(t[1]));document.querySelector('#slide-sub').textContent=t[2];const copy=document.querySelector('.demo-hero-copy');copy.classList.remove('changing');requestAnimationFrame(()=>copy.classList.add('changing'));};
