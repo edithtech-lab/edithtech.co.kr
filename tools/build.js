@@ -44,7 +44,7 @@ const favicon = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
 
 // 트러스 로고 (currentColor — 배경색에 따라 상속)
 const LOGO_ROOF = `<svg viewBox="0 0 340 96" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="square"><path d="M8 88h324"/><path d="M12 86 170 14l158 72"/><path d="M170 20v64"/><path d="M100 46v40"/><path d="M240 46v40"/><path d="M102 48 168 84"/><path d="M238 48 172 84"/></g><g fill="currentColor"><path d="M64 22h20v34H64z"/><path d="M59 13h30v10H59z"/></g></svg>`;
-const LOGO_LOCKUP = `${LOGO_ROOF}<b>EDITH HOUSE<i aria-hidden="true"></i></b>`;
+const LOGO_LOCKUP = `${LOGO_ROOF}<b>EDITH HOUSE<i aria-hidden="true"></i></b><small>이디스하우스</small>`;
 
 function head({ title, desc, url, ogImage, jsonld, styles = ['/assets/css/site.css'], scripts = [], themeColor = '#111214' }) {
   return `<!doctype html>
@@ -178,7 +178,7 @@ function buildHome() {
     desc: '이디스하우스는 제조업 전문 홈페이지 제작사입니다. 제품과 설비, 가공 조건을 발주처가 확인하고 견적을 문의할 수 있도록 구성합니다. 업종별 시안과 제작 비용, 검색설계 범위를 확인하세요.',
     url: SITE.domain + '/',
     themeColor: '#141615',
-    styles: ['styles.css', 'v5.css', 'linear.css?v=pv1', 'motion.css?v=mo6', 'showcase.css?v=2'].map((name) => '/assets/home/' + name),
+    styles: ['styles.css', 'v5.css', 'linear.css?v=mp1', 'motion.css?v=mo6', 'showcase.css?v=2'].map((name) => '/assets/home/' + name),
     scripts: ['app.js?v=contact3', 'v5.js', 'motion.js?v=depth1', 'showcase.js?v=2'].map((name) => '/assets/home/' + name),
     jsonld: {
       '@context': 'https://schema.org',

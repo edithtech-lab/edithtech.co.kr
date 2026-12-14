@@ -389,3 +389,9 @@
 .contact .agree{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:#C7CFBC;margin:-4px 0 18px}
 .contact .agree input{width:auto;min-width:0;padding:0;margin:3px 0 0;accent-color:var(--lime);background:none;border:1px solid #566149}
 .contact .agree a{text-decoration:underline;color:#D8E6C2}
+
+/* 로고 한글 서브 */
+.brand.lg small{font-size:10px;font-weight:600;letter-spacing:.34em;margin-left:.17em;color:#A9B0A3;margin-top:4px}
+.footer .brand.lg small{font-size:9px}
+/* 가격표 보조설명 */
+.pricing-table th[scope="row"] small{display:block;font-size:12px;font-weight:400;color:#A8B49E;margin-top:4px;line-height:1.55}
