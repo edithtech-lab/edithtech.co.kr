@@ -174,8 +174,8 @@ const hoverVideoJs = `
 // ---------- Home ----------
 function buildHome() {
   const pageHead = head({
-    title: '제조업 홈페이지 제작 · 안양 웹에이전시 | 이디스하우스 EDITH HOUSE',
-    desc: '제품·가공 조건·제작 사례부터 네이버·구글 검색과 AI 답변 대응, 견적 문의 동선까지. 안양 국제유통단지의 제조업 홈페이지 제작 전문 이디스하우스입니다.',
+    title: '제조업 홈페이지 제작 | 이디스하우스 EDITH HOUSE',
+    desc: '이디스하우스는 제조업 전문 홈페이지 제작사입니다. 제품과 설비, 가공 조건을 발주처가 확인하고 견적을 문의할 수 있도록 구성합니다. 업종별 시안과 제작 비용, 검색설계 범위를 확인하세요.',
     url: SITE.domain + '/',
     themeColor: '#141615',
     styles: ['styles.css', 'v5.css', 'linear.css?v=pv1', 'motion.css?v=mo6'].map((name) => '/assets/home/' + name),
