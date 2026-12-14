@@ -403,3 +403,7 @@
 .brand.lg{gap:3px}
 .brand.lg small{margin-top:0;letter-spacing:.3em}
 @media(max-width:800px){.brand.lg{font-size:13.5px;gap:2px}.brand.lg small{font-size:7px;letter-spacing:.26em}}
+
+/* 데스크톱 로고 소폭 축소 */
+.brand.lg{font-size:18px}
+.footer .brand.lg{font-size:15px}
