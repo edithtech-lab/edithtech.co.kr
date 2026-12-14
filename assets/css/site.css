@@ -465,3 +465,6 @@ section.lt + section.lt{padding-top:24px}
 @media(max-width:720px){.ins-grid{grid-template-columns:1fr}.ins-cta{flex-direction:column;align-items:flex-start}}
 
 .wordmark small,.wm-foot small{font-size:8.5px;font-weight:600;letter-spacing:.34em;margin-left:.17em;color:var(--muted);margin-top:3px}
+
+.wordmark,.wm-foot{gap:2px}
+.wordmark small,.wm-foot small{margin-top:0}

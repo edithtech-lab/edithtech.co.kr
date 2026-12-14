@@ -161,3 +161,8 @@ body:has(#sample-index[open]) { overflow:hidden }
   .sample .sample-view::after { transition:opacity .3s ease }
   .sample:is(:hover,:focus-visible) .sample-view::after { opacity:0; transition-delay:.75s }
 }
+
+/* 카드 내 모바일 미리보기 (아임웹식) */
+.sample-window{position:relative}
+.sample-phone{position:absolute;right:7px;bottom:7px;width:26%;aspect-ratio:9/18.5;border-radius:9px;border:2px solid #171b16;overflow:hidden;box-shadow:0 8px 18px rgba(16,22,15,.4);background:#171b16;z-index:2}
+.sample-phone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
