@@ -96,4 +96,12 @@
     io3.observe(cmp);
   }
 
+
+  /* 08 시안 폰 목업 — 터치 기기에서 화면에 들어오면 내부 스크롤 */
+  if (matchMedia('(hover: none)').matches) {
+    const io5 = new IntersectionObserver((es) => es.forEach((e) => {
+      e.target.classList.toggle('in-sight', e.isIntersecting && e.intersectionRatio >= 0.55);
+    }), { threshold: [0, 0.55, 1] });
+    document.querySelectorAll('.sample').forEach((el) => io5.observe(el));
+  }
 })();
