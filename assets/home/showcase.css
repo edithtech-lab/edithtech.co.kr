@@ -149,3 +149,15 @@ body:has(#sample-index[open]) { overflow:hidden }
   .hero-e *, .buyer-questions *, .process-grid *, .ai-steps *, .sample-rail *, .pricing-table * { animation:none!important; transition:none!important }
 }
 .equipment-preview { overflow:hidden }
+
+/* The instrument demo starts with a tall dark space above the device. Keep its
+   original navigation visible and put the product in the first viewport. */
+.sample-view:has(img[src$="/scroll/instruments.webp"]) { position:relative }
+.sample-view:has(img[src$="/scroll/instruments.webp"])::after {
+  content:""; position:absolute; inset:0; margin-top:12.5%;
+  background:#101113 url("/assets/img/n1-hero.webp") center 65% / cover no-repeat;
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .sample .sample-view::after { transition:opacity .3s ease }
+  .sample:is(:hover,:focus-visible) .sample-view::after { opacity:0; transition-delay:.75s }
+}
