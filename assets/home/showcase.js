@@ -21,6 +21,7 @@
   let at = 0;
   let pending;
   let frame;
+  let slide;
 
   function update(n) {
     at = n;
@@ -35,36 +36,57 @@
       + ', ' + total + '개 중 ' + (page + 1) + '번째';
   }
 
+  // Suspend native snapping only while an explicit navigation is in flight.
+  // This also lets a swipe interrupt a transition without fighting smooth scrolling.
+  function stopSlide() {
+    if (pending === undefined) return;
+    cancelAnimationFrame(slide);
+    pending = undefined;
+    rail.style.removeProperty('scroll-snap-type');
+  }
+
   function go(n, instant = false) {
     const target = (n + cards.length) % cards.length;
     const first = Math.floor(target / step()) * step();
+    const from = rail.scrollLeft;
+    const to = offset(first);
+    cancelAnimationFrame(slide);
     pending = first;
-    rail.scrollTo({left: offset(first), behavior: instant || reduced.matches ? 'instant' : 'smooth'});
-    if (instant || reduced.matches || Math.abs(rail.scrollLeft - offset(first)) < 1) {
-      pending = undefined;
-      update(first);
-    }
+    rail.style.scrollSnapType = 'none';
+    update(first);
+    const finish = () => {
+      rail.scrollLeft = offset(first);
+      stopSlide();
+    };
+    if (instant || reduced.matches || Math.abs(from - to) < 1) return finish();
+    const start = performance.now();
+    const tick = now => {
+      const t = Math.max(0, Math.min(1, (now - start) / 420));
+      if (t >= 1) return finish();
+      rail.scrollLeft = from + (to - from) * (1 - Math.pow(1 - t, 4));
+      slide = requestAnimationFrame(tick);
+    };
+    slide = requestAnimationFrame(tick);
   }
 
   function measure() {
     frame = 0;
+    if (pending !== undefined) return;
     const page = Math.round(rail.scrollLeft / Math.max(1, offset(step())));
     const n = Math.min(cards.length - step(), Math.max(0, page * step()));
     if (at !== n) update(n);
-    if (pending === n) pending = undefined;
   }
 
   root.querySelector('.sample-tools').hidden = track.hidden = all.hidden = false;
   root.classList.add('has-rail');
   update(0);
   groups.forEach((b, i) => b.addEventListener('click', () => go(i * perGroup)));
-  const move = dir => go((pending ?? at) + dir * step());
+  const move = dir => go(at + dir * step());
   back.addEventListener('click', () => move(-1));
   next.addEventListener('click', () => move(1));
   rail.addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(measure); }, {passive:true});
-  rail.addEventListener('scrollend', () => { pending = undefined; measure(); });
   for (const event of ['pointerdown', 'wheel']) {
-    rail.addEventListener(event, () => { pending = undefined; }, {passive:true});
+    rail.addEventListener(event, stopSlide, {passive:true});
   }
   small.addEventListener('change', () => go(at, true));
   rail.addEventListener('keydown', e => {

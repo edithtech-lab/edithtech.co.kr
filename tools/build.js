@@ -179,7 +179,7 @@ function buildHome() {
     url: SITE.domain + '/',
     themeColor: '#141615',
     styles: ['styles.css', 'v5.css', 'linear.css?v=pv1', 'motion.css?v=mo6', 'showcase.css?v=1'].map((name) => '/assets/home/' + name),
-    scripts: ['app.js?v=contact3', 'v5.js', 'motion.js?v=depth1', 'showcase.js?v=1'].map((name) => '/assets/home/' + name),
+    scripts: ['app.js?v=contact3', 'v5.js', 'motion.js?v=depth1', 'showcase.js?v=2'].map((name) => '/assets/home/' + name),
     jsonld: {
       '@context': 'https://schema.org',
       '@graph': [
