@@ -277,7 +277,7 @@ function buildConcepts() {
   const cards = CONCEPTS.map((c) => `
     <a class="card" href="${c.live}" target="_blank" rel="noopener" data-cat="${c.cat}">
       <div class="laptop"><div class="media">
-        <span class="demo-badge">Concept · 가상 브랜드</span>
+
         <img src="/assets/work/${c.slug}/poster.webp" alt="${c.name} 콘셉트 사이트" loading="lazy">
         <video muted loop playsinline preload="none" data-src="/assets/work/${c.slug}/scroll.mp4"></video>
       </div></div>
@@ -287,15 +287,15 @@ function buildConcepts() {
     </a>`).join('\n');
 
   const html = `${head({
-    title: `Concept Lab — ${SITE.brandKo}`,
-    desc: '가상 브랜드로 설계한 업종별 웹사이트 콘셉트. 업종마다 화면 구성과 기능이 다릅니다.',
+    title: `업종별 홈페이지 시안 — ${SITE.brandKo}`,
+    desc: '정밀 가공, 산업 설비, 소재 등 업종별 홈페이지 시안과 견적 문의·제품 탐색 기능을 둘러보세요.',
     url: SITE.domain + '/concepts/',
   })}
 ${nav('concept')}
 <main><div class="wn">
   <div class="page-head">
-    <h1 class="page-title">Concept Lab <span class="count" id="count">${CONCEPTS.length}</span></h1>
-    <p class="page-sub">우리 업종이라면 어떤 사이트가 될까요? 가상 브랜드로 설계한 콘셉트를 직접 열어보세요. 모든 콘셉트는 가상 브랜드이며, 화면의 수치는 데모 데이터입니다.</p>
+    <h1 class="page-title">업종별 홈페이지 시안 <span class="count" id="count">${CONCEPTS.length}</span></h1>
+    <p class="page-sub">도면을 첨부하는 견적 문의부터 용량 계산기까지, 필요한 기능을 골라 화면에서 사용해 보세요.</p>
     <div class="chips">
     ${chips}
     </div>
