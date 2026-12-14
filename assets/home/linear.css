@@ -395,3 +395,6 @@
 .footer .brand.lg small{font-size:9px}
 /* 가격표 보조설명 */
 .pricing-table th[scope="row"] small{display:block;font-size:12px;font-weight:400;color:#A8B49E;margin-top:4px;line-height:1.55}
+
+/* 시안 섹션 — 주변 라이트 섹션과 구분되는 화이트 */
+.concepts.section-light{background:#FFFFFF}
