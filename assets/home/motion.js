@@ -11,11 +11,11 @@
     const el = document.querySelector(sel);
     if (!el) return;
     el.setAttribute('data-mo', 'hero');
-    el.style.transitionDelay = (step++ * 0.12) + 's';
+    el.style.transitionDelay = (step++ * 0.085) + 's';
   });
   document.querySelectorAll('.hero-e-strip > div').forEach((el, i) => {
     el.setAttribute('data-mo', 'hero');
-    el.style.transitionDelay = (0.5 + i * 0.1) + 's';
+    el.style.transitionDelay = (0.36 + i * 0.075) + 's';
   });
   const kb = document.querySelector('.hero-e-bg img');
   if (kb) kb.classList.add('mo-kb');
@@ -28,7 +28,7 @@
   heads.forEach((el) => el.setAttribute('data-mo', 'rv'));
 
   /* 04 카드 스태거 */
-  const groups = ['.buyer-questions', '.process-grid', '.concept-grid', '.ai-steps', '.photo-benefits', '.diagnosis-form', '.faq-list', '.reshoot-grid'];
+  const groups = ['.buyer-questions', '.process-grid', '.ai-steps', '.photo-benefits', '.diagnosis-form', '.faq-list', '.reshoot-grid'];
   groups.forEach((sel) => {
     document.querySelectorAll(sel).forEach((g) => {
       [].slice.call(g.children).forEach((c, i) => {
@@ -60,20 +60,22 @@
   const cmp = document.querySelector('.photo-compare');
   const rng = document.getElementById('photo-split');
   if (cmp && rng) {
+    let user = false;
+    const stop = () => { user = true; };
+    for (const type of ['pointerdown', 'keydown', 'focusin']) cmp.addEventListener(type, stop, { once: true });
     const io3 = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return;
       io3.disconnect();
+      if (user || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       rng.value = 8;
       rng.dispatchEvent(new Event('input', { bubbles: true }));
-      let user = false;
-      rng.addEventListener('pointerdown', () => { user = true; }, { once: true });
       const keys = [[0, 8], [0.62, 92], [1, 50]];
-      const T = 2800;
+      const T = 2150;
       const ease = (x) => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
       const run = () => {
         const t0 = performance.now();
         const tick = (now) => {
-          if (user) return;
+          if (user || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
           const p = Math.min(1, (now - t0) / T);
           let v = 50;
           for (let i = 1; i < keys.length; i++) {

@@ -131,17 +131,22 @@
       range.value = v;
       range.setAttribute('aria-valuetext', `촬영 전 ${v}%, 촬영 후 ${100 - v}%`);
     };
-    range.addEventListener('input', () => apply(Number(range.value)));
+    let frame;
+    const stop = () => cancelAnimationFrame(frame);
+    range.addEventListener('pointerdown', stop);
+    range.addEventListener('input', () => { stop(); apply(Number(range.value)); });
     card.querySelectorAll('button.compare-label').forEach(btn => {
       btn.addEventListener('click', () => {
+        stop();
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return apply(Number(btn.dataset.split));
         const from = Number(range.value), to = Number(btn.dataset.split), t0 = performance.now(), D = 450;
         const ease = x => 1 - Math.pow(1 - x, 3);
         const tick = now => {
           const p = Math.min(1, (now - t0) / D);
           apply(Math.round(from + (to - from) * ease(p)));
-          if (p < 1) requestAnimationFrame(tick);
+          if (p < 1) frame = requestAnimationFrame(tick);
         };
-        requestAnimationFrame(tick);
+        frame = requestAnimationFrame(tick);
       });
     });
   });

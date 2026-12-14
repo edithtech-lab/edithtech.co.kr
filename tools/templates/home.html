@@ -50,7 +50,7 @@
         <button role="tab" id="tab-export" aria-selected="false" aria-controls="panel-export" tabindex="-1"><span>영문 · 수출 대응</span><span class="tab-plus" aria-hidden="true">＋</span></button>
       </div>
       <div class="service-panels">
-        <article class="service-panel" role="tabpanel" id="panel-products" aria-labelledby="tab-products" tabindex="0"><div class="panel-head"><span class="pill">정보 설계</span><span>화면 구성 예시</span></div><h3>“이 소재, 이 규격도 되나요?”</h3><p>품목별 설명과 사양표에 가능한 작업을 담습니다. <br class="desktop-br">공개하기 어려운 정보는 범위를 조율합니다.</p><div class="spec-preview"><div class="spec-heading"><b>제품 · 가공 안내</b><span>구성 예시</span></div><dl><div><dt>소재</dt><dd>취급하는 소재와 용도</dd></div><div><dt>규격</dt><dd>두께 · 크기 · 공차의 공개 범위</dd></div><div><dt>수량</dt><dd>최소 주문 조건 · 소량 가능 여부</dd></div><div><dt>준비 자료</dt><dd>도면 · 사진 · 손그림 접수 기준</dd></div></dl></div><p class="panel-foot">실제 제공 정보와 계약 범위에 맞춰 구성합니다.</p></article>
+        <article class="service-panel" role="tabpanel" id="panel-products" aria-labelledby="tab-products" tabindex="0"><div class="panel-head"><span class="pill">정보 설계</span><span>화면 구성 예시</span></div><h3>“이 소재, 이 규격도 되나요?”</h3><p>품목별 설명과 사양표에 가능한 작업을 담습니다. <br class="desktop-br">공개하기 어려운 정보는 범위를 조율합니다.</p><div class="spec-preview"><div class="device-preview"><img src="/assets/img/n1-hero.webp" width="1536" height="864" alt="산업용 계측 장비 제품 사진 예시" loading="lazy" decoding="async"></div><div class="spec-heading"><b>제품 · 가공 안내</b><span>구성 예시</span></div><dl><div><dt>소재</dt><dd>취급하는 소재와 용도</dd></div><div><dt>규격</dt><dd>두께 · 크기 · 공차의 공개 범위</dd></div><div><dt>수량</dt><dd>최소 주문 조건 · 소량 가능 여부</dd></div><div><dt>준비 자료</dt><dd>도면 · 사진 · 손그림 접수 기준</dd></div></dl></div><p class="panel-foot">실제 제공 정보와 계약 범위에 맞춰 구성합니다.</p></article>
         <article class="service-panel" role="tabpanel" id="panel-equipment" aria-labelledby="tab-equipment" tabindex="0" hidden><div class="panel-head"><span class="pill">신뢰 정보</span><span>화면 구성 예시</span></div><h3>“어떤 설비를 갖추고 있나요?”</h3><p>장비 사진과 가공 범위, 유효한 인증 정보를 <br class="desktop-br">거래처가 확인할 수 있게 정리합니다.</p><div class="equipment-preview"><img src="/assets/img/cnc.webp" alt="설비 소개에 사용할 수 있는 이미지 예시" loading="lazy"><div><b>사진만으로 끝내지 않고.</b><span>장비명 / 가공 범위 / 활용 공정</span></div></div><p class="panel-foot">실제 보유·사용 권한과 공개 가능한 정보를 확인합니다.</p></article>
         <article class="service-panel" role="tabpanel" id="panel-cases" aria-labelledby="tab-cases" tabindex="0" hidden><div class="panel-head"><span class="pill">사례 구성</span><span>콘텐츠 구성 예시</span></div><h3>“비슷한 작업을 해봤나요?”</h3><p>결과 사진에 요청 조건과 작업 내용을 더합니다. <br class="desktop-br">고객사 정보와 비공개 도면은 공개 범위를 확인합니다.</p><div class="case-preview"><div><span>고객의 요청</span><b>어떤 용도로 필요했는지</b></div><div><span>진행한 작업</span><b>소재 · 공정 · 확인 과정</b></div><div><span>완성된 결과</span><b>공개 가능한 사진과 설명</b></div></div><p class="panel-foot">담당자 직접 등록 기능은 관리 방식에 따라 별도 협의합니다.</p></article>
         <article class="service-panel" role="tabpanel" id="panel-inquiry" aria-labelledby="tab-inquiry" tabindex="0" hidden><div class="panel-head"><span class="pill">문의 설계</span><span>화면 구성 예시</span></div><h3>“무엇을 보내면 되나요?”</h3><p>품목과 수량, 희망 일정 등 필요한 정보를 안내하고 <br class="desktop-br">회사에 맞는 문의 방법으로 연결합니다.</p><div class="inquiry-preview" aria-label="작동하지 않는 문의 양식 구성 예시"><div><span>문의 품목</span><b>어떤 작업이 필요한가요?</b></div><div class="two"><span>수량</span><span>희망 일정</span></div><div><span>도면 · 사진</span><small>첨부 접수는 서버·보관 방식 별도 설계</small></div></div><p class="panel-foot">실제 접수·알림 기능은 구현 범위를 정하고 수신까지 검증합니다.</p></article>
@@ -97,20 +97,77 @@
 
   
 
-  <section class="concepts section-light" id="concepts"><div class="wrap"><div class="section-top"><span class="eyebrow">이디스의 가상 브랜드 시안</span></div><div class="section-title-row"><h2>같은 제조업이어도,<br>보여줄 강점은 다르니까.</h2><p>이름부터 구분하고, 화면으로 확인하세요. <br class="desktop-br">카드를 누르면 움직이는 홈페이지가 열립니다.</p></div><div class="concept-grid">
-    <button class="concept-card new-concept" data-open-demo="link"><div class="concept-scene scene-link"><img src="/assets/img/link-path.webp" alt="이디스링크 시안 이미지" loading="lazy"><img class="scroll-shot" src="/assets/img/scroll/link.webp" alt="" loading="lazy" aria-hidden="true"><div class="scene-nav"><b>이디스링크</b><span>EDITH LINK</span></div><strong>발주부터 출하까지,<br>묻기 전에 보이는 공장.</strong><span class="scene-badge">가상 브랜드 · 인터랙티브 시안</span></div><div class="concept-meta"><h3>실시간 응대형</h3><span>위탁생산 · 다품종 소량 부품에</span></div><p>견적 대화와 생산 현황판 — 체험: 샘플 주문 추적</p><span class="concept-link">전체 홈페이지 체험</span></button>
-    <button class="concept-card new-concept" data-open-demo="precision"><div class="concept-scene scene-precision"><img src="/assets/img/cnc.webp" alt="이디스정밀 시안 이미지" loading="lazy"><img class="scroll-shot" src="/assets/img/scroll/precision.webp" alt="" loading="lazy" aria-hidden="true"><div class="scene-nav"><b>이디스정밀</b><span>EDITH PRECISION</span></div><strong>도면의 의도를,<br>완성된 부품으로.</strong><span class="scene-badge">가상 브랜드 · 인터랙티브 시안</span></div><div class="concept-meta"><h3>견적 문의형</h3><span>부품 가공 · 금형 공장에</span></div><p>도면과 조건을 받아 바로 견적 문의로 — 체험: 조건 선택 → 문의</p><span class="concept-link">전체 홈페이지 체험</span></button>
-    <button class="concept-card new-concept" data-open-demo="materials"><div class="concept-scene scene-materials"><img src="/assets/img/mat-macro.webp" alt="이디스머티리얼 시안 이미지" loading="lazy"><img class="scroll-shot" src="/assets/img/scroll/materials.webp" alt="" loading="lazy" aria-hidden="true"><div class="scene-nav"><b>이디스머티리얼</b><span>EDITH MATERIALS</span></div><strong>필요한 소재를,<br>분명한 기준으로.</strong><span class="scene-badge">가상 브랜드 · 인터랙티브 시안</span></div><div class="concept-meta"><h3>카탈로그형</h3><span>소재 · 판재 · 부자재 회사에</span></div><p>소재 라이브러리 — 사진으로 고르고, 표로 확인</p><span class="concept-link">전체 홈페이지 체험</span></button>
-    <button class="concept-card new-concept" data-open-demo="flow"><div class="concept-scene scene-flow"><img src="/assets/img/flow-pump.webp" alt="이디스플로우 시안 이미지" loading="lazy"><img class="scroll-shot" src="/assets/img/scroll/flow.webp" alt="" loading="lazy" aria-hidden="true"><div class="scene-nav"><b>이디스플로우</b><span>EDITH FLOW</span></div><strong>보이지 않는 흐름을,<br>설계하는 기술.</strong><span class="scene-badge">가상 브랜드 · 인터랙티브 시안</span></div><div class="concept-meta"><h3>설비 소개형</h3><span>펌프 · 공조 등 설비 제조사에</span></div><p>도면처럼 읽히는 사양표와 치수 콜아웃 — 스펙시트형</p><span class="concept-link">전체 홈페이지 체험</span></button>
-    <button class="concept-card new-concept" data-open-demo="instruments"><div class="concept-scene scene-instruments"><img src="/assets/img/n1-hero.webp" alt="이디스계측 시안 이미지" loading="lazy"><img class="scroll-shot" src="/assets/img/scroll/instruments.webp" alt="" loading="lazy" aria-hidden="true"><div class="scene-nav"><b>이디스계측</b><span>EDITH INSTRUMENTS</span></div><strong>측정값이 공정을<br>움직이게 하는 장비.</strong><span class="scene-badge">가상 브랜드 · 인터랙티브 시안</span></div><div class="concept-meta"><h3>제품 쇼케이스형</h3><span>주력 제품이 뚜렷한 장비 회사에</span></div><p>대표 제품을 크게, 사양 선택 체험까지</p><span class="concept-link">전체 홈페이지 체험</span></button>
-    <button class="concept-card new-concept" data-open-demo="mobility"><div class="concept-scene scene-mobility"><img src="/assets/img/mob-product.webp" alt="이디스모빌리티 시안 이미지" loading="lazy"><img class="scroll-shot" src="/assets/img/scroll/mobility.webp" alt="" loading="lazy" aria-hidden="true"><div class="scene-nav"><b>이디스모빌리티</b><span>EDITH MOBILITY</span></div><strong>옮기는 일이<br>가장 쉬운 일이 되도록.</strong><span class="scene-badge">가상 브랜드 · 인터랙티브 시안</span></div><div class="concept-meta"><h3>완제품 브랜드형</h3><span>직접 판매하는 완제품에</span></div><p>모델 비교와 기술 리스트 — 쇼핑몰 가기 전 단계</p><span class="concept-link">전체 홈페이지 체험</span></button>
-    <button class="concept-card new-concept" data-open-demo="automation"><div class="concept-scene scene-automation"><img src="/assets/img/n1-ports.webp" alt="이디스오토메이션 시안 이미지" loading="lazy"><img class="scroll-shot" src="/assets/img/scroll/automation.webp" alt="" loading="lazy" aria-hidden="true"><div class="scene-nav"><b>이디스오토메이션</b><span>EDITH AUTOMATION</span></div><strong>멈춘 시간을 찾아내는,<br>공장 데이터 구축.</strong><span class="scene-badge">가상 브랜드 · 인터랙티브 시안</span></div><div class="concept-meta"><h3>공장 모니터링형</h3><span>자동화 · 스마트공장 서비스에</span></div><p>터미널 로그와 가동률 차트로 기술 증명</p><span class="concept-link">전체 홈페이지 체험</span></button>
-    <button class="concept-card new-concept" data-open-demo="sheet"><div class="concept-scene scene-sheet"><img src="/assets/img/sheet-laser.webp" alt="이디스시트 시안 이미지" loading="lazy"><img class="scroll-shot" src="/assets/img/scroll/sheet.webp" alt="" loading="lazy" aria-hidden="true"><div class="scene-nav"><b>이디스시트</b><span>EDITH SHEET</span></div><strong>도면 올리기 전에,<br>되는지부터 확인.</strong><span class="scene-badge">가상 브랜드 · 인터랙티브 시안</span></div><div class="concept-meta"><h3>계산 도구형</h3><span>판금 · 레이저 가공에</span></div><p>소재·두께 고르면 가능 여부가 바로 — 도구가 주인공</p><span class="concept-link">전체 홈페이지 체험</span></button>
-    <button class="concept-card new-concept" data-open-demo="surface"><div class="concept-scene scene-surface"><img src="/assets/img/surf-orange.webp" alt="이디스서피스 시안 이미지" loading="lazy"><img class="scroll-shot" src="/assets/img/scroll/surface.webp" alt="" loading="lazy" aria-hidden="true"><div class="scene-nav"><b>이디스서피스</b><span>EDITH SURFACE</span></div><strong>표면은 마지막이 아니라<br>첫인상입니다.</strong><span class="scene-badge">가상 브랜드 · 인터랙티브 시안</span></div><div class="concept-meta"><h3>공정 스토리형</h3><span>표면처리 · 열처리에</span></div><p>챕터마다 색이 바뀌는 입고→출하 5챕터 스토리</p><span class="concept-link">전체 홈페이지 체험</span></button>
-    <button class="concept-card new-concept" data-open-demo="fab"><div class="concept-scene scene-fab"><img src="/assets/img/fab-weld.webp" alt="이디스팹 시안 이미지" loading="lazy"><img class="scroll-shot" src="/assets/img/scroll/fab.webp" alt="" loading="lazy" aria-hidden="true"><div class="scene-nav"><b>이디스팹</b><span>EDITH FAB</span></div><strong>말 대신, 만든 것으로<br>보여드립니다.</strong><span class="scene-badge">가상 브랜드 · 인터랙티브 시안</span></div><div class="concept-meta"><h3>사례 포트폴리오형</h3><span>외주 제작 · 시공에</span></div><p>요청→진행→결과 사례 카드가 주인공</p><span class="concept-link">전체 홈페이지 체험</span></button>
-    <button class="concept-card new-concept" data-open-demo="care"><div class="concept-scene scene-care"><img src="/assets/img/care-service.webp" alt="이디스케어 시안 이미지" loading="lazy"><img class="scroll-shot" src="/assets/img/scroll/care.webp" alt="" loading="lazy" aria-hidden="true"><div class="scene-nav"><b>이디스케어</b><span>EDITH CARE</span></div><strong>고장 나기 전에,<br>먼저 와 있는 관리.</strong><span class="scene-badge">가상 브랜드 · 인터랙티브 시안</span></div><div class="concept-meta"><h3>유지보수 구독형</h3><span>정기 관리 서비스에</span></div><p>구독의 하루를 타임라인으로</p><span class="concept-link">전체 홈페이지 체험</span></button>
-    <button class="concept-card new-concept" data-open-demo="craft"><div class="concept-scene scene-craft"><img src="/assets/img/craft-bench.webp" alt="이디스크래프트 시안 이미지" loading="lazy"><img class="scroll-shot" src="/assets/img/scroll/craft.webp" alt="" loading="lazy" aria-hidden="true"><div class="scene-nav"><b>이디스크래프트</b><span>EDITH CRAFT</span></div><strong>혼자지만, 처음 상담한 사람이<br>끝까지 만듭니다.</strong><span class="scene-badge">가상 브랜드 · 인터랙티브 시안</span></div><div class="concept-meta"><h3>1인 공방형</h3><span>소공인 · 1인 제조에</span></div><p>대표가 직접 말하는 따뜻한 구성</p><span class="concept-link">전체 홈페이지 체험</span></button>
-    </div><p class="concept-disclosure">열두 시안은 모두 가상 브랜드이며, 업종마다 레이아웃과 기능을 다르게 설계했습니다. 실제 고객사·납품 실적·제품 판매 사이트가 아닙니다.</p><a class="local-catalog" href="/anyang/">품번과 규격으로 공구를 찾는 거래처가 많으신가요? <strong>공구상 시안 보기 ↗</strong></a></div></section>
+  <section class="concepts section-light" id="concepts" aria-labelledby="samples-title"><div class="wrap">
+    <div class="section-top"><span class="eyebrow">업종별 홈페이지 시안 12종</span></div>
+    <div class="section-title-row"><h2 id="samples-title">우리 업종에 맞는<br>홈페이지를 찾아보세요.</h2><p>시안을 눌러 제품을 고르고 견적을 문의하는<br class="desktop-br"> 과정을 직접 체험해 보세요.</p></div>
+    <div class="sample-tools" hidden>
+      <div class="sample-groups" role="group" aria-label="업종 선택"><button type="button" aria-pressed="true" aria-controls="sample-rail">가공·제작</button><button type="button" aria-pressed="false" aria-controls="sample-rail">제품·소재</button><button type="button" aria-pressed="false" aria-controls="sample-rail">장비·설비</button><button type="button" aria-pressed="false" aria-controls="sample-rail">시공·서비스</button></div>
+      <div class="sample-arrows">
+        <span class="sample-count" aria-hidden="true"></span>
+        <button type="button" aria-label="이전 시안" aria-controls="sample-rail"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
+        <button type="button" aria-label="다음 시안" aria-controls="sample-rail"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
+      </div>
+      <span class="sr-only" role="status" id="sample-status"></span>
+    </div>
+    <div class="sample-rail" id="sample-rail">
+      <button type="button" class="sample" data-open-demo="precision" aria-haspopup="dialog">
+        <span class="sample-window"><span class="sample-chrome" aria-hidden="true"><i></i>이디스정밀</span><span class="sample-view"><img src="/assets/img/scroll/precision.webp" width="560" alt="" loading="lazy" decoding="async"></span></span>
+        <span class="sample-title">정밀 가공 · 금형<span aria-hidden="true">↗</span></span><span class="sample-copy">도면과 가공 조건을 함께 받는 견적 문의</span>
+      </button>
+      <button type="button" class="sample" data-open-demo="sheet" aria-haspopup="dialog">
+        <span class="sample-window"><span class="sample-chrome" aria-hidden="true"><i></i>이디스시트</span><span class="sample-view"><img src="/assets/img/scroll/sheet.webp" width="560" alt="" loading="lazy" decoding="async"></span></span>
+        <span class="sample-title">판금 · 레이저<span aria-hidden="true">↗</span></span><span class="sample-copy">소재와 두께별로 가공 범위를 확인하는 계산기</span>
+      </button>
+      <button type="button" class="sample" data-open-demo="link" aria-haspopup="dialog">
+        <span class="sample-window"><span class="sample-chrome" aria-hidden="true"><i></i>이디스링크</span><span class="sample-view"><img src="/assets/img/scroll/link.webp" width="560" alt="" loading="lazy" decoding="async"></span></span>
+        <span class="sample-title">위탁 생산<span aria-hidden="true">↗</span></span><span class="sample-copy">발주부터 출하까지 확인하는 생산 현황판</span>
+      </button>
+      <button type="button" class="sample" data-open-demo="materials" aria-haspopup="dialog">
+        <span class="sample-window"><span class="sample-chrome" aria-hidden="true"><i></i>이디스머티리얼</span><span class="sample-view"><img src="/assets/img/scroll/materials.webp" width="560" alt="" loading="lazy" decoding="async"></span></span>
+        <span class="sample-title">소재 · 판재<span aria-hidden="true">↗</span></span><span class="sample-copy">사진으로 찾고 규격표로 비교하는 카탈로그</span>
+      </button>
+      <button type="button" class="sample" data-open-demo="mobility" aria-haspopup="dialog">
+        <span class="sample-window"><span class="sample-chrome" aria-hidden="true"><i></i>이디스모빌리티</span><span class="sample-view"><img src="/assets/img/scroll/mobility.webp" width="560" alt="" loading="lazy" decoding="async"></span></span>
+        <span class="sample-title">완제품 브랜드<span aria-hidden="true">↗</span></span><span class="sample-copy">모델별 특징과 기술을 비교하는 제품 소개</span>
+      </button>
+      <button type="button" class="sample" data-open-demo="craft" aria-haspopup="dialog">
+        <span class="sample-window"><span class="sample-chrome" aria-hidden="true"><i></i>이디스크래프트</span><span class="sample-view"><img src="/assets/img/scroll/craft.webp" width="560" alt="" loading="lazy" decoding="async"></span></span>
+        <span class="sample-title">1인 공방<span aria-hidden="true">↗</span></span><span class="sample-copy">만드는 사람과 작업 과정을 담은 공방 소개</span>
+      </button>
+      <button type="button" class="sample" data-open-demo="instruments" aria-haspopup="dialog">
+        <span class="sample-window"><span class="sample-chrome" aria-hidden="true"><i></i>이디스계측</span><span class="sample-view"><img src="/assets/img/scroll/instruments.webp" width="560" alt="" loading="lazy" decoding="async"></span></span>
+        <span class="sample-title">계측 장비<span aria-hidden="true">↗</span></span><span class="sample-copy">제품을 확대하고 사양을 선택하는 화면</span>
+      </button>
+      <button type="button" class="sample" data-open-demo="flow" aria-haspopup="dialog">
+        <span class="sample-window"><span class="sample-chrome" aria-hidden="true"><i></i>이디스플로우</span><span class="sample-view"><img src="/assets/img/scroll/flow.webp" width="560" alt="" loading="lazy" decoding="async"></span></span>
+        <span class="sample-title">펌프 · 공조<span aria-hidden="true">↗</span></span><span class="sample-copy">치수와 성능을 함께 보는 설비 사양표</span>
+      </button>
+      <button type="button" class="sample" data-open-demo="automation" aria-haspopup="dialog">
+        <span class="sample-window"><span class="sample-chrome" aria-hidden="true"><i></i>이디스오토메이션</span><span class="sample-view"><img src="/assets/img/scroll/automation.webp" width="560" alt="" loading="lazy" decoding="async"></span></span>
+        <span class="sample-title">공장 자동화<span aria-hidden="true">↗</span></span><span class="sample-copy">가동률과 생산 현황을 보여주는 차트</span>
+      </button>
+      <button type="button" class="sample" data-open-demo="fab" aria-haspopup="dialog">
+        <span class="sample-window"><span class="sample-chrome" aria-hidden="true"><i></i>이디스팹</span><span class="sample-view"><img src="/assets/img/scroll/fab.webp" width="560" alt="" loading="lazy" decoding="async"></span></span>
+        <span class="sample-title">외주 제작 · 시공<span aria-hidden="true">↗</span></span><span class="sample-copy">의뢰부터 완성까지 사진으로 보는 제작 사례</span>
+      </button>
+      <button type="button" class="sample" data-open-demo="care" aria-haspopup="dialog">
+        <span class="sample-window"><span class="sample-chrome" aria-hidden="true"><i></i>이디스케어</span><span class="sample-view"><img src="/assets/img/scroll/care.webp" width="560" alt="" loading="lazy" decoding="async"></span></span>
+        <span class="sample-title">설비 유지보수<span aria-hidden="true">↗</span></span><span class="sample-copy">시간순으로 살펴보는 정기 점검 서비스</span>
+      </button>
+      <button type="button" class="sample" data-open-demo="surface" aria-haspopup="dialog">
+        <span class="sample-window"><span class="sample-chrome" aria-hidden="true"><i></i>이디스서피스</span><span class="sample-view"><img src="/assets/img/scroll/surface.webp" width="560" alt="" loading="lazy" decoding="async"></span></span>
+        <span class="sample-title">표면처리 · 열처리<span aria-hidden="true">↗</span></span><span class="sample-copy">입고부터 출하까지 다섯 단계의 공정 소개</span>
+      </button>
+    </div>
+    <div class="sample-track" aria-hidden="true" hidden><i></i></div>
+    <div class="sample-foot"><p class="concept-disclosure">모두 가상 브랜드로 제작한 시안이며 실제 고객사 납품 사례와 구분됩니다.</p>
+      <button type="button" id="sample-all" aria-haspopup="dialog" hidden>12종 한눈에 보기 <span aria-hidden="true">＋</span></button>
+    </div>
+    <dialog id="sample-index" aria-labelledby="sample-index-title">
+      <div><h3 id="sample-index-title">전체 시안 12종</h3><button type="button" aria-label="전체 시안 닫기" autofocus>×</button></div>
+      <div class="sample-list"></div>
+    </dialog>
+    <a class="local-catalog" href="/anyang/">품번과 규격으로 공구를 찾는 거래처가 많으신가요? <strong>공구상 시안 보기 ↗</strong></a></div></section>
 
   <section id="pricing" class="pricing section-light" aria-labelledby="pricing-title">
     <div class="wrap">
