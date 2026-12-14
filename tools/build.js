@@ -178,7 +178,7 @@ function buildHome() {
     desc: '이디스하우스는 제조업 전문 홈페이지 제작사입니다. 제품과 설비, 가공 조건을 발주처가 확인하고 견적을 문의할 수 있도록 구성합니다. 업종별 시안과 제작 비용, 검색설계 범위를 확인하세요.',
     url: SITE.domain + '/',
     themeColor: '#141615',
-    styles: ['styles.css', 'v5.css', 'linear.css?v=wh3', 'motion.css?v=mo6', 'showcase.css?v=4'].map((name) => '/assets/home/' + name),
+    styles: ['styles.css', 'v5.css', 'linear.css?v=wh3', 'motion.css?v=mo6', 'showcase.css?v=5'].map((name) => '/assets/home/' + name),
     scripts: ['app.js?v=contact3', 'v5.js', 'motion.js?v=depth1', 'showcase.js?v=2'].map((name) => '/assets/home/' + name),
     jsonld: {
       '@context': 'https://schema.org',

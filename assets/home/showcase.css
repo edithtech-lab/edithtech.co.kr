@@ -168,12 +168,16 @@ body:has(#sample-index[open]) { overflow:hidden }
 .sample-phone{container-type:size}
 .sample-phone img{width:100%;height:auto;display:block}
 
-/* 폰 화면 자동 스크롤 — 데스크톱 호버 / 모바일 노출 시 */
-@keyframes phoneScroll{0%,10%{transform:translateY(0)}90%,100%{transform:translateY(calc(-100% + 100cqh))}}
+/* PC 화면 자동 스크롤 — 데스크톱 호버 / 모바일 노출 시 (폰 목업은 정지) */
+.sample-view{container-type:size}
+.sample-view img{height:auto!important;object-fit:initial}
+@keyframes deskScroll{0%,6%{transform:translateY(0)}94%,100%{transform:translateY(calc(-100% + 100cqh))}}
 @media (hover:hover){
-  .sample:is(:hover,:focus-visible) .sample-phone img{animation:phoneScroll 7s linear infinite alternate}
+  .sample:is(:hover,:focus-visible) .sample-view img{animation:deskScroll 4.5s linear infinite alternate}
 }
-.sample.in-sight .sample-phone img{animation:phoneScroll 7s linear infinite alternate}
+.sample.in-sight .sample-view img{animation:deskScroll 4.5s linear infinite alternate}
 @media (prefers-reduced-motion:reduce){
-  .sample .sample-phone img{animation:none!important}
+  .sample .sample-view img,.sample .sample-phone img{animation:none!important}
 }
+.sample-phone img{object-fit:cover;height:100%!important;object-position:top}
+.sample-phone{container-type:normal}
