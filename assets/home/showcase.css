@@ -181,3 +181,9 @@ body:has(#sample-index[open]) { overflow:hidden }
 }
 .sample-phone img{object-fit:cover;height:100%!important;object-position:top}
 .sample-phone{container-type:normal}
+
+/* 폰 목업 — 평소 숨김, 호버/노출 시 등장 (아임웹식) */
+.sample-phone{opacity:0;transform:translateY(9px);transition:opacity .32s ease,transform .32s ease}
+@media (hover:hover){.sample:is(:hover,:focus-visible) .sample-phone{opacity:1;transform:translateY(0)}}
+.sample.in-sight .sample-phone{opacity:1;transform:translateY(0)}
+@media (prefers-reduced-motion:reduce){.sample-phone{opacity:1;transform:none;transition:none}}
