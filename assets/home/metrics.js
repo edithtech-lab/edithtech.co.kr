@@ -99,7 +99,10 @@
     const link = e.target.closest('a,button');
     if (!link) return;
     if (link.matches('a[href^="tel:"]')) report('qr_phone_click');
-    else if (link.matches('a[href^="mailto:"]')) report('qr_email_click');
+    else if (link.matches('.sample-mail')) {
+      report('qr_email_click');
+      report('qr_form_open');
+    }
     else if (link.matches('#copy-sample-email')) report('qr_copy_click');
     else if (link.matches('a[href="#contact"]')) report('qr_form_open');
   }, true);

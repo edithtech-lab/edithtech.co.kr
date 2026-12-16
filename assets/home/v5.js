@@ -40,9 +40,7 @@ const frame = document.querySelector('#showroom-frame');
 const offer = document.querySelector('#free-sample');
 const choice = document.querySelector('#sample-choice');
 const interest = document.querySelector('#interest');
-const mail = offer.querySelector('.sample-mail');
-const web = offer.querySelector('a[href="#contact"]');
-const initialMail = mail.href;
+const web = offer.querySelector('.sample-mail');
 const initialTopic = web.dataset.interest;
 const embedded = document.querySelector('#embedded-demos');
 const demos = embedded ? JSON.parse(embedded.textContent) : null;
@@ -54,15 +52,9 @@ function setDesign(name) {
   selectedOption = null;
   choice.hidden = !name;
   choice.querySelector('span').textContent = name ? '선택한 시안 · ' + name : '';
-  mail.href = initialMail;
-  web.dataset.interest = initialTopic;
+  const topic = name ? initialTopic + ' · ' + name : initialTopic;
+  web.dataset.interest = topic;
   if (name) {
-    const uri = new URL(initialMail);
-    const body = uri.searchParams.get('body');
-    const topic = initialTopic + ' · ' + name;
-    mail.href = 'mailto:' + uri.pathname + '?subject=' + encodeURIComponent(topic)
-      + '&body=' + encodeURIComponent('선택한 시안: ' + name + '\r\n' + body);
-    web.dataset.interest = topic;
     selectedOption = new Option(topic,topic);
     interest.add(selectedOption);
     interest.value = topic;
