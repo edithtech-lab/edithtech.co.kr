@@ -234,3 +234,10 @@ body:has(#sample-index[open]) { overflow:hidden }
   .sample-help span { display:none }
   .sample-tel span::after { content:"평일 09:00–18:00"; font-weight:450; font-size:12px; margin-left:4px }
 }
+@media(max-width:350px){
+  .header { padding-inline:12px }
+  .header .header-cta { white-space:nowrap; padding-inline:8px; margin-right:6px }
+  .sample-channels b { font-size:16px }
+  .sample-channels a { padding-left:40px }
+  .sample-channels svg { left:12px; width:18px }
+}

@@ -130,6 +130,8 @@
     }, {threshold:0});
     floatingObserver.observe(document.querySelector('.hero'));
     floatingObserver.observe(document.querySelector('#contact'));
+    const offer = document.querySelector('.sample-offer');
+    if (offer) floatingObserver.observe(offer);
     const motion = new IntersectionObserver(entries => {
       entries.forEach(({target, isIntersecting}) => {
         target.classList.toggle('in-view', isIntersecting);
