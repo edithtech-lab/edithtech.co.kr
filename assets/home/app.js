@@ -49,6 +49,23 @@
     link.addEventListener('click', () => { document.querySelector('#interest').value = link.dataset.interest; });
   });
 
+  const copyEmail = document.querySelector('#copy-sample-email');
+  if (copyEmail && navigator.clipboard?.writeText) {
+    const address = document.querySelector('.sample-mail b');
+    const notice = document.querySelector('#sample-copy-status');
+    copyEmail.hidden = false;
+    copyEmail.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(address.textContent.trim());
+        notice.textContent = '이메일 주소를 복사했습니다.';
+      } catch {
+        const selection = window.getSelection();
+        selection?.selectAllChildren(address);
+        notice.textContent = '이메일 주소를 직접 복사하거나 웹에서 신청해 주세요.';
+      }
+    });
+  }
+
   const form = document.querySelector('#contact-form');
   const status = document.querySelector('#form-status');
   const selectedAnswers = () => selections().map(input => `${input.closest('fieldset').querySelector('legend').textContent} — ${input.value}`);
