@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 552" width="640" height="552" role="img" aria-labelledby="t d">
+<title id="t">제품 구주소 처리 경로 세 가지</title>
+<desc id="d">같은 주소는 200, 같은 모델 새 주소로 영구 이동하면 301 또는 308 뒤 200, 자료와 대체 페이지가 모두 없으면 404 또는 410. 마지막에는 모델명 끝자리와 사양을 확인합니다.</desc>
+<rect width="640" height="552" rx="20" fill="#151a19"/>
+<g font-family="'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" fill="#f6f8f6">
+<path d="M32 31h8v37h-8z" fill="#bffe44"/>
+<text x="58" y="63" font-size="36" font-weight="700">제품 구주소, 어디로 보낼까?</text>
+<path d="M32 93H608M32 206H608M32 320H608M32 434H608" stroke="#414946" stroke-width="2"/>
+<g font-size="29" font-weight="700">
+<text x="32" y="142">주소 유지</text><text x="32" y="256">영구 이동</text><text x="32" y="370">페이지 삭제</text>
+</g>
+<g font-size="28" fill="#ccd5ce">
+<text x="32" y="178">같은 모델과 자료</text><text x="32" y="292">같은 모델 새 주소</text><text x="32" y="406">자료·대체 주소 없음</text>
+</g>
+<g stroke="#bffe44" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path d="M298 150H493m-12 -11 12 11-12 11M450 264h43m-12 -11 12 11-12 11"/>
+</g>
+<g fill="#c4fa54"><rect x="506" y="118" width="102" height="64" rx="12"/><rect x="506" y="232" width="102" height="64" rx="12"/></g>
+<g font-size="34" text-anchor="middle" font-weight="700" fill="#162018"><text x="557" y="162">200</text><text x="557" y="276">200</text></g>
+<rect x="282" y="232" width="154" height="64" rx="12" stroke="#bffe44" stroke-width="2" fill="none"/>
+<g font-size="29" font-weight="700" text-anchor="middle">
+<text x="359" y="274">301 / 308</text><text x="494" y="389">404 또는 410</text>
+</g>
+<g text-anchor="middle"><text x="320" y="480" fill="#c4fa54" font-weight="700" font-size="29">200이 떠도 검수는 한 번 더</text>
+<text x="320" y="520" font-size="28">카탈로그와 모델명 끝자리 · 사양 대조</text></g>
+</g></svg>
