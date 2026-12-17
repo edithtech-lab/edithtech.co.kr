@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440" role="img" aria-labelledby="title desc">
+<title id="title">공차가 좁아지면 허용 폭은?</title><desc id="desc">동일한 축척으로 비교한 두 공차의 전체 폭은 0.20밀리미터와 0.02밀리미터입니다.</desc>
+<defs>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#36413f" stroke-width=".8"/></pattern>
+  <linearGradient id="steel" x2="1" y2=".4"><stop stop-color="#eef5f7"/><stop offset=".5" stop-color="#8d9a9f"/><stop offset="1" stop-color="#e2ecf0"/></linearGradient>
+</defs>
+<rect width="100%" height="100%" fill="#14191a"/><rect width="100%" height="100%" fill="url(#grid)" opacity=".6"/>
+<g font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif" letter-spacing="-1" fill="#f8faf7">
+<path fill="#c7ff4d" d="M30 33h14v14H30z"/><text x="60" y="51" font-size="31" font-weight="700">공차가 좁아지면 허용 폭은?</text>
+<path d="M30 78H650" stroke="#56615f"/>
+<g stroke="#a5b2af"><path d="M90 205H590M90 333H590M340 95V370" stroke-dasharray="5 5"/><path d="M90 190v30m500-30v30M315 318v30m50-30v30" stroke="#fff" stroke-width="2"/></g>
+<g text-anchor="middle" font-size="26" font-weight="bold"><text x="340" y="119">기준 치수</text><text x="340" y="174">±0.10 mm</text><text x="340" y="303" fill="#c7ff4d">±0.01 mm</text></g>
+<path stroke="#c7d1d3" stroke-width="19" d="M90 205H590"/><path stroke="#c7ff4d" stroke-width="19" d="M315 333H365"/>
+<path d="M90 221l225 93m275-93-225 93" fill="none" stroke="#7b878a" stroke-dasharray="6 6"/>
+<g font-size="23" fill="#becacd"><text x="34" y="161">폭 0.20 mm</text><text x="34" y="292">폭 0.02 mm</text></g>
+<text x="340" y="406" font-size="26" text-anchor="middle">같은 기준에서 허용 폭은 <tspan fill="#c7ff4d" font-weight="bold">1/10</tspan></text>
+</g></svg>

@@ -33,8 +33,6 @@
 .jn-copy p {line-height:1.7;color:var(--quiet);font-size:16px;text-wrap:pretty}
 .jn-bottom {margin-top:auto;padding-top:24px}
 .jn-date {gap:12px;font-variant-numeric:tabular-nums;color:var(--quiet);font-size:14px;letter-spacing:0}
-.jn-date span {display:flex;align-items:center;gap:12px}
-.jn-date span::before {content:"";width:3px;height:3px;background:currentColor;border-radius:100%}
 .jn-read,.jn-cta a,.jn-row a,.jn-back {gap:10px;font-weight:700}
 .jn-read span {display:none}
 .jn svg {transition:transform .25s}
@@ -85,6 +83,19 @@
 .jn-body li::marker {color:#547617}
 .jn-body b {color:var(--ink)}
 .jn-body table {display:block;overflow:auto;border-collapse:collapse}
+.jn-body .jn-chart {margin:32px 0 40px}
+.jn-chart img {display:block;width:100%;height:auto}
+.jn-chart figcaption {color:var(--quiet);font-size:15px;line-height:1.65;margin-top:10px}
+.jn-body blockquote {margin:26px 0;padding:20px 24px;background:#eff2eb;border-left:4px solid #9acb36;font-weight:600}
+.jn-body ol {padding-left:1.4em}
+.jn-body caption {text-align:left;font-weight:700;padding-bottom:12px}
+.jn-body :is(th,td) {vertical-align:top;text-align:left;font-size:16px;line-height:1.65}
+.jn-body thead {color:white;background:#19201e}
+.jn-body .jn-sources {font-size:15px;color:var(--quiet);border-top:1px solid var(--rule);padding-top:18px}
+.jn-photo img[src$="notes-brackets.webp"] {object-position:81% center}
+@media(min-width:960px) {
+  .jn-mast + .jn-grid:has(> :nth-child(4):last-child) {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 .jn-body :is(td,th) {border:1px solid var(--rule);padding:10px;min-width:7em}
 .jn-cta {margin-top:60px;padding:32px 6%;background:var(--ink);color:white;gap:18px;flex-wrap:wrap}
 .jn-cta p {margin:0;font-size:21px;font-weight:720;line-height:1.5;letter-spacing:-.04em}
@@ -125,7 +136,11 @@
   .jn-cover p {width:100%;max-width:none}
   .jn-cover .jn-bottom {justify-content:space-between;gap:10px;flex-wrap:wrap}
   .jn-read,.jn-row a {gap:6px;font-size:14px}
-  .jn-date,.jn-date span {gap:8px;font-size:13px}
+  .jn-date {font-size:13px}
+  .jn-body table:has(td[data-title]) :is(tbody,tr,td,th,caption) {display:block;min-width:0}
+  .jn-body table:has(td[data-title]) thead {display:none}
+  .jn-body table:has(td[data-title]) tbody th {background:#19201e;color:white}
+  .jn-body td[data-title]::before {content:attr(data-title);display:block;font-size:13px;font-weight:700;color:#456251}
   .jn-heading {gap:22px;padding:24px 0 0;border:0}
   .jn-heading h1 {margin:16px 0;font-size:clamp(28px,8vw,38px)}
   .jn-heading .jn-photo {aspect-ratio:2}

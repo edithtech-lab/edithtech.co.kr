@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 436" role="img" aria-labelledby="title desc">
+<title id="title">스테인리스 선정 전, 사용 환경부터</title><desc id="desc">일반 실내에서는 304를 우선 검토하고 염화물에 노출되면 316L과 비교합니다. 노출 조건에 따라 추가 검토가 필요합니다.</desc>
+<defs>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#36413f" stroke-width=".8"/></pattern>
+  <linearGradient id="steel" x2="1" y2=".4"><stop stop-color="#eef5f7"/><stop offset=".5" stop-color="#8d9a9f"/><stop offset="1" stop-color="#e2ecf0"/></linearGradient>
+</defs>
+<rect width="100%" height="100%" fill="#14191a"/><rect width="100%" height="100%" fill="url(#grid)" opacity=".6"/>
+<g font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif" letter-spacing="-1" fill="#f8faf7">
+<path fill="#c7ff4d" d="M30 33h14v14H30z"/><text x="60" y="51" font-size="31" font-weight="700">스테인리스 선정 전, 사용 환경부터</text>
+<path d="M30 78H650" stroke="#56615f"/>
+<path d="M340 105v230M30 350h620" fill="none" stroke="#53615e"/>
+<g stroke="#d6e2e4" stroke-width="4" fill="none" stroke-linejoin="round">
+<path d="M105 200V120h24v44l54-30v30l55-30v66zM120 181h22m16 0h22m16 0h22"/>
+<path d="M436 174q14 14 28 0t28 0 28 0 28 0 28 0M436 196q14 14 28 0t28 0 28 0 28 0 28 0" stroke="#c7ff4d"/>
+<path d="M506 101q-40 48 0 48t0-48z" fill="#c7ff4d" stroke="#c7ff4d"/></g>
+<g text-anchor="middle" font-size="25"><text x="176" y="247">일반 실내 환경</text><text x="507" y="247">염분·염화물 노출</text>
+<g font-weight="bold" font-size="31"><text x="176" y="301">304 우선 검토</text><text x="507" y="301" fill="#c7ff4d">316L 비교 검토</text></g>
+<text x="340" y="399" fill="#dde6e5">농도 · 온도 · 접촉 시간 · 세척 조건을 함께 확인</text></g>
+</g></svg>

@@ -4,7 +4,7 @@ const path = require('path');
 const esc = s => String(s).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const link = p => `/insights/${p.slug}/`;
 const arrow = '<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>';
-const date = p => `<span class="jn-date"><time datetime="${p.date}">${p.date.replaceAll('-', '.')}</time><span>${p.minutes}분 읽기</span></span>`;
+const duration = p => `<span class="jn-date">${p.minutes}분 읽기</span>`;
 const photo = (p, priority) => `<div class="jn-photo${p.mockup ? ' jn-mock' : ''}" aria-hidden="true"><div><img src="${esc(p.image)}" alt="" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'}></div></div>`;
 
 function tile(p, featured = false) {
@@ -14,14 +14,18 @@ function tile(p, featured = false) {
       <div class="jn-kicker">${featured ? '<span lang="en">Cover story</span>' : ''}${esc(p.category)}</div>
       <h2>${esc(p.title)}</h2>
       <p>${esc(p.summary)}</p>
-      <div class="jn-bottom">${date(p)}<span class="jn-read"><span>기사 읽기</span>${arrow}</span></div>
+      <div class="jn-bottom">${duration(p)}<span class="jn-read"><span>기사 읽기</span>${arrow}</span></div>
     </div>
   </a>`;
 }
 
 function article(p, posts) {
   const contents = [];
-  const body = p.body.trim().replace(/<h2>(.*?)<\/h2>/gs, (_, heading) => {
+  const graphic = `<figure class="jn-chart">
+    <img src="${esc(p.graphic)}" alt="${esc(p.graphicAlt)}" loading="lazy">
+    <figcaption>${esc(p.caption)}</figcaption>
+  </figure>`;
+  const body = p.body.trim().replace('</p>', () => '</p>\n' + graphic).replace(/<h2>(.*?)<\/h2>/gs, (_, heading) => {
     const id = 'section-' + (contents.length + 1);
     const label = heading.replace(/<[^>]+>/g, '').replace(/^(역할|이유) \d+ — /, '');
     contents.push(`<li><a href="#${id}">${label}</a></li>`);
@@ -34,7 +38,7 @@ function article(p, posts) {
     <div>
       <a class="jn-back" href="/insights/">${arrow} 기술노트</a>
       <h1>${esc(p.title)}</h1>
-      <div class="jn-byline"><strong>${esc(p.category)}</strong>${date(p)}</div>
+      <div class="jn-byline"><strong>${esc(p.category)}</strong>${duration(p)}</div>
     </div>
     ${photo(p, true)}
   </header>
@@ -53,7 +57,12 @@ ${others.length ? `<section class="jn-related" aria-label="관련 기술노트">
 }
 
 module.exports = function buildInsights({ ROOT, SITE, POSTS, head, nav, foot }) {
-  const posts = POSTS.map(p => ({ category: '제조 실무', image: '/assets/img/cnc.webp', summary: p.desc, ...p }));
+  const posts = POSTS.map(p => ({ category: '제조 실무', summary: p.desc, ...p }));
+  for (const p of posts) {
+    if (!p.graphicAlt || !p.caption || ![p.image, p.graphic].every(src => src && fs.existsSync(path.join(ROOT, src)))) {
+      throw new Error('대표 이미지 또는 도해 누락 ' + p.slug);
+    }
+  }
   const cover = posts.find(p => p.cover) || posts[0];
   const url = SITE.domain + '/insights/';
   const write = (slug, meta, body) => {
@@ -94,7 +103,7 @@ ${foot()}
     write(p.slug, {
       title: `${p.title} — ${SITE.brandKo}`, desc: p.desc, url: canonical, ogImage: p.image,
       jsonld: { '@context': 'https://schema.org', '@graph': [
-        { '@type': 'Article', headline: p.title, description: p.desc, datePublished: p.date, dateModified: p.date, inLanguage: 'ko',
+        { '@type': 'Article', headline: p.title, description: p.desc, datePublished: p.date, dateModified: p.modified || p.date, inLanguage: 'ko',
           image: SITE.domain + p.image, articleSection: p.category,
           author: { '@type': 'Organization', name: SITE.brandKo, url: SITE.domain + '/' },
           publisher: { '@id': SITE.domain + '/#org' }, mainEntityOfPage: canonical },

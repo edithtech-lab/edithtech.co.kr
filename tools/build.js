@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const PROJECTS = require('../data/projects.js');
-const POSTS = require('../data/posts.js');
+const POSTS = require('./notes').load();
 
 const SITE = {
   brandKo: '이디스하우스',
@@ -700,6 +700,7 @@ ${foot()}
 
 if (process.argv.includes('--insights-only')) {
   buildInsights();
+  buildSitemap();
   console.log('기술노트 빌드 완료', POSTS.length);
   return;
 }
