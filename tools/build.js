@@ -607,74 +607,7 @@ ${foot()}
 
 // ---------- Insights (기술자료) ----------
 function buildInsights() {
-  const list = POSTS.map((p) => `
-    <a class="ins-card" href="/insights/${p.slug}/">
-      <div class="ins-date">${p.date} · ${p.minutes}분</div>
-      <div class="ins-title">${p.title}</div>
-      <div class="ins-desc">${p.desc}</div>
-      <span class="ins-more">읽기 →</span>
-    </a>`).join('\n');
-  const html = `${head({
-    title: `기술노트 — ${SITE.brandKo}`,
-    desc: '발주 전에 읽어두면 좋은 가공·소재·도면 이야기. 구매 담당자의 실제 질문에 답하는 글을 올립니다.',
-    url: SITE.domain + '/insights/',
-    jsonld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: '기술노트', url: SITE.domain + '/insights/' },
-  })}
-${nav('insights')}
-<main><div class="wn">
-  <div class="prose">
-    <h1>발주 전에 읽어두면<br>좋은 이야기.</h1>
-    <p class="lead">제조업 홈페이지 제작비부터 소재와 도면까지, 발주 담당자가 자주 묻는 질문을 정리합니다.</p>
-    <div class="ins-grid">${list}</div>
-  </div>
-</div></main>
-${foot()}
-</body>
-</html>
-`;
-  fs.mkdirSync(path.join(ROOT, 'insights'), { recursive: true });
-  fs.writeFileSync(path.join(ROOT, 'insights', 'index.html'), html);
-  POSTS.forEach(buildPost);
-}
-
-function buildPost(p) {
-  const url = `${SITE.domain}/insights/${p.slug}/`;
-  const html = `${head({
-    title: `${p.title} — ${SITE.brandKo}`,
-    desc: p.desc,
-    url,
-    jsonld: {
-      '@context': 'https://schema.org',
-      '@graph': [
-        { '@type': 'Article', headline: p.title, description: p.desc, datePublished: p.date, dateModified: p.date, inLanguage: 'ko',
-          author: { '@type': 'Organization', name: '이디스하우스', url: SITE.domain + '/' },
-          publisher: { '@id': SITE.domain + '/#org' }, mainEntityOfPage: url },
-        { '@type': 'BreadcrumbList', itemListElement: [
-          { '@type': 'ListItem', position: 1, name: '홈', item: SITE.domain + '/' },
-          { '@type': 'ListItem', position: 2, name: '기술노트', item: SITE.domain + '/insights/' },
-          { '@type': 'ListItem', position: 3, name: p.title, item: url },
-        ] },
-      ],
-    },
-  })}
-${nav('insights')}
-<main><div class="wn">
-  <article class="prose">
-    <div class="ins-date">기술노트 · ${p.date}</div>
-    <h1>${p.title}</h1>
-    ${p.body.trim()}
-    <div class="ins-cta">
-      <div><b>거래처가 자주 묻는 질문을 홈페이지에 담아보세요.</b><br>제조업 홈페이지 제작과 검색·AI 답변 대응을 함께 설계합니다.</div>
-      <a class="btn-lime" href="/#contact">제작 상담하기</a>
-    </div>
-  </article>
-</div></main>
-${foot()}
-</body>
-</html>
-`;
-  fs.mkdirSync(path.join(ROOT, 'insights', p.slug), { recursive: true });
-  fs.writeFileSync(path.join(ROOT, 'insights', p.slug, 'index.html'), html);
+  require('./insights')({ ROOT, SITE, POSTS, head, nav, foot });
 }
 
 // ---------- Privacy (개인정보처리방침) ----------
@@ -763,6 +696,12 @@ ${foot()}
 </html>
 `;
   fs.writeFileSync(path.join(ROOT, '404.html'), html);
+}
+
+if (process.argv.includes('--insights-only')) {
+  buildInsights();
+  console.log('기술노트 빌드 완료', POSTS.length);
+  return;
 }
 
 buildHome();

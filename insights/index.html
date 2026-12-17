@@ -4,18 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>기술노트 — 이디스하우스</title>
-<meta name="description" content="발주 전에 읽어두면 좋은 가공·소재·도면 이야기. 구매 담당자의 실제 질문에 답하는 글을 올립니다.">
+<meta name="description" content="이디스하우스가 제조업 현장에서 자주 듣는 질문을 다룹니다. 도면 공차와 소재 선정부터 제조업 홈페이지 제작과 운영까지, 발주 전에 확인할 기준을 정리합니다.">
 <link rel="canonical" href="https://edithtech.co.kr/insights/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="기술노트 — 이디스하우스">
-<meta property="og:description" content="발주 전에 읽어두면 좋은 가공·소재·도면 이야기. 구매 담당자의 실제 질문에 답하는 글을 올립니다.">
+<meta property="og:description" content="이디스하우스가 제조업 현장에서 자주 듣는 질문을 다룹니다. 도면 공차와 소재 선정부터 제조업 홈페이지 제작과 운영까지, 발주 전에 확인할 기준을 정리합니다.">
 <meta property="og:url" content="https://edithtech.co.kr/insights/">
-<meta property="og:image" content="https://edithtech.co.kr/assets/og.jpg">
+<meta property="og:image" content="https://edithtech.co.kr/assets/img/cnc.webp">
 <meta name="theme-color" content="#111214">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111214'/%3E%3Cpath d='M6 20 16 9l10 11M6 20h20' fill='none' stroke='%23F4F5F7' stroke-width='3'/%3E%3Crect x='22' y='23' width='5' height='5' fill='%23C7FF4D'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/css/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"기술노트","url":"https://edithtech.co.kr/insights/"}</script>
+<link rel="stylesheet" href="/assets/css/insights.css">
+<script defer src="/assets/insights.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"기술노트","url":"https://edithtech.co.kr/insights/","hasPart":[{"@type":"Article","headline":"어디까지가 제작이고, 어디부터가 운영인가","url":"https://edithtech.co.kr/insights/manufacturing-website-cost/"},{"@type":"Article","headline":"공차 표기가 단가를 바꾸는 세 가지 이유","url":"https://edithtech.co.kr/insights/tolerance-cost/"},{"@type":"Article","headline":"SUS304와 SUS316L, 언제 무엇을 써야 할까","url":"https://edithtech.co.kr/insights/sus304-vs-316l/"}]}</script>
 </head>
 <body>
 
@@ -43,32 +45,46 @@
   <a href="/about.html">소개</a>
   <a href="/contact.html">견적 문의</a>
 </div>
-<main><div class="wn">
-  <div class="prose">
-    <h1>발주 전에 읽어두면<br>좋은 이야기.</h1>
-    <p class="lead">제조업 홈페이지 제작비부터 소재와 도면까지, 발주 담당자가 자주 묻는 질문을 정리합니다.</p>
-    <div class="ins-grid">
-    <a class="ins-card" href="/insights/manufacturing-website-cost/">
-      <div class="ins-date">2026-12-14 · 3분</div>
-      <div class="ins-title">어디까지가 제작이고, 어디부터가 운영인가</div>
-      <div class="ins-desc">홈페이지를 맡길 때 업체마다 범위가 다릅니다. 제작·검색설계·운영 세 가지 역할로 나누어, 받은 견적서에서 무엇이 빠졌는지 확인하는 기준을 정리했습니다.</div>
-      <span class="ins-more">읽기 →</span>
-    </a>
-
-    <a class="ins-card" href="/insights/tolerance-cost/">
-      <div class="ins-date">2026-12-10 · 4분</div>
-      <div class="ins-title">공차 표기가 단가를 바꾸는 세 가지 이유</div>
-      <div class="ins-desc">도면의 ±0.1과 ±0.01은 숫자 한 끗 차이지만 견적은 몇 배로 벌어집니다. 가공 공정, 검사 시간, 수율 — 공차가 비용이 되는 구조와 발주 비용을 줄이는 표기 요령.</div>
-      <span class="ins-more">읽기 →</span>
-    </a>
-
-    <a class="ins-card" href="/insights/sus304-vs-316l/">
-      <div class="ins-date">2026-12-10 · 4분</div>
-      <div class="ins-title">SUS304와 SUS316L, 언제 무엇을 써야 할까</div>
-      <div class="ins-desc">둘 다 스테인리스인데 가격은 왜 다르고, 어떤 환경에서 갈라질까. 몰리브덴 한 가지 차이가 만드는 내식성 차이와, 과스펙 없이 고르는 기준.</div>
-      <span class="ins-more">읽기 →</span>
-    </a></div>
+<main class="jn"><div class="jn-wrap">
+<header class="jn-mast">
+  <h1>기술노트</h1>
+  <div role="group" class="jn-topics" aria-label="주제별 보기" hidden>
+    <button type="button" data-filter="" aria-pressed="true">전체</button>
+    <button type="button" data-filter="홈페이지" aria-pressed="false">홈페이지</button>
+    <button type="button" data-filter="도면·가공" aria-pressed="false">도면·가공</button>
+    <button type="button" data-filter="소재" aria-pressed="false">소재</button>
   </div>
+  <span role="status" class="jn-sr"></span>
+</header>
+<div class="jn-grid">
+  <a class="jn-tile jn-cover" href="/insights/tolerance-cost/" data-topic="도면·가공">
+    <div class="jn-photo" aria-hidden="true"><div><img src="/assets/img/cnc.webp" alt="" fetchpriority="high"></div></div>
+    <div class="jn-copy">
+      <div class="jn-kicker"><span lang="en">Cover story</span>도면·가공</div>
+      <h2>공차 표기가 단가를 바꾸는 세 가지 이유</h2>
+      <p>도면의 ±0.1을 ±0.01로 바꾸면 왜 견적이 달라질까요? 가공 공정과 검사 시간, 수율을 차례로 살펴봅니다.</p>
+      <div class="jn-bottom"><span class="jn-date"><time datetime="2026-12-10">2026.12.10</time><span>4분 읽기</span></span><span class="jn-read"><span>기사 읽기</span><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></div>
+    </div>
+  </a>
+  <a class="jn-tile" href="/insights/manufacturing-website-cost/" data-topic="홈페이지">
+    <div class="jn-photo jn-mock" aria-hidden="true"><div><img src="/assets/img/desk/precision.webp" alt="" loading="lazy"></div></div>
+    <div class="jn-copy">
+      <div class="jn-kicker">홈페이지</div>
+      <h2>어디까지가 제작이고, 어디부터가 운영인가</h2>
+      <p>원고와 사진은 누가 준비하고, 공개한 뒤 제품 정보는 누가 고칠까요? 견적서에서 제작·검색설계·운영 범위를 구분하는 법을 짚어봅니다.</p>
+      <div class="jn-bottom"><span class="jn-date"><time datetime="2026-12-14">2026.12.14</time><span>3분 읽기</span></span><span class="jn-read"><span>기사 읽기</span><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></div>
+    </div>
+  </a>
+  <a class="jn-tile" href="/insights/sus304-vs-316l/" data-topic="소재">
+    <div class="jn-photo" aria-hidden="true"><div><img src="/assets/img/fab-parts.webp" alt="" loading="lazy"></div></div>
+    <div class="jn-copy">
+      <div class="jn-kicker">소재</div>
+      <h2>SUS304와 SUS316L, 언제 무엇을 써야 할까</h2>
+      <p>같은 스테인리스라도 설치 장소와 세척 방식에 따라 선택이 달라집니다. 발주 전에 확인할 세 가지 조건을 정리했습니다.</p>
+      <div class="jn-bottom"><span class="jn-date"><time datetime="2026-12-10">2026.12.10</time><span>4분 읽기</span></span><span class="jn-read"><span>기사 읽기</span><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></div>
+    </div>
+  </a>
+</div>
 </div></main>
 
 <footer class="foot">

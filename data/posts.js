@@ -1,8 +1,13 @@
 // 기술자료(인사이트) — 구매 담당자의 실제 질문에 답하는 글.
-// 새 글은 배열 맨 앞에 추가. body는 .prose 안에 들어갈 HTML.
+// 새 글은 배열 맨 앞에 추가. category, image, summary는 목록용, body의 h2는 목차로 사용.
+// cover는 대표 기사 한 편에만 지정. mockup은 웹 시안을 브라우저 프레임에 표시.
 module.exports = [
   {
     slug: 'manufacturing-website-cost',
+    category: '홈페이지',
+    image: '/assets/img/desk/precision.webp',
+    mockup: true,
+    summary: '원고와 사진은 누가 준비하고, 공개한 뒤 제품 정보는 누가 고칠까요? 견적서에서 제작·검색설계·운영 범위를 구분하는 법을 짚어봅니다.',
     title: '어디까지가 제작이고, 어디부터가 운영인가',
     desc: '홈페이지를 맡길 때 업체마다 범위가 다릅니다. 제작·검색설계·운영 세 가지 역할로 나누어, 받은 견적서에서 무엇이 빠졌는지 확인하는 기준을 정리했습니다.',
     date: '2026-12-14',
@@ -53,6 +58,10 @@ module.exports = [
   },
   {
     slug: 'tolerance-cost',
+    category: '도면·가공',
+    image: '/assets/img/cnc.webp',
+    cover: true,
+    summary: '도면의 ±0.1을 ±0.01로 바꾸면 왜 견적이 달라질까요? 가공 공정과 검사 시간, 수율을 차례로 살펴봅니다.',
     title: '공차 표기가 단가를 바꾸는 세 가지 이유',
     desc: '도면의 ±0.1과 ±0.01은 숫자 한 끗 차이지만 견적은 몇 배로 벌어집니다. 가공 공정, 검사 시간, 수율 — 공차가 비용이 되는 구조와 발주 비용을 줄이는 표기 요령.',
     date: '2026-12-10',
@@ -81,6 +90,9 @@ module.exports = [
   },
   {
     slug: 'sus304-vs-316l',
+    category: '소재',
+    image: '/assets/img/fab-parts.webp',
+    summary: '같은 스테인리스라도 설치 장소와 세척 방식에 따라 선택이 달라집니다. 발주 전에 확인할 세 가지 조건을 정리했습니다.',
     title: 'SUS304와 SUS316L, 언제 무엇을 써야 할까',
     desc: '둘 다 스테인리스인데 가격은 왜 다르고, 어떤 환경에서 갈라질까. 몰리브덴 한 가지 차이가 만드는 내식성 차이와, 과스펙 없이 고르는 기준.',
     date: '2026-12-10',
