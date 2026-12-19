@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 736" width="640" height="736" role="img" aria-labelledby="t d">
+<title id="t">근접 센서 한 모델의 수집 기록 읽기</title>
+<desc id="d">가상 사례. 마지막 수집 09:10, 모델명 수정 11:40. 수집이 수정 전이므로 새 제목을 읽었는지는 미확인이다. 미수집일 때 접근 경로, 수집 뒤에는 색인 상태, 색인 뒤에는 검색어와 제목을 확인한다.</desc>
+<rect width="640" height="736" fill="#151b1a" rx="24"/>
+<g font-family="'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="30" fill="#f6f8f4">
+<text x="36" y="55" fill="#c2fa55" font-weight="700">근접 센서  /  PX-12N</text>
+<text x="604" y="55" text-anchor="end" fill="#c5cecb" font-size="27">가상 예시</text>
+<text x="36" y="122" font-size="40" font-weight="700">수정한 제목을 읽었을까?</text>
+<path d="M44 224H591" stroke="#73807b" stroke-width="4"/><path d="M580 214l12 10-12 10" fill="none" stroke="#73807b" stroke-width="4"/>
+<circle cx="60" cy="224" r="12" fill="#fafcf9"/><circle cx="363" cy="224" r="12" fill="#c2fa55"/>
+<g font-weight="700" font-size="42"><text x="36" y="195">09:10</text><text x="339" y="195" fill="#c2fa55">11:40</text></g>
+<text x="36" y="280">마지막 수집</text><text x="339" y="280">모델명 수정</text>
+<rect x="32" y="311" width="576" height="78" rx="12" fill="#c2fa55"/>
+<text x="320" y="361" text-anchor="middle" fill="#152112" font-weight="700">새 제목 수집 여부는 미확인</text>
+<g fill="#b7c7c0" font-size="27"><text x="36" y="453">문서 상태</text><text x="214" y="453">다음 확인 항목</text></g>
+<path d="M36 477H604M36 553H604M36 629H604" stroke="#48534f" stroke-width="2"/>
+<g font-weight="700" fill="#c2fa55"><text x="36" y="527">미수집</text><text x="36" y="603">수집</text><text x="36" y="679">색인</text></g>
+<text x="214" y="527">제품 링크와 접근 허용</text><text x="214" y="603">수집 시각과 색인 상태</text><text x="214" y="679">검색어와 제품 제목</text>
+</g></svg>
