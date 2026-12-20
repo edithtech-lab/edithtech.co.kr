@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 904" width="600" height="904" role="img" aria-labelledby="title desc">
+<title id="title">데이터 기록계의 모델명과 통신 방식 확인하기</title>
+<desc id="desc">첫째 안은 표의 왼쪽 모델 열을 고정하고 끝 열의 통신 방식을 비교합니다. 둘째 안은 한 모델의 채널 수와 통신 방식을 묶습니다. 가상 DR-08은 8채널과 RS-485, DR-16은 16채널과 이더넷입니다.</desc>
+<rect width="600" height="904" rx="24" fill="#141a19"/>
+<g font-family="'Noto Sans CJK KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" fill="#f7f9f7" font-size="29">
+<text x="32" y="54" fill="#c0fa59" font-size="27">데이터 기록계  /  가상 규격</text>
+<text x="32" y="117" font-size="39" font-weight="700">끝 열에도 모델명이 남도록</text>
+<path d="M32 148H568" stroke="#45504c" stroke-width="2"/>
+<text x="32" y="201" font-weight="700"><tspan fill="#c0fa59">A</tspan>　두 모델의 통신 방식 비교</text>
+<rect x="32" y="227" width="536" height="209" rx="12" fill="#29322f"/>
+<path d="M44 227H227V436H44Q32 436 32 424V239Q32 227 44 227" fill="#c0fa59"/>
+<path d="M32 294H568M32 365H568" stroke="#57635d" stroke-width="2"/>
+<g text-anchor="middle" font-weight="700">
+<g fill="#152015"><text x="130" y="272" font-size="27">모델 고정</text><text x="130" y="341">DR-08</text><text x="130" y="413">DR-16</text></g>
+<text x="398" y="272" font-size="27">통신 방식</text><text x="398" y="341">RS-485</text><text x="398" y="413">이더넷</text></g>
+<path d="M245 470H550m-13 -12 13 12-13 12m-279 -24-13 12 13 12" stroke="#c0fa59" fill="none" stroke-width="3"/>
+<text x="32" y="481" font-size="27">표 안에서 이동</text>
+<path d="M32 514H568" stroke="#45504c" stroke-width="2"/>
+<text x="32" y="571" font-weight="700"><tspan fill="#c0fa59">B</tspan>　한 모델의 조건 확인</text>
+<g fill="#f2f5ee"><rect x="32" y="598" width="536" height="124" rx="12"/><rect x="32" y="740" width="536" height="124" rx="12"/></g>
+<g fill="#15201e" font-weight="700"><text x="56" y="652" font-size="34">DR-08</text><text x="56" y="794" font-size="34">DR-16</text></g>
+<g fill="#32453d" font-size="29"><text x="56" y="699">8채널　 /　 통신 방식　 RS-485</text><text x="56" y="841">16채널　/　 통신 방식　 이더넷</text></g>
+</g></svg>
