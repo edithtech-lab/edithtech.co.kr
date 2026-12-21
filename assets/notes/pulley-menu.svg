@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="836" viewBox="0 0 600 836" role="img" aria-labelledby="title desc">
+<title id="title">타이밍 풀리 구매자의 메뉴 이동도</title>
+<desc id="desc">왼쪽은 발주서의 TP-24를 찾는 경로, 오른쪽은 품번 없이 도면 D-7을 검토받는 경로. 변경 시 기준 품번과 변경 도면을 함께 남긴다.</desc>
+<rect width="600" height="836" rx="24" fill="#131b1a"/>
+<g font-family="'Noto Sans CJK KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" text-anchor="middle">
+<text x="300" y="63" fill="#f5f7f2" font-size="40" font-weight="700">어떤 자료가 있나요?</text>
+<text x="300" y="114" fill="#c2f961" font-size="27" font-weight="500">타이밍 풀리  /  가상 예시</text>
+<rect x="32" y="155" width="256" height="105" rx="14" fill="#2a3533"/>
+<text x="160" y="194" fill="#c8d3cd" font-size="27" font-weight="500">발주서</text>
+<text x="160" y="239" fill="#f5f7f2" font-size="37" font-weight="700">TP-24</text>
+<path d="M160 268v31m-10 -10 10 10 10 -10" fill="none" stroke="#c2f961" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="311" width="256" height="120" rx="14" fill="#c2f961"/>
+<text x="160" y="361" fill="#131b1a" font-size="28" font-weight="700">품번으로 찾기</text>
+<text x="160" y="404" fill="#131b1a" font-size="28" font-weight="500">TP-24 상세</text>
+<path d="M160 442v31m-10 -10 10 10 10 -10" fill="none" stroke="#c2f961" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="485" width="256" height="120" rx="14" fill="#f5f7f2"/>
+<text x="160" y="535" fill="#131b1a" font-size="28" font-weight="700">이 규격으로 문의</text>
+<text x="160" y="578" fill="#131b1a" font-size="28" font-weight="500">TP-24 확인</text>
+<rect x="312" y="155" width="256" height="105" rx="14" fill="#2a3533"/>
+<text x="440" y="194" fill="#c8d3cd" font-size="27" font-weight="500">도면</text>
+<text x="440" y="239" fill="#f5f7f2" font-size="37" font-weight="700">D-7</text>
+<path d="M440 268v31m-10 -10 10 10 10 -10" fill="none" stroke="#c2f961" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="312" y="311" width="256" height="120" rx="14" fill="#c2f961"/>
+<text x="440" y="361" fill="#131b1a" font-size="28" font-weight="700">도면으로</text>
+<text x="440" y="404" fill="#131b1a" font-size="28" font-weight="500">제작 검토</text>
+<path d="M440 442v31m-10 -10 10 10 10 -10" fill="none" stroke="#c2f961" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="312" y="485" width="256" height="120" rx="14" fill="#f5f7f2"/>
+<text x="440" y="535" fill="#131b1a" font-size="28" font-weight="700">품번 없음 선택</text>
+<text x="440" y="578" fill="#131b1a" font-size="28" font-weight="500">D-7 입력</text>
+<path d="M32 650H568" stroke="#54645f" stroke-width="2"/>
+<text x="300" y="712" fill="#c2f961" font-size="30" font-weight="700">기존품의 축 구멍을 바꾼다면</text>
+<text x="300" y="776" fill="#f5f7f2" font-size="29" font-weight="700">기준 품번 TP-24  +  변경 도면 D-7</text>
+</g></svg>
