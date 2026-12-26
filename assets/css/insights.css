@@ -158,3 +158,10 @@
   html {scroll-behavior:auto}
   .jn-photo div,.jn svg {transition:none}
 }
+
+.jn-body .jn-example{margin:2em 0 0;border-top:1px solid #d4d9d5;padding-top:1.3em;word-break:keep-all}
+.jn-body .jn-example + .jn-cta{margin-top:28px}
+.jn-cta .jn-actions{display:grid;gap:12px}
+.jn-cta .jn-actions a{justify-content:space-between;min-height:36px}
+.jn-cta .jn-actions a:last-child{color:white}
+.jn-cta .jn-actions a:hover{text-decoration:underline;text-underline-offset:5px}

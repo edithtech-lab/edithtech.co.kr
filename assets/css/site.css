@@ -468,3 +468,11 @@ section.lt + section.lt{padding-top:24px}
 
 .wordmark,.wm-foot{gap:2px}
 .wordmark small,.wm-foot small{margin-top:0}
+
+.resource-link {color:var(--fg);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--lime)}
+.resource-link:hover {color:var(--lime)}
+.work-actions {display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:26px}
+.vs .vs-col li,.pkg3 .p-card li,.land-sec .pkg-note {font-size:16px;color:var(--muted)}
+.land-sec .p-price {font-size:19px}
+.land-sec .faq p {font-size:16px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

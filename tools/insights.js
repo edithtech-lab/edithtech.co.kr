@@ -19,7 +19,21 @@ function tile(p, featured = false) {
   </a>`;
 }
 
+// Point readers to one concrete example and one next step, even without JavaScript.
+const examples = {
+  'cnc-inspection-report': ['/showroom/edith-house/precision.html#quality', '정밀 가공 시안에서 품질 관리 항목 보기'],
+  'machining-capacity': ['/work/edithplastic/', '이디스CNC 제작 사례에서 소재별 가공 조건 보기'],
+  'pump-flow-head': ['/showroom/maruflow/#select', '영문 펌프 시안에서 유량과 양정으로 모델 고르기'],
+  'mobile-spec-table': ['/showroom/edith-house/materials.html#spec', '소재별 규격표 시안을 휴대폰에서 확인하기'],
+  'standard-custom-menu': ['/showroom/dandan/#work', '정밀 가공 시안에서 품목별 견적 경로 보기'],
+  'naver-product-url-check': ['/#ai-search', '검색설계에서 수집과 답변을 점검하는 방법 보기'],
+  'product-url-migration': ['/#diagnosis', '기존 홈페이지의 제품 안내와 문의 경로 점검하기'],
+  'manufacturing-website-cost': ['/#pricing', '홈페이지 제작과 검색설계의 실제 가격 비교하기'],
+  'sus304-vs-316l': ['/industries/manufacturing/', '공장 홈페이지에 소재와 가공 조건을 담는 법'],
+  'tolerance-cost': ['/showroom/edith-house/precision.html#check', '가공 조건을 선택하는 견적 문의 시안 보기'],
+};
 function article(p, posts) {
+  const [href, label] = examples[p.slug] || ['/industries/manufacturing/', '제조업 홈페이지 구성 가이드 보기'];
   const contents = [];
   const graphic = `<figure class="jn-chart">
     <img src="${esc(p.graphic)}" alt="${esc(p.graphicAlt)}" loading="lazy">
@@ -46,7 +60,11 @@ function article(p, posts) {
     ${contents.length ? `<nav class="jn-toc" aria-label="본문 목차"><strong>이 글의 목차</strong><ol>${contents.join('')}</ol></nav>` : ''}
     <div class="jn-body">
       ${body}
-      <aside class="jn-cta"><p>거래처가 자주 묻는 질문을<br>홈페이지에 담아보세요.</p><a href="/#contact">제작 상담하기 ${arrow}</a></aside>
+      <p class="jn-example"><a href="${esc(href)}">${esc(label)}</a></p>
+      <aside class="jn-cta">
+        <p>우리 제품을 소개할 때<br>어떤 기능이 필요할까요?</p>
+        <div class="jn-actions"><a href="/guides/website-brief/">견적 요청서 작성하기 ${arrow}</a><a href="/#contact">홈페이지 제작 상담 ${arrow}</a></div>
+      </aside>
     </div>
   </div>
 </article>
@@ -81,7 +99,7 @@ ${foot()}
   };
   const topics = [...new Set(posts.map(p => p.category))];
   write('', {
-    title: `기술노트 — ${SITE.brandKo}`,
+    title: `제조업 홈페이지 기술노트 | 제품 사양·검색·견적 문의 — ${SITE.brandKo}`,
     desc: '이디스하우스가 제조업 현장에서 자주 듣는 질문을 다룹니다. 도면 공차와 소재 선정부터 제조업 홈페이지 제작과 운영까지, 발주 전에 확인할 기준을 정리합니다.',
     url, ogImage: cover.image,
     jsonld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: '기술노트', url,
@@ -101,12 +119,12 @@ ${foot()}
   for (const p of posts) {
     const canonical = SITE.domain + link(p);
     write(p.slug, {
-      title: `${p.title} — ${SITE.brandKo}`, desc: p.desc, url: canonical, ogImage: p.image,
+      title: `${p.slug === 'manufacturing-website-cost' ? '홈페이지 제작 견적서에서 검색설계와 운영 범위 확인하기' : p.title} — ${SITE.brandKo}`, desc: p.desc, url: canonical, ogImage: p.image,
       jsonld: { '@context': 'https://schema.org', '@graph': [
         { '@type': 'Article', headline: p.title, description: p.desc, datePublished: p.date, dateModified: p.modified || p.date, inLanguage: 'ko',
           image: SITE.domain + p.image, articleSection: p.category,
           author: { '@type': 'Organization', name: SITE.brandKo, url: SITE.domain + '/' },
-          publisher: { '@id': SITE.domain + '/#org' }, mainEntityOfPage: canonical },
+          publisher: { '@type': 'Organization', '@id': SITE.domain + '/#org', name: SITE.brandKo, url: SITE.domain + '/' }, url: canonical, mainEntityOfPage: canonical },
         { '@type': 'BreadcrumbList', itemListElement: [
           { '@type': 'ListItem', position: 1, name: '홈', item: SITE.domain + '/' },
           { '@type': 'ListItem', position: 2, name: '기술노트', item: url },

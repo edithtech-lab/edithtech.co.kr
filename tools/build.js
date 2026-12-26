@@ -14,7 +14,6 @@ const SITE = {
   bizNo: '889-88-03316',
   address: '경기도 안양시 동안구 엘에스로 92, 20동 234,235호(호계동, 국제유통단지)',
   description: '제품·소재·설비·가공 역량과 제작 사례를 발주처가 확인할 수 있게 정리하고, 견적 문의로 연결하는 제조업 홈페이지를 만듭니다. 제조 B2B를 직접 운영해 온 팀.',
-  pricing: null, // 가격 확정 시 { basic, multilang, commerce } — 제조업 상세에 노출
 };
 
 const TYPES = [
@@ -46,18 +45,26 @@ const favicon = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
 const LOGO_ROOF = `<svg viewBox="0 0 340 96" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="square"><path d="M8 88h324"/><path d="M12 86 170 14l158 72"/><path d="M170 20v64"/><path d="M100 46v40"/><path d="M240 46v40"/><path d="M102 48 168 84"/><path d="M238 48 172 84"/></g><g fill="currentColor"><path d="M64 22h20v34H64z"/><path d="M59 13h30v10H59z"/></g></svg>`;
 const LOGO_LOCKUP = `${LOGO_ROOF}<b>EDITH HOUSE<i aria-hidden="true"></i></b><small>이디스하우스</small>`;
 
+const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const organization = { '@type': 'Organization', '@id': SITE.domain + '/#org', name: SITE.brandKo, alternateName: SITE.brandEn, url: SITE.domain + '/' };
 function head({ title, desc, url, ogImage, jsonld, styles = ['/assets/css/site.css'], scripts = [], themeColor = '#111214' }) {
+  const isArticle = jsonld?.['@graph']?.some(node => node['@type'] === 'Article');
+  const data = jsonld || { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url, inLanguage: 'ko', publisher: organization };
   return `<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title}</title>
-<meta name="description" content="${desc}">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
-<meta property="og:type" content="website">
-<meta property="og:title" content="${title}">
-<meta property="og:description" content="${desc}">
+<meta property="og:type" content="${isArticle ? 'article' : 'website'}">
+<meta property="og:site_name" content="${SITE.brandKo}">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="${url.endsWith('/404.html') ? 'noindex,follow' : 'max-image-preview:large'}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE.domain}${ogImage || '/assets/og.jpg'}">
 ${url === SITE.domain + '/' ? `<meta name="naver-site-verification" content="f3e77496b6d4878d7409f799a75ee908a3a78bed">
@@ -65,7 +72,7 @@ ${url === SITE.domain + '/' ? `<meta name="naver-site-verification" content="f3e
 <link rel="icon" href="${favicon}">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 ${styles.map((src) => `<link rel="stylesheet" href="${src}">`).join('\n')}
-${scripts.length ? scripts.map((src) => `<script defer src="${src}"></script>`).join('\n') + '\n' : ''}${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ''}
+${scripts.length ? scripts.map((src) => `<script defer src="${src}"></script>`).join('\n') + '\n' : ''}<script type="application/ld+json">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>
 </head>
 <body>`;
 }
@@ -78,7 +85,7 @@ function nav(active) {
   <div class="topbar-in">
     <a href="/" class="wordmark" aria-label="EDITH HOUSE 홈">${LOGO_LOCKUP}</a>
     <nav class="capsule" aria-label="주 메뉴">
-      <a href="/concepts/"${on('concept')}>업종별 시안</a>
+      <a href="/concepts/"${on('concept')}>기능 시안</a>
       <a href="/#services"${on('services')}>제작 범위</a>
       <a href="/industries/manufacturing/"${on('mfg')}>제조업 안내</a>
       <a href="/insights/"${on('insights')}>기술노트</a>
@@ -112,6 +119,8 @@ function foot() {
       <div class="foot-t">메뉴</div>
       <a href="/concepts/">업종별 시안</a>
       <a href="/industries/manufacturing/">제조업 안내</a>
+      <a href="/works.html">제작 사례</a>
+      <a href="/guides/website-brief/">견적 요청서 양식</a>
       <a href="/insights/">기술노트</a>
       <a href="/about.html">소개</a>
       <a href="/contact.html">견적 문의</a>
@@ -172,6 +181,17 @@ const hoverVideoJs = `
 </script>`;
 
 // ---------- Home ----------
+// Keep visible answers and the FAQ markup in sync.
+const homeFaq = [
+  ["제조업 홈페이지 제작 비용은 얼마인가요?","이디스하우스의 홈페이지 제작은 99만 원, 검색설계 포함 제작은 150만 원입니다. 두 금액은 각각 부가세 별도입니다. 두 상품 모두 회사와 제품 소개, 모바일 화면, 전화·이메일 문의 연결을 포함합니다. 제품 수, 도면 첨부나 다국어 같은 추가 기능은 견적 전에 범위를 정합니다."],
+  ["검색설계를 추가하면 무엇이 달라지나요?","발주처가 실제로 묻는 질문을 정하고, 답을 제품·가공 조건·사례 페이지에 담습니다. 네이버와 구글에 사이트를 등록하고 검색 색인 상태를 점검합니다. 오픈 때와 60일 후에 같은 질문으로 검색 결과와 AI 답변을 비교해 리포트를 드립니다."],
+  ["제품 사진이나 소개 자료가 부족해도 되나요?","주력 품목 한 가지와 거래처가 자주 묻는 질문부터 알려주세요. 인터뷰로 원고를 정리하고 기존 사진의 배경과 색감을 보정할 수 있습니다. 편집 장수와 추가 촬영 비용은 견적 단계에서 안내합니다."],
+  ["ChatGPT·Gemini·Claude에 꼭 나오게 해주나요?","특정 답변에 인용되거나 검색 상위에 노출되는 것은 보장할 수 없습니다. 웹 검색을 사용하는 서비스에서 회사명이 언급되는지, 실제로 우리 페이지가 출처로 연결되는지 따로 확인합니다. 같은 질문도 시점에 따라 결과가 달라질 수 있습니다."],
+  ["AEO·GEO는 무엇인가요?","AEO는 질문에 대한 답을 찾기 쉽게 만드는 작업이고, GEO는 생성형 검색에서 그 답의 근거를 잘 읽을 수 있도록 정보를 구성하는 작업입니다. 예를 들어 소량 가공을 받는다면 소재별 최소 수량과 예외 조건을 해당 제품 페이지에 함께 적습니다."],
+  ["제작 기간은 어떻게 정하나요?","제품 수와 페이지 구성, 사진·원고 준비 상태, 필요한 기능을 확인한 뒤 일정을 안내합니다. 시안 확인일과 수정 횟수, 최종 인계일은 계약 전에 정합니다."],
+  ["기존 홈페이지를 일부만 고칠 수도 있나요?","기존 주소와 수정 권한을 먼저 확인합니다. 제품 정보와 주소를 유지하면서 사양표나 견적 문의부터 개선할 수 있는지 검토합니다."],
+  ["오픈 후 내용 수정과 검색 점검도 맡길 수 있나요?","검색설계에는 오픈 시점과 60일 후의 점검이 포함됩니다. 그 이후의 재점검, 제품 추가, 관리 화면 구축과 기능 수정은 별도로 협의합니다."],
+];
 function buildHome() {
   const pageHead = head({
     title: '제조업 홈페이지 제작 | 이디스하우스 EDITH HOUSE',
@@ -179,20 +199,21 @@ function buildHome() {
     url: SITE.domain + '/',
     themeColor: '#141615',
     styles: ['styles.css', 'v5.css', 'linear.css?v=wh3', 'motion.css?v=mo6', 'showcase.css?v=9'].map((name) => '/assets/home/' + name),
-    scripts: ['app.js?v=contact5', 'metrics.js?v=2', 'v5.js?v=sample2', 'motion.js?v=depth1', 'showcase.js?v=2'].map((name) => '/assets/home/' + name),
+    scripts: ['app.js?v=contact5', 'metrics.js?v=3', 'v5.js?v=sample2', 'motion.js?v=depth1', 'showcase.js?v=2'].map((name) => '/assets/home/' + name),
     jsonld: {
       '@context': 'https://schema.org',
       '@graph': [
         {
-          '@type': 'ProfessionalService', '@id': SITE.domain + '/#org',
+          '@type': 'Organization', '@id': SITE.domain + '/#org',
           name: SITE.brandKo, legalName: SITE.corp, alternateName: SITE.brandEn, url: SITE.domain + '/',
-          email: SITE.email, telephone: '+82-10-2541-1858', taxID: SITE.bizNo, openingHours: 'Mo-Fr 09:00-18:00',
+          sameAs: ['https://blog.naver.com/dongne_unni'],
+          email: SITE.email, telephone: '+82-10-2541-1858', taxID: SITE.bizNo, contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: '+82-10-2541-1858', hoursAvailable: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday'], opens: '09:00', closes: '18:00' } },
           description: '제조업 전문 홈페이지 제작. 제품·가공 조건·설비·제작 사례를 발주처가 확인할 수 있게 정리하고, 네이버·구글 검색과 AI 답변(AEO) 대응까지 설계합니다.',
           address: { '@type': 'PostalAddress', streetAddress: '엘에스로 92, 20동 234,235호 (호계동, 국제유통단지)', addressLocality: '안양시 동안구', addressRegion: '경기도', addressCountry: 'KR' },
           areaServed: ['안양시', '군포시', '의왕시', '수원시', '화성시', '수도권'],
           knowsAbout: ['제조업 홈페이지 제작', '공장 홈페이지', 'B2B 웹사이트', '검색엔진 최적화', 'AI 검색 대응'],
         },
-        { '@type': 'WebSite', url: SITE.domain + '/', name: '이디스하우스 — 제조업 홈페이지 제작', publisher: { '@id': SITE.domain + '/#org' }, inLanguage: 'ko' },
+        { '@type': 'WebSite', url: SITE.domain + '/', name: SITE.brandKo, alternateName: SITE.brandEn, publisher: { '@id': SITE.domain + '/#org' }, inLanguage: 'ko' },
         {
           '@type': 'Service', name: '제조업 홈페이지 제작', serviceType: '웹사이트 제작',
           provider: { '@id': SITE.domain + '/#org' }, areaServed: '대한민국',
@@ -203,19 +224,16 @@ function buildHome() {
         },
         {
           '@type': 'FAQPage',
-          mainEntity: [
-            { '@type': 'Question', name: '제품 사진이나 소개 자료가 부족해도 되나요?', acceptedAnswer: { '@type': 'Answer', text: '보유 중인 사진·제품 목록·소개서를 먼저 확인합니다. 기존 사진의 배경 정리와 색감 보정, 인터뷰를 통한 설명 정리를 함께 검토하며, 편집 장수와 추가 촬영 등은 견적 단계에서 범위를 안내합니다.' } },
-            { '@type': 'Question', name: 'ChatGPT·Gemini·Claude에 꼭 나오게 해주나요?', acceptedAnswer: { '@type': 'Answer', text: 'AI에는 업체를 등록하는 곳이 없습니다. 웹 검색을 사용하는 AI 답변에는 공개된 웹페이지가 출처로 표시될 수 있습니다. 그래서 발주처 질문에 답이 되도록 품목·조건·사례 페이지를 정리하고, 검색 로봇이 읽을 수 있게 색인 상태를 점검하고, 실제 질문으로 회사명 언급과 출처 연결을 확인해 기록합니다. 특정 노출이나 순위는 보장하지 않으며, 오픈 시점과 60일 후의 답변을 나란히 기록해 보여드립니다.' } },
-            { '@type': 'Question', name: 'AEO·GEO는 무엇인가요?', acceptedAnswer: { '@type': 'Answer', text: '검색 결과에 오르도록 사이트를 다듬는 일이 SEO라면, AEO·GEO는 AI의 답변에 참고되도록 준비하는 작업입니다. 어딘가에 신청하는 등록 절차가 아니라 AI가 읽어 가는 원천인 검색 색인과 공개 페이지를 잘 만들어 두는 일입니다.' } },
-            { '@type': 'Question', name: '제작비와 기간은 어떻게 정하나요?', acceptedAnswer: { '@type': 'Answer', text: '필요한 페이지 수, 기능, 검색설계 범위와 보유 자료를 확인한 뒤 견적을 안내합니다. 제작 일정과 수정·인계 조건은 계약 전에 함께 정합니다.' } },
-            { '@type': 'Question', name: '기존 홈페이지를 일부만 고칠 수도 있나요?', acceptedAnswer: { '@type': 'Answer', text: '현재 사이트의 기술 환경과 수정 권한을 확인한 뒤 판단합니다. 활용할 수 있는 주소와 콘텐츠는 유지하고 필요한 부분부터 개선하는 범위를 검토합니다.' } },
-            { '@type': 'Question', name: '오픈 후 내용 수정과 검색 점검도 맡길 수 있나요?', acceptedAnswer: { '@type': 'Answer', text: '검색설계를 선택하면 오픈 때와 60일 후에 같은 구매 질문을 점검하고 결과를 전달합니다. 그 이후의 재점검, 콘텐츠 추가, 기능 수정은 별도로 협의합니다.' } },
-          ],
+          mainEntity: homeFaq.map(([name, text]) => ({
+            '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text },
+          })),
         },
       ],
     },
   });
-  const body = fs.readFileSync(path.join(__dirname, 'templates', 'home.html'), 'utf8');
+  const faq = homeFaq.map(([question, answer], index) =>
+    `<details${index ? '' : ' open'}><summary>${esc(question)}</summary><p>${esc(answer)}</p></details>`).join('\n');
+  const body = fs.readFileSync(path.join(__dirname, 'templates', 'home.html'), 'utf8').replace('{{FAQ}}', faq);
   fs.writeFileSync(path.join(ROOT, 'index.html'), pageHead + '\n' + body);
 }
 
@@ -233,15 +251,15 @@ function buildWorks() {
     </a>`).join('\n');
 
   const html = `${head({
-    title: `Works — ${SITE.brandKo} 제작 사례`,
-    desc: '이디스하우스가 직접 제작해 운영하는 프로젝트 — 브랜드 사이트, SaaS, 웹 서비스.',
+    title: `홈페이지 제작 사례 | 제조업·브랜드·웹서비스 — ${SITE.brandKo}`,
+    desc: '이디스하우스가 제작하고 운영하는 웹사이트를 소개합니다. 제조업 소재별 사양표와 견적 문의, 브랜드 소개와 웹서비스의 실제 구현 화면을 확인하세요.',
     url: SITE.domain + '/works.html',
   })}
 ${nav('works')}
 <main><div class="wn">
   <div class="page-head">
     <h1 class="page-title">Works <span class="count" id="count">${PROJECTS.length}</span></h1>
-    <p class="page-sub">직접 제작해 운영 중인 프로젝트입니다. 카드에 마우스를 올리면 실제 화면이 움직입니다.</p>
+    <p class="page-sub">직접 제작해 운영하는 프로젝트입니다. 제조업 사례에서 <a class="resource-link" href="/work/edithplastic/">소재별 견적 문의</a>와 <a class="resource-link" href="/work/edithplasticcom/">다국어 제품 소개</a>를 살펴보세요.</p>
     <div class="chips">
     ${chips}
     </div>
@@ -287,7 +305,7 @@ function buildConcepts() {
     </a>`).join('\n');
 
   const html = `${head({
-    title: `업종별 홈페이지 시안 — ${SITE.brandKo}`,
+    title: `제조업 홈페이지 기능 시안 | 도면 견적·사양표·계산기 — ${SITE.brandKo}`,
     desc: '정밀 가공, 산업 설비, 소재 등 업종별 홈페이지 시안과 견적 문의·제품 탐색 기능을 둘러보세요.',
     url: SITE.domain + '/concepts/',
   })}
@@ -295,7 +313,7 @@ ${nav('concept')}
 <main><div class="wn">
   <div class="page-head">
     <h1 class="page-title">업종별 홈페이지 시안 <span class="count" id="count">${CONCEPTS.length}</span></h1>
-    <p class="page-sub">도면을 첨부하는 견적 문의부터 용량 계산기까지, 필요한 기능을 골라 화면에서 사용해 보세요.</p>
+    <p class="page-sub">가상 브랜드로 만든 기능 시안입니다. 견적 문의와 용량 계산기를 직접 써보세요. 디자인을 먼저 보려면 <a class="resource-link" href="/#concepts">업종별 첫 화면 12종</a>을 확인하세요.</p>
     <div class="chips">
     ${chips}
     </div>
@@ -327,27 +345,27 @@ ${hoverVideoJs}
 
 // ---------- 제조업 상세 (/industries/manufacturing/) ----------
 function buildManufacturing() {
-  const pricing = SITE.pricing;
   const html = `${head({
-    title: `제조업 홈페이지 제작 — ${SITE.brandKo}`,
-    desc: '제조 B2B를 직접 운영해 본 팀이 제품 사양표, 설비·인증, 도면 첨부 견적 폼까지 자체 코드로 만듭니다.',
+    title: `공장 홈페이지 구성 가이드 | 제품 사양표·도면 견적 문의 — ${SITE.brandKo}`,
+    desc: '공장 홈페이지에 어떤 정보를 담아야 할까요? 가공 업체와 장비 제조사에 맞는 제품 사양표, 도면 견적 문의 예시와 실제 제작 사례, 기본·추가 비용을 확인하세요.',
     url: SITE.domain + '/industries/manufacturing/',
+    ogImage: '/assets/work/edithplastic/poster.jpg',
   })}
-${nav('services')}
+${nav('mfg')}
 <main>
   <div class="ind-hero"><div class="wn">
     <span class="lbl">Industry — Manufacturing</span>
-    <h1>도면이 도착하는<br>제조업 홈페이지</h1>
-    <p class="lead">우리도 매일 도면을 받습니다. 제조 B2B 사이트를 직접 만들어 운영해 온 팀이, 발주처가 무엇을 보고 견적을 넣는지 아는 홈페이지를 만듭니다.</p>
+    <h1>공장 홈페이지에<br>무엇을 담아야 할까요?</h1>
+    <p class="lead">가공 업체는 소재·최대 치수·수량을, 장비 제조사는 모델별 성능과 사용 조건을 먼저 보여주세요. 사양표 바로 아래에 해당 제품을 문의할 방법을 두면 발주처가 무엇을 보내야 할지 알 수 있습니다.</p>
     <div class="cta-row" style="display:flex;gap:12px;flex-wrap:wrap">
-      <a class="btn-lime" href="/contact.html">견적 상담하기</a>
-      <a class="btn-ghost" href="/concepts/">업종별 시안 ${CONCEPTS.length}종 보기</a>
+      <a class="btn-lime" href="/#contact">제작 상담하기</a>
+      <a class="btn-ghost" href="/concepts/">기능 시안 ${CONCEPTS.length}종 보기</a>
     </div>
   </div></div>
 
   <div class="land-sec"><div class="wn">
     <h2 class="land-h"><span>01</span>발주처는 전화를 걸기 전에, 먼저 확인합니다</h2>
-    <p class="land-sub">우리가 운영하는 제조 B2B의 견적 메일함이 알려준 사실입니다. 묻기 전에 확인하고 오는 것들 — 홈페이지에 이게 없으면 비교 후보에 들지 못합니다.</p>
+    <p class="land-sub">주력 제품 하나를 골라 아래 다섯 가지 질문에 답해 보세요. 소재나 가공 방식에 따라 달라지는 수치는 조건과 함께 적습니다.</p>
     <div class="q-grid">
       <div class="q"><i>01</i><b>"이 품목을 하는 곳인가"</b><span>품목별 제품 소개와 사양표</span></div>
       <div class="q"><i>02</i><b>"우리 규격이 되는가"</b><span>소재·규격·공차가 적힌 스펙</span></div>
@@ -359,15 +377,15 @@ ${nav('services')}
   </div></div>
 
   <div class="land-sec"><div class="wn">
-    <h2 class="land-h"><span>02</span>보여주는 홈페이지가 아니라, 견적 받는 홈페이지</h2>
+    <h2 class="land-h"><span>02</span>제품에 따라 견적에 필요한 정보가 다릅니다</h2>
     <div class="vs">
       <div class="vs-col">
-        <div class="vs-t">흔한 제조기업 홈페이지</div>
-        <ul><li>첫 화면이 대표 인사말과 연혁</li><li>제품 사진엔 규격도 공차도 없음</li><li>설비와 인증서는 PDF 다운로드 속에</li><li>견적 안내는 "전화 주세요" 한 줄</li><li>영문판은 메뉴만 번역돼 있음</li></ul>
+        <div class="vs-t">가공 업체 · 도면으로 문의할 때</div>
+        <ul><li>평판 기준으로 가능한 소재와 두께를 씁니다.</li><li>최대 외형과 가공 공차의 적용 조건을 구분합니다.</li><li>도면과 함께 수량, 중요 치수, 희망 수령일을 받습니다.</li><li><a class="resource-link" href="/work/edithplastic/">자체 운영 사례 · 이디스CNC 소재별 견적 문의</a></li><li><a class="resource-link" href="/insights/machining-capacity/">가공 범위를 표로 정리하는 방법</a></li></ul>
       </div>
       <div class="vs-col is-us">
-        <div class="vs-t">${SITE.brandKo}가 만드는 홈페이지</div>
-        <ul><li>첫 화면에서 품목과 사양표 확인</li><li>제품마다 재질·규격·공차 표</li><li>설비 목록과 인증서를 화면에서 바로</li><li>도면을 올리면 견적 요청이 메일로</li><li>바이어 문의 폼까지 영문으로</li></ul>
+        <div class="vs-t">장비 제조사 · 모델을 고를 때</div>
+        <ul><li>용도, 성능 범위, 설치 조건을 같은 단위로 표시합니다.</li><li>예를 들어 펌프라면 유량과 양정을 한 쌍으로 보여줍니다.</li><li>해당 모델명과 사용 조건을 함께 문의하게 합니다.</li><li><a class="resource-link" href="/insights/pump-flow-head/">펌프 유량과 양정을 읽는 방법</a></li><li><a class="resource-link" href="/insights/mobile-spec-table/">휴대폰에서 사양표를 보여주는 방법</a></li></ul>
       </div>
     </div>
     <div class="proof">
@@ -384,7 +402,7 @@ ${nav('services')}
 
   <div class="land-sec"><div class="wn">
     <h2 class="land-h"><span>03</span>업종이 다르면 화면도, 기능도 달라야 합니다</h2>
-    <p class="land-sub">같은 틀에 색만 바꾸지 않습니다. 가공업은 도면을 받아야 하고, 설비업은 용량을 계산해 줘야 하고, 창호업은 시공 사진을 쌓아야 합니다. ${CONCEPTS.length}개 시안 전부 구성도 기능도 다르게 만들었고, 지금 바로 열어볼 수 있습니다.</p>
+    <p class="land-sub">가상 브랜드로 구현한 기능 시안 ${CONCEPTS.length}종입니다. 화면 구성을 먼저 비교하려면 <a class="resource-link" href="/#concepts">업종별 첫 화면 시안 12종</a>을 보세요.</p>
     <div class="grid demo-grid">
       ${CONCEPTS.map((c) => `
       <a class="card" href="${c.live}" target="_blank" rel="noopener">
@@ -401,45 +419,39 @@ ${nav('services')}
   </div></div>
 
   <div class="land-sec"><div class="wn">
-    <h2 class="land-h"><span>04</span>구성은 세 가지 — 필요한 만큼만 고르세요</h2>
+    <h2 class="land-h"><span>04</span>제작 비용에 어디까지 포함되나요?</h2>
+    <p class="land-sub">두 상품은 모두 부가세 별도입니다. 제품 수와 필요한 기능을 정한 뒤 최종 견적을 안내합니다.</p>
     <div class="pkg3">
       <div class="p-card">
-        <div class="p-for">국내 영업이 중심인 공장에</div><div class="p-name">소개·견적형</div>
-        ${pricing ? `<div class="p-price">${pricing.basic}</div>` : '<div class="p-price">상담 후 견적</div>'}
-        <ul><li>홈 · 제품(사양표) · 설비·인증 · 납품사례 · 회사소개</li><li>도면 첨부 견적 폼 — 메일·문자 알림</li><li>카탈로그·회사소개서 다운로드</li></ul>
+        <div class="p-for">제품과 문의 방법을 알리고 싶다면</div><div class="p-name">홈페이지 제작</div>
+        <div class="p-price">99만 원</div>
+        <ul><li>회사·제품·가공 분야 소개</li><li>모바일에 맞춘 화면</li><li>전화·이메일 견적 문의 연결</li></ul>
       </div>
       <div class="p-card p-hot">
-        <div class="p-for">해외 바이어를 만나야 하는 공장에</div><div class="p-name">수출형</div>
-        ${pricing ? `<div class="p-price">${pricing.multilang}</div>` : '<div class="p-price">상담 후 견적</div>'}
-        <ul><li>소개·견적형 구성 전체 포함</li><li>영문 등 언어 2개 기준 — 바이어 용어로 작성</li><li>언어별 견적 요청 폼</li></ul>
+        <div class="p-for">검색 결과와 AI 답변을 확인하려면</div><div class="p-name">제작 + 검색설계</div>
+        <div class="p-price">150만 원</div>
+        <ul><li>홈페이지 제작 전체 포함</li><li>구매 질문별 페이지 구성과 네이버·구글 등록 및 점검</li><li>오픈 시점과 60일 후 검색·AI 답변 비교 리포트</li></ul>
       </div>
       <div class="p-card">
-        <div class="p-for">제품을 직접 팔고 싶은 공장에</div><div class="p-name">판매형</div>
-        ${pricing ? `<div class="p-price">${pricing.commerce}</div>` : '<div class="p-price">상담 후 견적</div>'}
-        <ul><li>소개·견적형 구성 전체 포함</li><li>거래처 전용·일반 판매 쇼핑몰 (회원·결제·배송)</li><li>상세페이지 템플릿</li></ul>
+        <div class="p-for">추가 기능이 필요하다면</div><div class="p-name">선택 기능</div>
+        <div class="p-price">별도 견적</div>
+        <ul><li>도면 첨부와 자동 알림</li><li>다국어 페이지와 해외 바이어 문의</li><li>관리 화면, 결제와 배송 연동</li></ul>
       </div>
     </div>
-    <div class="incl">
-      <div class="incl-t">어떤 유형이든 기본 포함</div>
-      <ul>
-        <li>소스와 관리 화면 인계</li>
-        <li>원고 인터뷰·작성 (자료가 없어도 진행)</li>
-        <li>반응형 모바일</li>
-        <li>네이버·구글 검색 등록</li>
-        <li>관리 화면 교육 — 제품·실적 직접 등록</li>
-        <li>오픈 후 일정 기간 제작 범위 오류 무상 수정</li>
-      </ul>
+    <p class="pkg-note">검색 순위와 AI 답변 노출은 보장하지 않습니다. 도메인과 호스팅 갱신비, 인계 범위, 오픈 후 수정 조건은 계약 전에 확인합니다.</p>
+    <div class="work-actions">
+      <a class="btn-lime" href="/guides/website-brief/">견적 요청서 작성하기</a>
+      <a class="btn-ghost" href="/#pricing">상품별 포함 항목 비교</a>
     </div>
-    <p class="pkg-note">자체 코드로 만들어 <b>웹빌더 월 이용료가 없습니다.</b> 도메인·호스팅 등 외부 서비스 비용은 별개입니다. ${pricing ? '표시 금액은 VAT 별도입니다.' : '구성과 분량을 보고 견적을 드리며, 영업일 1–2일 안에 회신드립니다.'}</p>
   </div></div>
 
   <div class="land-sec" style="border-bottom:0"><div class="wn">
     <h2 class="land-h"><span>05</span>자주 묻는 질문</h2>
     <div class="faq">
       <details><summary>사진이나 카탈로그 같은 자료가 없습니다.</summary><p>괜찮습니다. 담당자 인터뷰로 품목·설비·실적을 정리해 원고를 함께 만듭니다. 보유 사진은 보정해서 쓰고, 새 촬영이 필요하면 방안을 제안합니다.</p></details>
-      <details><summary>지금 홈페이지가 이미 있는데요.</summary><p>기존 사이트의 내용과 유입을 살리면서 구조만 견적 중심으로 바꾸는 리뉴얼도 진행합니다. 현재 사이트 주소를 보내주시면 무엇을 바꿔야 할지 먼저 짚어드립니다.</p></details>
+      <details><summary>기존 홈페이지에서 일부만 고칠 수 있나요?</summary><p>현재 주소와 관리 권한, 수정할 곳을 확인한 뒤 안내합니다. 주소를 바꿔야 한다면 <a class="resource-link" href="/insights/product-url-migration/">기존 제품 링크의 이전 방법</a>도 정합니다.</p></details>
       <details><summary>설비나 거래처는 일부만 공개하고 싶습니다.</summary><p>공개 범위는 항목별로 함께 정합니다. 수치는 범위로 쓰고, 민감한 거래처는 업종으로만 적는 방법도 있습니다.</p></details>
-      <details><summary>완성 후 수정은 어떻게 하나요.</summary><p>제품·실적 등록은 관리 화면에서 직접 할 수 있게 인계하고 사용법을 알려드립니다. 오픈 후 일정 기간은 제작 범위의 오류를 무상으로 수정해 드립니다.</p></details>
+      <details><summary>완성 후 수정은 어떻게 하나요?</summary><p>직접 제품을 올리려면 관리 화면과 교육 범위를 견적에 넣어주세요. 수정 담당자, 무상 대응 기간과 별도 작업 비용은 계약 전에 정합니다.</p></details>
     </div>
   </div></div>
 </main>
@@ -447,7 +459,7 @@ ${nav('services')}
 <section class="finale">
   <h2>어떤 공장의 홈페이지가<br>필요하세요?</h2>
   <p>품목과 현재 상황을 간단히 적어 보내주시면, 구성안과 함께 회신드립니다.</p>
-  <a class="btn-lime" href="/contact.html">견적 상담하기</a>
+  <a class="btn-lime" href="/#contact">홈페이지 제작 상담하기</a>
   <span class="mail">또는 <a href="mailto:${SITE.email}">${SITE.email}</a></span>
 </section>
 ${foot()}
@@ -475,7 +487,7 @@ function buildWork(p, i) {
   metaCells.push(['Live', `<a href="${p.url}" target="_blank" rel="noopener">${p.urlLabel} ↗</a>`]);
 
   const html = `${head({
-    title: `${p.name} — ${SITE.brandKo} Works`,
+    title: `${p.name} | ${p.industry} 홈페이지 제작 사례 — ${SITE.brandKo}`,
     desc: p.tagline,
     url: `${SITE.domain}/work/${p.slug}/`,
     ogImage: `/assets/work/${p.slug}/poster.jpg`,
@@ -515,7 +527,10 @@ ${p.features && p.features.length ? `    <section class="work-section">
         ${p.features.map((f) => `<figure class="feat"><img src="/assets/work/${p.slug}/${f.img}" alt="${f.caption}" loading="lazy"><figcaption>${f.caption}</figcaption></figure>`).join('\n        ')}
       </div>
     </section>
-` : ''}    <a class="btn-lime" href="${p.url}" target="_blank" rel="noopener">사이트 방문하기 ↗</a>
+` : ''}    <div class="work-actions">
+      <a class="btn-lime" href="/#contact">우리 회사 홈페이지 상담</a>
+      <a class="btn-ghost" href="${p.url}" target="_blank" rel="noopener">운영 사이트 보기 ↗</a>
+    </div>
     <nav class="work-nav">
       <a href="/work/${prev.slug}/"><span class="dir">← Prev</span>${prev.name}</a>
       <a href="/work/${next.slug}/" style="text-align:right"><span class="dir">Next →</span>${next.name}</a>
@@ -534,7 +549,7 @@ ${foot()}
 // ---------- About ----------
 function buildAbout() {
   const html = `${head({
-    title: `About — ${SITE.brandKo}`,
+    title: `이디스하우스 소개 | 제조업 홈페이지 제작사 EDITH HOUSE`,
     desc: SITE.description,
     url: SITE.domain + '/about.html',
     jsonld: { '@context': 'https://schema.org', '@type': 'AboutPage', name: '이디스하우스 소개', url: SITE.domain + '/about.html', about: { '@id': SITE.domain + '/#org' } },
@@ -550,7 +565,7 @@ ${nav('about')}
       <div class="svc"><div class="t">기업 · 서비스 사이트</div><div class="d">회사와 서비스를 소개하고 문의로 이어지는 사이트. 제조업 B2B는 특히 깊게 다룹니다.</div></div>
       <div class="svc"><div class="t">브랜드 · 커머스</div><div class="d">브랜드 전략과 카피부터 디자인·개발까지. 보여주는 사이트가 아니라 팔리는 사이트를 만듭니다.</div></div>
       <div class="svc"><div class="t">웹서비스 · 웹앱</div><div class="d">회원, 결제, AI 연동, 데이터 시각화 — 아이디어를 실제로 돌아가는 제품으로 완결합니다.</div></div>
-      <div class="svc"><div class="t">운영 · 성장</div><div class="d">배포, 도메인, 검색 등록, 분석 셋업과 출시 이후의 개선까지 함께합니다.</div></div>
+      <div class="svc"><div class="t">운영 · 성장</div><div class="d">검색설계, 분석 설정과 오픈 후 운영은 필요한 항목을 정해 견적에 반영합니다.</div></div>
     </div>
 
     <h2>How we work</h2>
@@ -558,7 +573,7 @@ ${nav('about')}
       <div class="step"><div><div class="t">인터뷰 · 기획</div><div class="d">사업과 고객을 정의하고, 페이지 구조와 전환 동선을 설계합니다.</div></div></div>
       <div class="step"><div><div class="t">콘텐츠 · 디자인</div><div class="d">원고를 함께 만들고, 브랜드 톤에 맞는 화면을 데스크톱·모바일로 설계합니다.</div></div></div>
       <div class="step"><div><div class="t">제작 · 연결</div><div class="d">결제, 인증, AI 등 필요한 기능을 붙여 실제로 동작하는 제품으로 만듭니다.</div></div></div>
-      <div class="step"><div><div class="t">검수 · 인계</div><div class="d">기기별 검수를 마치고 도메인 연결·검색 등록 후 운영 방법을 안내합니다.</div></div></div>
+      <div class="step"><div><div class="t">검수 · 인계</div><div class="d">기기별 검수와 인계를 진행합니다. 네이버·구글 등록과 색인 점검은 <a class="resource-link" href="/#pricing">검색설계 포함 상품</a>에서 진행합니다.</div></div></div>
     </div>
 
     <h2>Company</h2>
@@ -576,7 +591,7 @@ ${foot()}
 function buildContact() {
   const html = `${head({
     title: `제조업 홈페이지 제작 상담 · 연락처 — ${SITE.brandKo}`,
-    desc: '프로젝트 문의 — ' + SITE.description,
+    desc: '제조업 홈페이지 신규 제작, 리뉴얼과 검색설계 상담을 신청하세요. 주력 품목과 자주 받는 질문으로 시작합니다. 전화 상담은 평일 오전 9시부터 오후 6시까지입니다.',
     url: SITE.domain + '/contact.html',
     jsonld: { '@context': 'https://schema.org', '@type': 'ContactPage', name: '이디스하우스 문의', url: SITE.domain + '/contact.html', about: { '@id': SITE.domain + '/#org' } },
   })}
@@ -584,9 +599,10 @@ ${nav('contact')}
 <main><div class="wn">
   <div class="prose">
     <h1>홈페이지 제작 상담</h1>
-    <p class="lead">제품 목록이나 기존 홈페이지 주소를 보내주시면 제작 범위와 견적을 안내합니다. 전화 상담은 평일 09:00–18:00에 가능합니다.</p>
+    <p class="lead">주력 품목 한 가지와 거래처의 질문을 알려주세요. 예를 들어 “소형 펌프를 판매합니다. 유량으로 제품을 고르고 견적을 문의할 수 있을까요?”처럼 적으시면 됩니다. 전화 상담은 평일 09:00–18:00에 가능합니다.</p>
 
     <p><a class="btn-lime" href="/#contact">온라인 상담 접수</a></p>
+    <p>문의 전에 <a class="resource-link" href="/#pricing">제작 비용과 포함 범위</a>를 확인하거나 <a class="resource-link" href="/guides/website-brief/">견적 요청서 양식</a>으로 필요한 기능을 정리해 보세요.</p>
 
     <h2>연락처와 사업자 정보</h2>
     <div class="contact-rows">
@@ -668,10 +684,15 @@ ${foot()}
 
 // ---------- sitemap / 404 ----------
 function buildSitemap() {
-  const urls = ['/', '/works.html', '/concepts/', '/industries/manufacturing/', '/insights/', ...POSTS.map((p) => `/insights/${p.slug}/`), '/about.html', '/contact.html', '/privacy.html', ...PROJECTS.map((p) => `/work/${p.slug}/`)];
+  const urls = ['/', '/works.html', '/concepts/', '/industries/manufacturing/', '/guides/website-brief/', '/insights/', ...POSTS.map((p) => `/insights/${p.slug}/`), '/about.html', '/contact.html', '/privacy.html', ...PROJECTS.map((p) => `/work/${p.slug}/`)];
+  // Only date releases with a verified content or link change. Never use the clock at build time.
+  const dates = new Map(['/', '/works.html', '/concepts/', '/industries/manufacturing/', '/guides/website-brief/', '/about.html', '/contact.html',
+    ...PROJECTS.map(p => `/work/${p.slug}/`)].map(url => [url, '2026-12-27']));
+  for (const post of POSTS) dates.set(`/insights/${post.slug}/`, [post.modified || post.date, '2026-12-27'].sort().pop());
+  dates.set('/insights/', [...dates.values()].sort().pop());
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${SITE.domain}${u}</loc></url>`).join('\n')}
+${urls.map((u) => `  <url><loc>${SITE.domain}${u}</loc>${dates.has(u) ? `<lastmod>${dates.get(u)}</lastmod>` : ''}</url>`).join('\n')}
 </urlset>
 `;
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), xml);
@@ -706,6 +727,7 @@ if (process.argv.includes('--insights-only')) {
 }
 
 buildHome();
+require('./brief')({ ROOT, SITE, head, nav, foot, organization });
 buildInsights();
 buildPrivacy();
 buildWorks();

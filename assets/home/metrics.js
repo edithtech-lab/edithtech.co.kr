@@ -5,6 +5,10 @@
   const query = new URLSearchParams(location.search);
   const source = query.get('utm_source');
   const print = query.get('utm_medium') === 'print' && ['flyer', 'guide'].includes(source);
+  // Preserve only explicitly published campaign labels. Drop all arbitrary URL text.
+  const content = query.get('utm_content') || '';
+  const blog = source === 'naver_blog' && query.get('utm_medium') === 'referral' &&
+    query.get('utm_campaign') === 'edith_questions_01' && /^e(?:0[1-9]|1[0-2])_(?:body_v1|banner_v4c)$/.test(content);
   const test = query.get('qr_test') === '1';
   const toggle = document.querySelector('#metrics-toggle');
   const key = 'edith-house:metrics-off';
@@ -43,6 +47,12 @@
       page.searchParams.set('utm_medium', 'print');
       page.searchParams.set('utm_campaign', 'complex');
       page.searchParams.set('utm_content', source === 'flyer' ? '01-general' : 'sample12');
+    }
+    if (blog && !test) {
+      page.search = new URLSearchParams({
+        utm_source: 'naver_blog', utm_medium: 'referral',
+        utm_campaign: 'edith_questions_01', utm_content: content
+      }).toString();
     }
     const script = document.createElement('script');
     script.async = true;
@@ -94,6 +104,17 @@
     else if (detail.action === 'close') finish();
   });
   window.addEventListener('pagehide', finish);
+  // A submission leaves this domain. Count the attempt, never infer server acceptance.
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a');
+    if (!link) return;
+    if (link.matches('a[href^="tel:"]')) report('consult_phone_click');
+    else if (link.matches('a[href="#contact"],a[href="#contact-form"]')) report('consult_link_click');
+    else if (link.matches('a[href="/guides/website-brief/"]')) report('brief_link_click');
+  }, true);
+  document.querySelector('#contact-form')?.addEventListener('submit', e => {
+    if (!e.defaultPrevented) report('consult_submit_attempt');
+  });
   if (!print) return;
   document.addEventListener('click', e => {
     const link = e.target.closest('a,button');
