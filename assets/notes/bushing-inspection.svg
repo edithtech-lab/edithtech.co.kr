@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="908" viewBox="0 0 600 908" role="img" aria-labelledby="title desc">
+<title id="title">4번 부시의 내경을 찾을 수 있는 성적서는?</title>
+<desc id="desc">라임색은 값이 있는 칸이다. 위 표는 여섯 부시의 내경을, 아래 표는 첫 두 부시의 세 치수를 기록해 두 표 모두 여섯 칸이 채워진다.</desc>
+<rect width="600" height="908" rx="22" fill="#121a1b"/>
+<g font-family="'Noto Sans CJK KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+<text x="30" y="54" font-size="28" fill="#c0f858" font-weight="500" text-anchor="start">성적서 읽기   /   가상 예시</text>
+<text x="30" y="115" font-size="40" fill="white" font-weight="700" text-anchor="start">같은 여섯 칸, 다른 검사 범위</text>
+<rect x="25" y="153" width="550" height="311" rx="5" fill="#202c2e" />
+<text x="46" y="201" font-size="32" fill="#c0f858" font-weight="700" text-anchor="start">A   부품 6개 × 치수 1개</text>
+<text x="46" y="258" font-size="27" fill="#b7c6c9" font-weight="500" text-anchor="start">부시 번호</text>
+<text x="221" y="258" font-size="28" fill="white" font-weight="700" text-anchor="middle">1</text>
+<rect x="197" y="279" width="48" height="44" rx="5" fill="#c0f858" />
+<circle cx="221" cy="301" r="6" fill="#18221c"/>
+<rect x="197" y="336" width="48" height="44" rx="5" fill="#3d4c50" />
+<rect x="197" y="393" width="48" height="44" rx="5" fill="#3d4c50" />
+<text x="280" y="258" font-size="28" fill="white" font-weight="700" text-anchor="middle">2</text>
+<rect x="256" y="279" width="48" height="44" rx="5" fill="#c0f858" />
+<circle cx="280" cy="301" r="6" fill="#18221c"/>
+<rect x="256" y="336" width="48" height="44" rx="5" fill="#3d4c50" />
+<rect x="256" y="393" width="48" height="44" rx="5" fill="#3d4c50" />
+<text x="339" y="258" font-size="28" fill="white" font-weight="700" text-anchor="middle">3</text>
+<rect x="315" y="279" width="48" height="44" rx="5" fill="#c0f858" />
+<circle cx="339" cy="301" r="6" fill="#18221c"/>
+<rect x="315" y="336" width="48" height="44" rx="5" fill="#3d4c50" />
+<rect x="315" y="393" width="48" height="44" rx="5" fill="#3d4c50" />
+<text x="398" y="258" font-size="28" fill="white" font-weight="700" text-anchor="middle">4</text>
+<rect x="374" y="279" width="48" height="44" rx="5" fill="#c0f858" />
+<circle cx="398" cy="301" r="6" fill="#18221c"/>
+<rect x="374" y="336" width="48" height="44" rx="5" fill="#3d4c50" />
+<rect x="374" y="393" width="48" height="44" rx="5" fill="#3d4c50" />
+<rect x="369" y="273" width="58" height="56" rx="5" fill="none" stroke="white" stroke-width="3"/>
+<text x="457" y="258" font-size="28" fill="white" font-weight="700" text-anchor="middle">5</text>
+<rect x="433" y="279" width="48" height="44" rx="5" fill="#c0f858" />
+<circle cx="457" cy="301" r="6" fill="#18221c"/>
+<rect x="433" y="336" width="48" height="44" rx="5" fill="#3d4c50" />
+<rect x="433" y="393" width="48" height="44" rx="5" fill="#3d4c50" />
+<text x="516" y="258" font-size="28" fill="white" font-weight="700" text-anchor="middle">6</text>
+<rect x="492" y="279" width="48" height="44" rx="5" fill="#c0f858" />
+<circle cx="516" cy="301" r="6" fill="#18221c"/>
+<rect x="492" y="336" width="48" height="44" rx="5" fill="#3d4c50" />
+<rect x="492" y="393" width="48" height="44" rx="5" fill="#3d4c50" />
+<text x="46" y="311" font-size="28" fill="#f7faf8" font-weight="500" text-anchor="start">① 내경</text>
+<text x="46" y="368" font-size="28" fill="#f7faf8" font-weight="500" text-anchor="start">② 외경</text>
+<text x="46" y="425" font-size="28" fill="#f7faf8" font-weight="500" text-anchor="start">③ 길이</text>
+<rect x="25" y="485" width="550" height="311" rx="5" fill="#202c2e" />
+<text x="46" y="533" font-size="32" fill="#c0f858" font-weight="700" text-anchor="start">B   부품 2개 × 치수 3개</text>
+<text x="46" y="590" font-size="27" fill="#b7c6c9" font-weight="500" text-anchor="start">부시 번호</text>
+<text x="221" y="590" font-size="28" fill="white" font-weight="700" text-anchor="middle">1</text>
+<rect x="197" y="611" width="48" height="44" rx="5" fill="#c0f858" />
+<circle cx="221" cy="633" r="6" fill="#18221c"/>
+<rect x="197" y="668" width="48" height="44" rx="5" fill="#c0f858" />
+<circle cx="221" cy="690" r="6" fill="#18221c"/>
+<rect x="197" y="725" width="48" height="44" rx="5" fill="#c0f858" />
+<circle cx="221" cy="747" r="6" fill="#18221c"/>
+<text x="280" y="590" font-size="28" fill="white" font-weight="700" text-anchor="middle">2</text>
+<rect x="256" y="611" width="48" height="44" rx="5" fill="#c0f858" />
+<circle cx="280" cy="633" r="6" fill="#18221c"/>
+<rect x="256" y="668" width="48" height="44" rx="5" fill="#c0f858" />
+<circle cx="280" cy="690" r="6" fill="#18221c"/>
+<rect x="256" y="725" width="48" height="44" rx="5" fill="#c0f858" />
+<circle cx="280" cy="747" r="6" fill="#18221c"/>
+<text x="339" y="590" font-size="28" fill="white" font-weight="700" text-anchor="middle">3</text>
+<rect x="315" y="611" width="48" height="44" rx="5" fill="#3d4c50" />
+<rect x="315" y="668" width="48" height="44" rx="5" fill="#3d4c50" />
+<rect x="315" y="725" width="48" height="44" rx="5" fill="#3d4c50" />
+<text x="398" y="590" font-size="28" fill="white" font-weight="700" text-anchor="middle">4</text>
+<rect x="374" y="611" width="48" height="44" rx="5" fill="#3d4c50" />
+<rect x="374" y="668" width="48" height="44" rx="5" fill="#3d4c50" />
+<rect x="374" y="725" width="48" height="44" rx="5" fill="#3d4c50" />
+<rect x="369" y="605" width="58" height="56" rx="5" fill="none" stroke="white" stroke-width="3"/>
+<text x="457" y="590" font-size="28" fill="white" font-weight="700" text-anchor="middle">5</text>
+<rect x="433" y="611" width="48" height="44" rx="5" fill="#3d4c50" />
+<rect x="433" y="668" width="48" height="44" rx="5" fill="#3d4c50" />
+<rect x="433" y="725" width="48" height="44" rx="5" fill="#3d4c50" />
+<text x="516" y="590" font-size="28" fill="white" font-weight="700" text-anchor="middle">6</text>
+<rect x="492" y="611" width="48" height="44" rx="5" fill="#3d4c50" />
+<rect x="492" y="668" width="48" height="44" rx="5" fill="#3d4c50" />
+<rect x="492" y="725" width="48" height="44" rx="5" fill="#3d4c50" />
+<text x="46" y="643" font-size="28" fill="#f7faf8" font-weight="500" text-anchor="start">① 내경</text>
+<text x="46" y="700" font-size="28" fill="#f7faf8" font-weight="500" text-anchor="start">② 외경</text>
+<text x="46" y="757" font-size="28" fill="#f7faf8" font-weight="500" text-anchor="start">③ 길이</text>
+<text x="30" y="849" font-size="29" fill="white" font-weight="700" text-anchor="start">흰 테두리  /  4번 부시의 내경</text>
+<text x="30" y="887" font-size="28" fill="#c0f858" font-weight="500" text-anchor="start">A에만 값이 있습니다.</text>
+</g></svg>
