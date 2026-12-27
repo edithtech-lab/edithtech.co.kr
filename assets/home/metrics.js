@@ -110,7 +110,9 @@
     if (!link) return;
     if (link.matches('a[href^="tel:"]')) report('consult_phone_click');
     else if (link.matches('a[href="#contact"],a[href="#contact-form"]')) report('consult_link_click');
-    else if (link.matches('a[href="/guides/website-check/"]')) report('check_link_click');
+    else if (link.matches('a[href="/guides/website-check/"]')) report('check_link_click', {
+      link_position: link.dataset.checkPosition === 'intro' ? 'intro' : 'diagnosis',
+    });
     else if (link.matches('a[href="/guides/website-brief/"]')) report('brief_link_click');
   }, true);
   document.querySelector('#contact-form')?.addEventListener('submit', e => {

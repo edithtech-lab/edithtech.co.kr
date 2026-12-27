@@ -21,7 +21,7 @@ module.exports = function buildCheck({ ROOT, SITE, head, nav, foot, organization
   const heading = head({
     title: title + ' — ' + SITE.brandKo, desc, url,
     ogImage: '/assets/img/desk/precision.webp',
-    styles: ['/assets/css/site.css', '/assets/css/website-check.css'], scripts: ['/assets/website-check.js'],
+    styles: ['/assets/css/site.css', '/assets/css/website-check.css?v=2'], scripts: ['/assets/website-check.js'],
     jsonld: { '@context': 'https://schema.org', '@graph': [
       { '@type': 'WebPage', name: title, description: desc, url, inLanguage: 'ko', publisher: organization,
         mainEntity: { '@type': 'WebApplication', name: '제조업 홈페이지 무료 진단', url, applicationCategory: 'BusinessApplication',
