@@ -33,6 +33,7 @@ const examples = {
   'tolerance-cost': ['/showroom/edith-house/precision.html#check', '가공 조건을 선택하는 견적 문의 시안 보기'],
 };
 function article(p, posts) {
+  const check = ['mobile-spec-table', 'machining-capacity', 'naver-product-url-check', 'product-url-migration', 'standard-custom-menu'].includes(p.slug);
   const [href, label] = examples[p.slug] || ['/industries/manufacturing/', '제조업 홈페이지 구성 가이드 보기'];
   const contents = [];
   const graphic = `<figure class="jn-chart">
@@ -62,8 +63,8 @@ function article(p, posts) {
       ${body}
       <p class="jn-example"><a href="${esc(href)}">${esc(label)}</a></p>
       <aside class="jn-cta">
-        <p>우리 제품을 소개할 때<br>어떤 기능이 필요할까요?</p>
-        <div class="jn-actions"><a href="/guides/website-brief/">견적 요청서 작성하기 ${arrow}</a><a href="/#contact">홈페이지 제작 상담 ${arrow}</a></div>
+        <p>${check ? '우리 제품 페이지에서<br>먼저 고칠 곳은 어디일까요?' : '우리 제품을 소개할 때<br>어떤 기능이 필요할까요?'}</p>
+        <div class="jn-actions"><a href="${check ? '/guides/website-check/' : '/guides/website-brief/'}">${check ? '무료 홈페이지 진단' : '견적 요청서 작성하기'} ${arrow}</a><a href="/#contact">홈페이지 제작 상담 ${arrow}</a></div>
       </aside>
     </div>
   </div>
