@@ -8,7 +8,8 @@
   // Preserve only explicitly published campaign labels. Drop all arbitrary URL text.
   const content = query.get('utm_content') || '';
   const blog = source === 'naver_blog' && query.get('utm_medium') === 'referral' &&
-    query.get('utm_campaign') === 'edith_questions_01' && /^e(?:0[1-9]|1[0-2])_(?:body_v1|banner_v4c)$/.test(content);
+    query.get('utm_campaign') === 'edith_questions_01' &&
+    (content === 'weekly_20261228' || /^e(?:0[1-9]|1[0-2])_(?:body_v1|banner_v4c)$/.test(content));
   const test = query.get('qr_test') === '1';
   const toggle = document.querySelector('#metrics-toggle');
   const key = 'edith-house:metrics-off';

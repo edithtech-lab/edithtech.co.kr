@@ -199,7 +199,7 @@ function buildHome() {
     url: SITE.domain + '/',
     themeColor: '#141615',
     styles: ['styles.css', 'v5.css', 'linear.css?v=wh3', 'motion.css?v=mo6', 'showcase.css?v=9'].map((name) => '/assets/home/' + name),
-    scripts: ['app.js?v=contact5', 'metrics.js?v=5', 'v5.js?v=sample2', 'motion.js?v=depth1', 'showcase.js?v=2'].map((name) => '/assets/home/' + name),
+    scripts: ['app.js?v=contact5', 'metrics.js?v=6', 'v5.js?v=sample2', 'motion.js?v=depth1', 'showcase.js?v=2'].map((name) => '/assets/home/' + name),
     jsonld: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -345,10 +345,17 @@ ${hoverVideoJs}
 
 // ---------- 제조업 상세 (/industries/manufacturing/) ----------
 function buildManufacturing() {
+  const url = SITE.domain + '/industries/manufacturing/';
+  const title = `제조업 홈페이지 제작 | 제품 사양표·도면 첨부 견적 — ${SITE.brandKo}`;
+  const desc = '제조업 홈페이지 제작은 99만 원, 검색설계 포함은 150만 원입니다(부가세 별도). 도면 첨부는 별도 견적입니다. 제품 사양표와 문의 양식 예시로 필요한 기능을 정해 보세요.';
   const html = `${head({
-    title: `공장 홈페이지 구성 가이드 | 제품 사양표·도면 견적 문의 — ${SITE.brandKo}`,
-    desc: '공장 홈페이지에 어떤 정보를 담아야 할까요? 가공 업체와 장비 제조사에 맞는 제품 사양표, 도면 견적 문의 예시와 실제 제작 사례, 기본·추가 비용을 확인하세요.',
-    url: SITE.domain + '/industries/manufacturing/',
+    title, desc, url,
+    jsonld: {
+      '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc,
+      url, inLanguage: 'ko', publisher: organization,
+      mainEntity: { '@type': 'Service', name: '제조업 홈페이지 제작', url,
+        provider: { '@id': organization['@id'] }, description: desc },
+    },
     ogImage: '/assets/work/edithplastic/poster.jpg',
   })}
 ${nav('mfg')}
@@ -359,7 +366,7 @@ ${nav('mfg')}
     <p class="lead">가공 업체는 소재·최대 치수·수량을, 장비 제조사는 모델별 성능과 사용 조건을 먼저 보여주세요. 사양표 바로 아래에 해당 제품을 문의할 방법을 두면 발주처가 무엇을 보내야 할지 알 수 있습니다.</p>
     <div class="cta-row" style="display:flex;gap:12px;flex-wrap:wrap">
       <a class="btn-lime" href="/#contact">제작 상담하기</a>
-      <a class="btn-ghost" href="/guides/website-check/">기존 홈페이지 무료 진단</a>
+      <a class="btn-ghost" href="/guides/website-check/">리뉴얼 전 무료 자가진단 8문항</a>
       <a class="btn-ghost" href="/concepts/">기능 시안 ${CONCEPTS.length}종 보기</a>
     </div>
   </div></div>
@@ -391,11 +398,11 @@ ${nav('mfg')}
     </div>
     <div class="proof">
       <figure>
-        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>시안 — 도면 첨부 견적 폼</span></div><img src="/assets/work/demodandan/feat1.webp" alt="도면 첨부 견적 폼 시안" loading="lazy"></div>
-        <figcaption>문의 유형·소재·수량에 도면 첨부까지 — 견적에 필요한 것을 한 번에 받는 폼.</figcaption>
+        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>시안 — 도면 첨부 견적 폼</span></div><img src="/assets/work/demodandan/feat1.webp" width="1280" height="800" style="height:auto" alt="도면 첨부 견적 폼 시안" loading="lazy"></div>
+        <figcaption>도면 첨부 기능은 별도 견적입니다. 문의 화면에 허용 파일 형식과 용량을 미리 알려 주세요.</figcaption>
       </figure>
       <figure>
-        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>시안 — 제품 사양표</span></div><img src="/assets/work/demouridam/feat1.webp" alt="제품 사양표 시안" loading="lazy"></div>
+        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>시안 — 제품 사양표</span></div><img src="/assets/work/demouridam/feat1.webp" width="1280" height="800" style="height:auto" alt="제품 사양표 시안" loading="lazy"></div>
         <figcaption>구성·최대 치수·용도를 표로 — 발주 담당자가 찾는 순서대로 배치합니다.</figcaption>
       </figure>
     </div>
@@ -420,8 +427,8 @@ ${nav('mfg')}
   </div></div>
 
   <div class="land-sec"><div class="wn">
-    <h2 class="land-h"><span>04</span>제작 비용에 어디까지 포함되나요?</h2>
-    <p class="land-sub">두 상품은 모두 부가세 별도입니다. 제품 수와 필요한 기능을 정한 뒤 최종 견적을 안내합니다.</p>
+    <h2 class="land-h"><span>04</span>제조업 홈페이지 제작비에 무엇이 포함되나요?</h2>
+    <p class="land-sub">두 상품 모두 부가세 별도입니다. 제품 수와 필요한 기능에 따라 최종 견적이 달라집니다. <a class="resource-link" href="/insights/manufacturing-website-cost/">기술노트에서 견적서 비교 방법 보기</a></p>
     <div class="pkg3">
       <div class="p-card">
         <div class="p-for">제품과 문의 방법을 알리고 싶다면</div><div class="p-name">홈페이지 제작</div>
@@ -449,6 +456,7 @@ ${nav('mfg')}
   <div class="land-sec" style="border-bottom:0"><div class="wn">
     <h2 class="land-h"><span>05</span>자주 묻는 질문</h2>
     <div class="faq">
+      <details open><summary>견적 문의에 도면을 첨부할 수 있나요?</summary><p>네. 기본 제작에는 전화·이메일 연결이 포함됩니다. 홈페이지에서 파일을 직접 받는 기능은 검색설계 상품을 선택해도 별도 견적입니다. 예를 들어 “표준품은 모델명과 수량만 받고, 주문품은 PDF나 STEP 도면을 첨부할 수 있게 해 주세요”라고 요청서에 적어 주세요. 파일당 용량, 열람 담당자와 삭제 시점은 제작 전에 정합니다. 첫 상담에는 실제 도면을 보내지 않으셔도 됩니다.</p></details>
       <details><summary>사진이나 카탈로그 같은 자료가 없습니다.</summary><p>괜찮습니다. 담당자 인터뷰로 품목·설비·실적을 정리해 원고를 함께 만듭니다. 보유 사진은 보정해서 쓰고, 새 촬영이 필요하면 방안을 제안합니다.</p></details>
       <details><summary>제품 10종에 규격이 3개씩이면 등록 비용은 어떻게 정하나요?</summary><p>제품 10개에 규격표를 붙일지, 규격별로 30개의 상세 주소와 사진을 만들지 먼저 정합니다. 제품 수 외에 사양표 입력, 도면 첨부, 다국어 원고 작업을 나눠서 견적을 비교하세요.</p></details>
       <details><summary>기존 홈페이지에서 일부만 고칠 수 있나요?</summary><p>현재 주소와 관리 권한, 수정할 곳을 확인한 뒤 안내합니다. 주소를 바꿔야 한다면 <a class="resource-link" href="/insights/product-url-migration/">기존 제품 링크의 이전 방법</a>도 정합니다.</p></details>
@@ -690,8 +698,9 @@ function buildSitemap() {
   // Only date releases with a verified content or link change. Never use the clock at build time.
   const dates = new Map(['/', '/works.html', '/concepts/', '/industries/manufacturing/', '/guides/website-brief/', '/guides/website-check/', '/about.html', '/contact.html',
     ...PROJECTS.map(p => `/work/${p.slug}/`)].map(url => [url, '2026-12-27']));
+  for (const url of ['/', '/industries/manufacturing/']) dates.set(url, '2026-12-28');
   for (const post of POSTS) dates.set(`/insights/${post.slug}/`, [post.modified || post.date, '2026-12-27'].sort().pop());
-  dates.set('/insights/', [...dates.values()].sort().pop());
+  dates.set('/insights/', POSTS.map(p => dates.get(`/insights/${p.slug}/`)).sort().pop());
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${SITE.domain}${u}</loc>${dates.has(u) ? `<lastmod>${dates.get(u)}</lastmod>` : ''}</url>`).join('\n')}
