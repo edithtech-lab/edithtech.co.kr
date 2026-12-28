@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 878" width="600" height="878" role="img" aria-labelledby="t d">
+<title id="t">PS-4 케이블 길이 확인 순서</title><desc id="d">신규 주문은 웹 사양표와 PDF, 압축 도면 모두 B판 5 m인지 확인합니다. 기존 교체용은 원주문을 찾아 A판인 경우 2 m와 대조합니다.</desc>
+<rect width="600" height="878" rx="22" fill="#161b1c"/>
+<g font-family="Pretendard, Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" fill="#f7faf7" font-weight="700"><text x="34" y="55" font-size="27" fill="#c7ff4d">PS-4   /   가상 개정 사례</text>
+<text x="32" y="118" font-size="40" fill="#f7faf7">케이블 길이, 어느 판을 볼까?</text>
+<rect x="32" y="156" width="536" height="126" rx="14" fill="#293132"/><text x="58" y="207" font-size="29" fill="#d6dddb">A판</text>
+<path d="M145 196h110" stroke="#d6dddb" stroke-width="10"/><path d="M255 184v24" stroke="#d6dddb" stroke-width="5"/><text x="467" y="207" font-size="31" fill="#d6dddb">2 m</text>
+<text x="58" y="255" font-size="29" fill="#c7ff4d">B판</text>
+<path d="M145 244h275" stroke="#c7ff4d" stroke-width="10"/><path d="M420 232v24" stroke="#c7ff4d" stroke-width="5"/><text x="467" y="255" font-size="31" fill="#c7ff4d">5 m</text>
+<text x="34" y="345" font-size="34" fill="#c7ff4d">01   신규 주문</text>
+<path d="M36 427H564" stroke="#465050"/><rect x="40" y="388" width="21" height="21" rx="3" fill="none" stroke="#c7ff4d" stroke-width="3"/><text x="84" y="410" font-size="29" fill="#f7faf7">웹 사양표</text>
+<text x="390" y="410" font-size="30" fill="#c7ff4d">B판   5 m</text>
+<path d="M36 489H564" stroke="#465050"/><rect x="40" y="450" width="21" height="21" rx="3" fill="none" stroke="#c7ff4d" stroke-width="3"/><text x="84" y="472" font-size="29" fill="#f7faf7">사양서 PDF</text>
+<text x="390" y="472" font-size="30" fill="#c7ff4d">B판   5 m</text>
+<path d="M36 551H564" stroke="#465050"/><rect x="40" y="512" width="21" height="21" rx="3" fill="none" stroke="#c7ff4d" stroke-width="3"/><text x="84" y="534" font-size="29" fill="#f7faf7">ZIP 속 도면</text>
+<text x="390" y="534" font-size="30" fill="#c7ff4d">B판   5 m</text>
+<text x="36" y="600" font-size="28" fill="#f7faf7">세 곳 중 한 곳이라도 다르면 재확인</text>
+<rect x="32" y="641" width="536" height="207" rx="14" fill="#edf2ec"/><text x="57" y="697" font-size="32" fill="#161b1c">02   기존 장비 교체용</text>
+<text x="57" y="756" font-size="29" fill="#293632">원주문 번호 → 납품 이력 확인</text>
+<text x="57" y="809" font-size="29" fill="#293632">A판 납품분이면 2 m와 대조</text>
+</g></svg>
