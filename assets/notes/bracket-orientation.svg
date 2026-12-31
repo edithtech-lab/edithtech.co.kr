@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 976" width="600" height="976" role="img" aria-labelledby="ttl des">
+<title id="ttl">브래킷 사진 세 컷으로 방향 읽기</title><desc id="des">가상 품번 BL과 BR. 모두 바닥판이 앞을 향할 때 BL의 원형 구멍은 왼쪽 위, BR은 오른쪽 위에 있다. 장공 위치는 같다.</desc>
+<defs><linearGradient id="metal" x2="1" y2=".15"><stop stop-color="#aeb8ba"/><stop offset=".36" stop-color="#f1f4f1"/><stop offset="1" stop-color="#a3afb1"/></linearGradient></defs>
+<rect width="600" height="976" rx="20" fill="#151b1c"/><g font-family="Pretendard, Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-weight="700" fill="#f5f9f5">
+<text x="30" y="51" font-size="29" fill="#c2fa56">촬영 순서  /  가상 품번 BL · BR</text>
+<path d="M30 79H570 M30 307H570 M30 559H570" stroke="#555f60" stroke-width="2"/>
+<text x="30" y="134" fill="#c2fa56" font-size="37" text-anchor="start">01   정면</text>
+<text x="30" y="200" fill="#f3f6f5" font-size="30" text-anchor="start">BL 원형 구멍</text>
+<text x="30" y="247" fill="#f3f6f5" font-size="34" text-anchor="start">왼쪽 위</text>
+<g transform="translate(433 124)"><rect x="-87" y="0" rx="9" width="174" height="129" fill="url(#metal)"/><circle cx="-54" cy="28" r="16" fill="#151b1c" stroke="#536060" stroke-width="3"/><circle cx="-54" cy="28" r="21" fill="none" stroke="#bdff3e" stroke-width="5"/>
+<path d="M-87 130h174" stroke="#85908f" stroke-width="9"/><path d="M-118 140h236" stroke="#c2fa56" stroke-width="5"/></g>
+<text x="30" y="369" fill="#c2fa56" font-size="37" text-anchor="start">02   체결면</text>
+<text x="30" y="432" fill="#f3f6f5" font-size="30" text-anchor="start">카메라만 올려</text>
+<text x="30" y="477" fill="#f3f6f5" font-size="30" text-anchor="start">장공까지 촬영</text>
+<g transform="translate(433 345)"><rect x="-87" y="0" rx="9" width="174" height="98" fill="url(#metal)"/><circle cx="-54" cy="28" r="16" fill="#151b1c" stroke="#536060" stroke-width="3"/><circle cx="-54" cy="28" r="21" fill="none" stroke="#bdff3e" stroke-width="5"/>
+<path d="M-87 94H87L110 158H-110Z" fill="#cdd6d8" stroke="#929c9b" stroke-width="2"/><rect x="-11" y="105" width="22" height="42" rx="10" fill="#20292a"/>
+<path d="M-110 158h220" stroke="#85908f" stroke-width="9"/><path d="M-118 168h236" stroke="#c2fa56" stroke-width="5"/></g>
+<text x="30" y="618" fill="#c2fa56" font-size="37" text-anchor="start">03   좌우 비교</text>
+<text x="570" y="615" fill="#f3f6f5" font-size="28" text-anchor="end">바닥판은 앞쪽으로</text>
+<g transform="translate(165 658)"><rect x="-87" y="0" rx="9" width="174" height="98" fill="url(#metal)"/><circle cx="-54" cy="28" r="16" fill="#151b1c" stroke="#536060" stroke-width="3"/><circle cx="-54" cy="28" r="21" fill="none" stroke="#bdff3e" stroke-width="5"/>
+<path d="M-87 94H87L110 158H-110Z" fill="#cdd6d8" stroke="#929c9b" stroke-width="2"/><rect x="-11" y="105" width="22" height="42" rx="10" fill="#20292a"/>
+<path d="M-110 158h220" stroke="#85908f" stroke-width="9"/><path d="M-118 168h236" stroke="#c2fa56" stroke-width="5"/></g>
+<text x="165" y="884" fill="#f3f6f5" font-size="30" text-anchor="middle">BL · 왼쪽 위</text>
+<g transform="translate(435 658)"><rect x="-87" y="0" rx="9" width="174" height="98" fill="url(#metal)"/><circle cx="54" cy="28" r="16" fill="#151b1c" stroke="#536060" stroke-width="3"/><circle cx="54" cy="28" r="21" fill="none" stroke="#bdff3e" stroke-width="5"/>
+<path d="M-87 94H87L110 158H-110Z" fill="#cdd6d8" stroke="#929c9b" stroke-width="2"/><rect x="-11" y="105" width="22" height="42" rx="10" fill="#20292a"/>
+<path d="M-110 158h220" stroke="#85908f" stroke-width="9"/><path d="M-118 168h236" stroke="#c2fa56" stroke-width="5"/></g>
+<text x="435" y="884" fill="#f3f6f5" font-size="30" text-anchor="middle">BR · 오른쪽 위</text>
+<path d="M0 916H600V976H0Z" fill="#c2fa56"/>
+<text x="300" y="957" fill="#151b1c" font-size="30" text-anchor="middle">촬영자 위치  /  앞쪽</text>
+</g></svg>
