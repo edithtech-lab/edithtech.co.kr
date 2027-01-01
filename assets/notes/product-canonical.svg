@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="908" viewBox="0 0 600 908" role="img" aria-labelledby="title desc">
+<title id="title">P8 상세와 인쇄용 주소의 표준 URL 대조표</title>
+<desc id="desc">상세 A와 인쇄용 B는 둘 다 상세 A를 선언했지만 구글은 B를 선택했다. A는 수정 전 수집, B는 수정 후 수집이므로 수정 결과 판정을 보류한다.</desc>
+<rect width="600" height="908" rx="20" fill="#192120"/>
+<g font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-weight="700" fill="white">
+<text x="30" y="54" font-size="28" fill="#c1fa54">가상 사례　/　근접 센서 P8</text>
+<text x="28" y="122" font-size="42">어느 주소가 선택됐나?</text>
+<g font-size="30">
+<rect x="30" y="158" width="255" height="86" rx="10" fill="#bef952"/>
+<g fill="none" stroke="#192120" stroke-width="3.5"><rect x="50" y="180" width="51" height="41" rx="4"/><path d="M50 193h51m-43-6h5m5 0h5"/></g>
+<text x="121" y="212" fill="#192120">A　상세</text>
+<rect x="301" y="158" width="269" height="86" rx="10" fill="#f5f5ed"/>
+<path d="M324 178h30l11 11v36h-41zm30 0v12h11m-32 10h23m-23 10h19" fill="none" stroke="#192120" stroke-width="3.5"/>
+<text x="386" y="212" fill="#192120">B　인쇄용</text>
+</g>
+<g text-anchor="middle" font-size="28">
+<text x="104" y="318">검사 주소</text><text x="300" y="318">사용자 선언</text><text x="496" y="318">구글 선택</text>
+<path d="M30 345H570M30 470H570M30 595H570" stroke="#505c5a" stroke-width="2"/>
+<g fill="none" stroke="#99a4a0" stroke-width="3">
+<path id="arrows" d="M165 407h65l-12-12m12 12-12 12m148-12h65l-12-12m12 12-12 12"/>
+<path d="M165 532h65l-12-12m12 12-12 12m148-12h65l-12-12m12 12-12 12"/>
+</g>
+<g font-size="48">
+<text x="104" y="425">A</text><text x="104" y="550">B</text>
+<g fill="#bef952"><text x="300" y="425">A</text><text x="300" y="550">A</text></g>
+<g fill="#f5f5ed"><circle cx="496" cy="407" r="42"/><circle cx="496" cy="532" r="42"/></g>
+<g fill="#192120"><text x="496" y="425">B</text><text x="496" y="550">B</text></g>
+</g></g>
+<g font-size="28"><text x="31" y="655" fill="#c1fa54">최근 크롤링</text>
+<text x="31" y="710">A　수정 전 수집</text><text x="316" y="710">B　수정 후 수집</text></g>
+<rect x="26" y="754" width="548" height="128" rx="10" fill="#303d38"/>
+<text x="49" y="803" font-size="31" fill="#c1fa54">판정 보류</text><text x="49" y="852" font-size="28">수정 후 두 주소가 수집되면 재검사</text>
+</g></svg>
